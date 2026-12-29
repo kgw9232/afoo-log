@@ -1,0 +1,25 @@
+{
+  "name": "어푸로그 - 수영 출석 & 강습비 뽕뽑기",
+  "short_name": "어푸로그",
+  "description": "10초 출석 도장으로 수조를 채우고 1회당 강습비 단가·영법 스탯·월간 영수증까지 챙기는 수영 기록장",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#d9f2ff",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

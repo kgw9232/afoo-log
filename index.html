@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>어푸로그 - 수영 출석 & 강습비 뽕뽑기</title>
+<meta name="theme-color" content="#0ea5e9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="어푸로그">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+/*
+  디자인 구상 (own-look.md):
+  1. 세 가지 물성/색상 후보:
+     - 맑은 실내 수영장 타일 & 레인 라인(스카이블루/민트 물빛, 화이트 세라믹 카드)
+     - 탈의실 스틸 라커룸(쿨그레이/금속 번호판, 오렌지 고무 키링)
+     - 수영장 코치용 레드 스톱워치(매트 블랙/형광 레드 타이머)
+  2. 선택: 첫 번째 — '어푸로그'는 매일 10초 만에 출석 도장을 찍어 수조에 물을 채우고 강습비 뽕을 뽑는 상쾌한 앱이다.
+  3. 바탕: 맑은 하늘빛·민트 물빛 그라데이션(#DDF3FF → #F0FBFA) 위에 물방울처럼 깔끔한 화이트 세라믹 카드(#FFFFFF)와 스카이블루(#0284C7)·민트(#10B981) 포인트.
+  4. 다크 모드: 야간 자유수영 시간대의 깊은 실내 수영장(#071B2B → #0B253A) 위에 은은한 네온 시안/민트 수조 물빛.
+*/
+
+:root {
+  --bg-top: #d9f2ff;
+  --bg-bottom: #effbf9;
+  --surface: #ffffff;
+  --surface-soft: #f1f9ff;
+  --surface-mint: #e8fbf5;
+  --surface-warn: #fff4ed;
+  --ink: #0f2a3d;
+  --ink-sub: #4c6b80;
+  --ink-mute: #6d899c;
+  --border: #d5eaf7;
+  --pool: #0284c7;
+  --pool-bright: #0ea5e9;
+  --pool-deep: #0369a1;
+  --mint: #059669;
+  --mint-bright: #10b981;
+  --warn: #d9480f;
+  --warn-bright: #f97316;
+  --water-a: #38bdf8;
+  --water-b: #06b6d4;
+  --water-c: #2dd4bf;
+  --receipt-bg: #ffffff;
+  --receipt-ink: #112233;
+  --shadow: 0 10px 26px rgba(3, 105, 161, 0.10);
+  --shadow-sm: 0 4px 12px rgba(3, 105, 161, 0.08);
+  --radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-top: #071b2b;
+    --bg-bottom: #0b263a;
+    --surface: #0f2c42;
+    --surface-soft: #143752;
+    --surface-mint: #0d3a33;
+    --surface-warn: #3d2215;
+    --ink: #eaf6ff;
+    --ink-sub: #a8cbe0;
+    --ink-mute: #7ea3ba;
+    --border: #1e4663;
+    --pool: #38bdf8;
+    --pool-bright: #0ea5e9;
+    --pool-deep: #7dd3fc;
+    --mint: #34d399;
+    --mint-bright: #10b981;
+    --warn: #fb923c;
+    --warn-bright: #f97316;
+    --water-a: #0ea5e9;
+    --water-b: #0891b2;
+    --water-c: #14b8a6;
+    --receipt-bg: #f8fbff;
+    --receipt-ink: #112233;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 2px 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand-title {
+  font-family: "Jua", "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--pool-deep);
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--ink-sub);
+  font-weight: 600;
+}
+
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 12px;
+  transition: transform 0.12s ease;
+}
+
+.icon-btn:active { transform: scale(0.95); }
+
+/* Tank Dashboard */
+.tank-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  min-height: 156px;
+}
+
+.tank-bg-lanes {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(2, 132, 199, 0.05) 0px,
+      rgba(2, 132, 199, 0.05) 2px,
+      transparent 2px,
+      transparent 64px
+    );
+  pointer-events: none;
+}
+
+.tank-water-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.55) 0%, rgba(14, 165, 233, 0.72) 55%, rgba(20, 184, 166, 0.78) 100%);
+  pointer-events: none;
+}
+
+.tank-wave {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 200%;
+  height: 18px;
+  animation: waveMove 6s linear infinite;
+}
+
+.tank-wave.wave2 {
+  top: -11px;
+  opacity: 0.55;
+  animation: waveMove 9s linear infinite reverse;
+}
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.tank-content {
+  position: relative;
+  z-index: 2;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tank-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tank-month-badge {
+  font-weight: 800;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #0369a1;
+  border: 1px solid rgba(2, 132, 199, 0.22);
+}
+
+.tank-type-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #0f2a3d;
+}
+
+.tank-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric-pill {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+@media (prefers-color-scheme: dark) {
+  .tank-month-badge,
+  .tank-type-tag,
+  .metric-pill {
+    background: rgba(11, 35, 54, 0.82);
+    color: #eaf6ff;
+    border-color: rgba(125, 211, 252, 0.25);
+  }
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-sub);
+  margin-bottom: 3px;
+}
+
+.metric-val {
+  font-family: "JetBrains Mono", "Pretendard", monospace;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.metric-val small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+/* ROI card */
+.roi-card {
+  border-width: 1.5px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.roi-card.state-expensive {
+  background: var(--surface-warn);
+  border-color: rgba(249, 115, 22, 0.4);
+}
+
+.roi-card.state-good {
+  background: var(--surface-mint);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.roi-card.state-free {
+  background: var(--surface-soft);
+  border-color: var(--border);
+}
+
+.roi-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.roi-price {
+  font-family: "JetBrains Mono", "Pretendard", monospace;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.roi-price.expensive { color: var(--warn); }
+.roi-price.good { color: var(--mint); }
+.roi-price.free { color: var(--pool-deep); }
+
+.roi-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+}
+
+.roi-badge.expensive { background: rgba(249, 115, 22, 0.16); color: var(--warn); }
+.roi-badge.good { background: rgba(16, 185, 129, 0.18); color: var(--mint); }
+.roi-badge.free { background: rgba(2, 132, 199, 0.14); color: var(--pool-deep); }
+
+.roi-sub {
+  font-size: 13px;
+  color: var(--ink-sub);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+/* Quick stamp CTA */
+.quick-cta {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--pool-bright), #06b6d4);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.28);
+  margin-bottom: 12px;
+  transition: transform 0.12s ease;
+}
+
+.quick-cta:active { transform: scale(0.98); }
+
+/* Empty hint */
+.empty-hint {
+  text-align: center;
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px dashed var(--border);
+  color: var(--ink-sub);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+/* Calendar */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cal-month-label {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+}
+
+.cal-arrow {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cal-arrow:active { transform: scale(0.94); }
+
+.cal-weekdays, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cal-wd {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  padding: 4px 0;
+}
+
+.cal-wd.target-wd {
+  color: var(--pool);
+}
+
+.cal-cell {
+  min-height: 48px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 2px 0;
+  position: relative;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.cal-cell:active { transform: scale(0.92); }
+
+.cal-cell.empty { cursor: default; pointer-events: none; }
+
+.cal-cell.target-day {
+  background: rgba(14, 165, 233, 0.10);
+  border-color: rgba(14, 165, 233, 0.22);
+}
+
+.cal-cell.today {
+  border-color: var(--pool);
+  border-width: 1.5px;
+}
+
+.cal-cell.attended {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.24));
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.cal-day-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cal-cell.attended .cal-day-num {
+  color: var(--pool-deep);
+  font-weight: 800;
+}
+
+.cal-stamp-dot {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.cal-legend {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--ink-sub);
+  justify-content: center;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* Recent logs */
+.log-list { display: flex; flex-direction: column; gap: 8px; }
+
+.log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.log-item:active { transform: scale(0.99); }
+
+.log-date {
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--pool-deep);
+}
+
+.log-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.mini-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-sub);
+  border: 1px solid var(--border);
+}
+
+.log-memo {
+  font-size: 12px;
+  color: var(--ink-sub);
+  margin-top: 4px;
+}
+
+.log-right {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint);
+  white-space: nowrap;
+}
+
+/* Tab 2: Stats & Badges */
+.xp-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.lv-pill {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  color: var(--pool-deep);
+}
+
+.xp-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.xp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pool-bright), var(--mint-bright));
+  transition: width 0.5s ease;
+}
+
+.stat-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stat-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-box-label {
+  font-size: 11px;
+  color: var(--ink-sub);
+  font-weight: 700;
+}
+
+.stat-box-val {
+  font-family: "JetBrains Mono", "Pretendard", monospace;
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+.bar-row {
+  margin-bottom: 10px;
+}
+
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--water-a), var(--water-c));
+  transition: width 0.45s ease;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.badge-card {
+  border-radius: 16px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.badge-card.unlocked {
+  background: var(--surface-mint);
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.badge-card.locked {
+  opacity: 0.72;
+}
+
+.badge-icon { font-size: 22px; }
+
+.badge-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.badge-hint {
+  font-size: 11px;
+  color: var(--ink-sub);
+  line-height: 1.35;
+}
+
+/* Tab 3: Receipt */
+.receipt-wrap {
+  max-width: 360px;
+  margin: 0 auto 14px;
+  background: var(--receipt-bg);
+  color: var(--receipt-ink);
+  border-radius: 14px 14px 0 0;
+  padding: 22px 20px 26px;
+  font-family: "JetBrains Mono", "Pretendard", monospace;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.receipt-wrap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background:
+    linear-gradient(-45deg, transparent 5px, var(--receipt-bg) 5px),
+    linear-gradient(45deg, transparent 5px, var(--receipt-bg) 5px);
+  background-size: 10px 10px;
+}
+
+.rcp-head {
+  text-align: center;
+  border-bottom: 1.5px dashed #9ab2c4;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.rcp-logo {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  color: #0369a1;
+}
+
+.rcp-sub {
+  font-size: 11px;
+  color: #557084;
+  margin-top: 2px;
+}
+
+.rcp-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  padding: 5px 0;
+  color: #163044;
+}
+
+.rcp-row strong {
+  text-align: right;
+  color: #0b1f2e;
+}
+
+.rcp-divider {
+  border-top: 1px dashed #9ab2c4;
+  margin: 10px 0;
+}
+
+.rcp-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0369a1;
+  padding: 4px 0;
+}
+
+.rcp-badge-line {
+  text-align: center;
+  margin: 12px 0 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #e9f6ff;
+  color: #0369a1;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rcp-barcode {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.share-btn {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px auto 0;
+  min-height: 48px;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, var(--mint-bright), var(--pool-bright));
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(16, 185, 129, 0.28);
+}
+
+.share-btn:active { transform: scale(0.98); }
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 -6px 20px rgba(3, 105, 161, 0.08);
+}
+
+.bottom-nav-inner {
+  width: 100%;
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.nav-btn {
+  min-height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink-mute);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  background: var(--surface-soft);
+  color: var(--pool-deep);
+}
+
+.nav-ico { font-size: 18px; line-height: 1; }
+
+/* Views */
+.view { display: none; }
+.view.active { display: block; }
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 27, 43, 0.52);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 20px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 20px;
+  color: var(--pool-deep);
+}
+
+.close-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Form elements */
+.field { margin-bottom: 14px; }
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 7px;
+  color: var(--ink);
+}
+
+.field-hint {
+  font-size: 11px;
+  color: var(--ink-mute);
+  margin-top: 4px;
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--pool);
+}
+
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip-btn {
+  min-height: 40px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-sub);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.chip-btn:active { transform: scale(0.95); }
+
+.chip-btn.selected {
+  background: var(--pool);
+  border-color: var(--pool);
+  color: #ffffff;
+}
+
+.dow-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dow-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.dow-btn.selected {
+  background: var(--pool);
+  border-color: var(--pool);
+  color: #ffffff;
+}
+
+.stamp-btn {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 16px;
+  border: 2px dashed var(--pool);
+  background: var(--surface-soft);
+  color: var(--pool-deep);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.stamp-btn.stamped {
+  border-style: solid;
+  border-color: var(--mint);
+  background: var(--surface-mint);
+  color: var(--mint);
+  animation: stampPop 0.35s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes stampPop {
+  0% { transform: scale(1.18) rotate(-3deg); }
+  50% { transform: scale(0.92) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.dist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn-primary {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, var(--pool-bright), #06b6d4);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-danger {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(217, 72, 15, 0.4);
+  background: var(--surface-warn);
+  color: var(--warn);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(20px);
+  background: #0f2a3d;
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 200;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Wide desktop layout */
+@media (min-width: 720px) {
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 14px;
+    align-items: start;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">어푸로그</div>
+      <div class="brand-sub">수영 출석 & 강습비 뽕뽑기</div>
+    </div>
+    <button type="button" class="icon-btn" id="btnSettings" aria-label="설정">설정</button>
+  </header>
+
+  <!-- 상단 고정 수조 게이지 -->
+  <section class="tank-card" aria-label="이번 달 수영 수조 게이지">
+    <div class="tank-bg-lanes"></div>
+    <div class="tank-water-wrap" id="tankWater">
+      <svg class="tank-wave" viewBox="0 0 1200 24" preserveAspectRatio="none">
+        <path d="M0,12 C150,24 300,0 450,12 C600,24 750,0 900,12 C1050,24 1200,0 1200,12 L1200,24 L0,24 Z" fill="rgba(56,189,248,0.55)"/>
+      </svg>
+      <svg class="tank-wave wave2" viewBox="0 0 1200 24" preserveAspectRatio="none">
+        <path d="M0,12 C150,0 300,24 450,12 C600,0 750,24 900,12 C1050,0 1200,24 1200,12 L1200,24 L0,24 Z" fill="rgba(45,212,191,0.5)"/>
+      </svg>
+    </div>
+    <div class="tank-content">
+      <div class="tank-top-row">
+        <span class="tank-month-badge" id="tankMonthLabel">2026년 12월</span>
+        <span class="tank-type-tag" id="tankTypeLabel">강습 · 25m</span>
+      </div>
+      <div class="tank-metrics">
+        <div class="metric-pill">
+          <div class="metric-label">이번 달 출석</div>
+          <div class="metric-val" id="metricCount">0<small>/12회</small></div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-label">달성률</div>
+          <div class="metric-val" id="metricRate">0<small>%</small></div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-label">연속 출석</div>
+          <div class="metric-val" id="metricStreak">0<small>회</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 탭 1: 출석 달력 & 기록 -->
+  <main id="viewCalendar" class="view active">
+    <button type="button" class="quick-cta" id="btnQuickToday">오늘 출석 도장 찍기</button>
+    <div class="empty-hint" id="emptyHint" style="display:none;">
+      오늘 첫 출석 도장을 찍고 물을 채워보세요!
+    </div>
+
+    <div class="main-grid">
+      <div>
+        <section class="card">
+          <div class="cal-nav">
+            <button type="button" class="cal-arrow" id="btnPrevMonth" aria-label="이전 달">&lt;</button>
+            <div class="cal-month-label" id="calMonthLabel">2026년 12월</div>
+            <button type="button" class="cal-arrow" id="btnNextMonth" aria-label="다음 달">&gt;</button>
+          </div>
+          <div class="cal-weekdays" id="calWeekdays"></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:rgba(14,165,233,0.22);"></span>목표 요일</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:rgba(16,185,129,0.45);"></span>출석 완료</span>
+            <span class="legend-item"><span class="legend-swatch" style="border:1.5px solid #0284c7;"></span>오늘</span>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="card roi-card state-free" id="roiCard">
+          <div class="card-title-row">
+            <div class="card-title" id="roiTitle">강습비 뽕뽑기</div>
+            <span class="roi-badge free" id="roiBadge">목표 설정</span>
+          </div>
+          <div class="roi-main">
+            <div class="roi-price free" id="roiPrice">-</div>
+          </div>
+          <div class="roi-sub" id="roiSub">출석 기록이 쌓이면 1회당 실제 단가가 자동으로 계산돼요.</div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <div class="card-title">이번 달 최근 기록</div>
+          </div>
+          <div class="log-list" id="recentLogList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- 탭 2: 나의 수영 스탯 & 칭호 -->
+  <section id="viewStats" class="view">
+    <div class="card">
+      <div class="xp-box">
+        <div>
+          <div class="lv-pill" id="statLevel">Lv.1 물장구 입문자</div>
+          <div class="field-hint" id="statXpText">0 / 100 XP (출석 1회당 +50 XP)</div>
+        </div>
+        <div style="font-size:32px;" aria-hidden="true">🏊</div>
+      </div>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="statXpBar" style="width:0%"></div></div>
+      <div class="stat-summary-grid">
+        <div class="stat-box">
+          <div class="stat-box-label">누적 출석</div>
+          <div class="stat-box-val" id="statTotalDays">0회</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">누적 거리</div>
+          <div class="stat-box-val" id="statTotalDist">0m</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <div class="card-title">영법별 누적 기록</div>
+      </div>
+      <div id="strokeBars"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row">
+        <div class="card-title">수영 칭호</div>
+        <span class="field-hint" id="badgeCountLabel">0 / 7 해금</span>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- 탭 3: 월간 수영 영수증 -->
+  <section id="viewReceipt" class="view">
+    <div class="cal-nav" style="max-width:360px;margin:0 auto 12px;">
+      <button type="button" class="cal-arrow" id="btnRcpPrev">&lt;</button>
+      <div class="cal-month-label" id="rcpMonthLabel">2026년 12월</div>
+      <button type="button" class="cal-arrow" id="btnRcpNext">&gt;</button>
+    </div>
+
+    <article class="receipt-wrap" id="receiptCard">
+      <div class="rcp-head">
+        <div class="rcp-logo">어푸로그 RECEIPT</div>
+        <div class="rcp-sub" id="rcpSubTitle">2026.12 MONTHLY SWIM LOG</div>
+      </div>
+      <div id="rcpBody"></div>
+      <div class="rcp-badge-line" id="rcpBadgeLine">대표 칭호: 수영장 예비 출석러</div>
+      <div class="rcp-barcode" id="rcpBarcode"></div>
+    </article>
+
+    <button type="button" class="share-btn" id="btnShareReceipt">이미지로 저장 / 공유하기</button>
+    <p class="field-hint" style="text-align:center;margin-top:8px;">인스타 스토리·단톡방에 바로 올릴 수 있는 PNG 영수증이 저장돼요.</p>
+  </section>
+</div>
+
+<!-- 하단 탭 내비게이션 -->
+<nav class="bottom-nav" aria-label="메뉴">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-btn active" data-tab="calendar">
+      <span class="nav-ico">📅</span><span>출석 달력</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="stats">
+      <span class="nav-ico">🏅</span><span>스탯·칭호</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="receipt">
+      <span class="nav-ico">🧾</span><span>월간 영수증</span>
+    </button>
+  </div>
+</nav>
+
+<!-- 온보딩 / 설정 모달 -->
+<div class="modal-backdrop" id="cfgModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="cfgModalTitle">반가워요! 어푸로그 시작 설정</div>
+      <button type="button" class="close-btn" id="btnCloseCfg" aria-label="닫기">&times;</button>
+    </div>
+    <p class="field-hint" style="margin:0 0 14px;font-size:13px;">내 수영 스케줄에 맞게 입력하면 수조 게이지와 강습비 단가가 자동 계산돼요.</p>
+
+    <div class="field">
+      <span class="field-label">1. 수영 유형</span>
+      <div class="chip-group" id="cfgTypeGroup">
+        <button type="button" class="chip-btn" data-val="강습">강습</button>
+        <button type="button" class="chip-btn" data-val="자유수영">자유수영</button>
+        <button type="button" class="chip-btn" data-val="병행">병행</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">2. 목표 요일 (복수 선택 가능)</span>
+      <div class="dow-grid" id="cfgDowGroup">
+        <button type="button" class="dow-btn" data-val="1">월</button>
+        <button type="button" class="dow-btn" data-val="2">화</button>
+        <button type="button" class="dow-btn" data-val="3">수</button>
+        <button type="button" class="dow-btn" data-val="4">목</button>
+        <button type="button" class="dow-btn" data-val="5">금</button>
+        <button type="button" class="dow-btn" data-val="6">토</button>
+        <button type="button" class="dow-btn" data-val="0">일</button>
+      </div>
+      <div class="field-hint">선택한 요일 기준으로 이번 달 목표 횟수를 자동 추천해 드려요.</div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="cfgFee">3. 월 강습비 / 이용권 금액 (원)</label>
+      <input type="number" inputmode="numeric" min="0" step="1000" id="cfgFee" class="input" placeholder="예: 120000 (0원 입력 시 달성률 중심)">
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="cfgGoal">4. 월 목표 출석 횟수 (회)</label>
+      <input type="number" inputmode="numeric" min="1" max="31" id="cfgGoal" class="input" placeholder="예: 12">
+    </div>
+
+    <div class="field">
+      <span class="field-label">5. 주 이용 레인 길이</span>
+      <div class="chip-group" id="cfgLaneGroup">
+        <button type="button" class="chip-btn" data-val="25">25m</button>
+        <button type="button" class="chip-btn" data-val="50">50m</button>
+        <button type="button" class="chip-btn" data-val="0">상관없음</button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="btnSaveCfg">저장하고 시작하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 날짜별 기록 모달 -->
+<div class="modal-backdrop" id="logModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title" id="logModalTitle">12월 29일 수영 기록</div>
+      <button type="button" class="close-btn" id="btnCloseLog" aria-label="닫기">&times;</button>
+    </div>
+
+    <button type="button" class="stamp-btn" id="btnToggleStamp">
+      <span id="stampBtnIcon">💧</span>
+      <span id="stampBtnText">터치해서 출석 도장 찍기</span>
+    </button>
+
+    <div class="field">
+      <span class="field-label">오늘 한 영법 / 활동 (다중 선택)</span>
+      <div class="chip-group" id="logStrokeGroup"></div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">오늘 수영 거리 (선택)</span>
+      <div class="dist-grid">
+        <div>
+          <input type="number" inputmode="numeric" min="0" id="logLaps" class="input" placeholder="바퀴 수">
+          <div class="field-hint" id="lapsHint">25m 레인 기준 자동 환산</div>
+        </div>
+        <div>
+          <input type="number" inputmode="numeric" min="0" step="25" id="logDist" class="input" placeholder="총 거리(m)">
+          <div class="field-hint">직접 입력도 가능해요</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">오늘 컨디션</span>
+      <div class="chip-group" id="logCondGroup">
+        <button type="button" class="chip-btn" data-val="상">상</button>
+        <button type="button" class="chip-btn" data-val="중">중</button>
+        <button type="button" class="chip-btn" data-val="하">하</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="logMemo">오늘의 1줄 메모 (선택)</label>
+      <input type="text" id="logMemo" class="input" maxlength="80" placeholder="강사님 피드백이나 오늘 기분을 남겨 보세요">
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-danger" id="btnDeleteLog" style="display:none;">삭제</button>
+      <button type="button" class="btn-primary" id="btnSaveLog">기록 저장하기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const STROKES = ["#자유형", "#배영", "#평영", "#접영", "#킥판/드릴", "#물놀이/휴식"];
+  const DOW_LABELS = ["일", "월", "화", "수", "목", "금", "토"];
+  const CFG_KEY = "afoo_cfg";
+  const ONBOARD_KEY = "afoo_onboarded";
+  const LOG_PREFIX = "afoo_log_";
+
+  const today = new Date();
+  let viewYear = today.getFullYear();
+  let viewMonth = today.getMonth(); // 0-indexed
+  let activeTab = "calendar";
+
+  // Draft state for modals
+  let cfgDraft = { type: "강습", dows: [1, 3, 5], fee: 0, goal: 12, lane: 25 };
+  let activeDateKey = null;
+  let logDraft = { attended: false, strokes: [], laps: "", dist: "", cond: "중", memo: "" };
+  let deleteConfirmArmed = false;
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function dateKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+  function todayKey() { return dateKey(today.getFullYear(), today.getMonth(), today.getDate()); }
+  function fmtWon(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function fmtNum(n) { return Math.round(n).toLocaleString("ko-KR"); }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function loadCfg() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          type: parsed.type || "강습",
+          dows: Array.isArray(parsed.dows) ? parsed.dows : [1, 3, 5],
+          fee: Number(parsed.fee) >= 0 ? Number(parsed.fee) : 0,
+          goal: Number(parsed.goal) > 0 ? Number(parsed.goal) : 12,
+          lane: [0, 25, 50].includes(Number(parsed.lane)) ? Number(parsed.lane) : 25
+        };
+      }
+    } catch (e) {}
+    return {
+      type: "강습",
+      dows: [1, 3, 5],
+      fee: 0,
+      goal: countTargetDaysInMonth(viewYear, viewMonth, [1, 3, 5]) || 12,
+      lane: 25
+    };
+  }
+
+  function saveCfg(cfg) {
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    localStorage.setItem(ONBOARD_KEY, "1");
+  }
+
+  function getAllLogs() {
+    const map = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(LOG_PREFIX)) {
+        try {
+          const val = JSON.parse(localStorage.getItem(k));
+          if (val && val.attended) {
+            map[k.slice(LOG_PREFIX.length)] = val;
+          }
+        } catch (e) {}
+      }
+    }
+    return map;
+  }
+
+  function getMonthLogs(y, m, allLogs) {
+    const prefix = `${y}-${pad(m + 1)}-`;
+    const list = [];
+    Object.keys(allLogs).sort().forEach(dk => {
+      if (dk.startsWith(prefix)) list.push({ date: dk, ...allLogs[dk] });
+    });
+    return list;
+  }
+
+  function countTargetDaysInMonth(y, m, dows) {
+    if (!dows || !dows.length) return 0;
+    const last = new Date(y, m + 1, 0).getDate();
+    let cnt = 0;
+    for (let d = 1; d <= last; d++) {
+      if (dows.includes(new Date(y, m, d).getDay())) cnt++;
+    }
+    return cnt;
+  }
+
+  // 목표 요일 기준 연속 출석 (없으면 날짜 기준 연속 출석)
+  function calcStreak(allLogs, dows) {
+    const attendedSet = new Set(Object.keys(allLogs));
+    if (attendedSet.size === 0) return 0;
+
+    let cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    let streak = 0;
+
+    if (dows && dows.length > 0) {
+      // 오늘이 목표 요일이고 아직 출석 안 했으면 직전 목표 요일부터 체크
+      for (let i = 0; i < 365; i++) {
+        const dk = dateKey(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+        const isTarget = dows.includes(cursor.getDay());
+        if (attendedSet.has(dk)) {
+          streak++;
+        } else if (isTarget) {
+          if (i === 0) {
+            // 오늘은 아직 안 갔을 수 있으니 유예
+          } else {
+            break;
+          }
+        }
+        cursor.setDate(cursor.getDate() - 1);
+      }
+    } else {
+      for (let i = 0; i < 365; i++) {
+        const dk = dateKey(cursor.getFullYear(), cursor.getMonth(), cursor.getDate());
+        if (attendedSet.has(dk)) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+        cursor.setDate(cursor.getDate() - 1);
+      }
+    }
+    return streak;
+  }
+
+  function computeStats(allLogs, cfg) {
+    const keys = Object.keys(allLogs).sort();
+    const totalDays = keys.length;
+    let totalDist = 0;
+    let hasWinter = false;
+    let hasSummer = false;
+    const strokeCounts = {};
+    STROKES.forEach(s => strokeCounts[s] = 0);
+
+    keys.forEach(dk => {
+      const log = allLogs[dk];
+      const d = Number(log.dist) || 0;
+      if (d > 0) totalDist += d;
+      const monthNum = Number(dk.slice(5, 7));
+      if ([12, 1, 2].includes(monthNum)) hasWinter = true;
+      if ([6, 7, 8].includes(monthNum)) hasSummer = true;
+      if (Array.isArray(log.strokes)) {
+        log.strokes.forEach(s => {
+          strokeCounts[s] = (strokeCounts[s] || 0) + 1;
+        });
+      }
+    });
+
+    // 특정 영법 10회 달성 확인
+    let masterStroke = null;
+    let masterMax = 0;
+    Object.keys(strokeCounts).forEach(s => {
+      if (strokeCounts[s] >= 10 && strokeCounts[s] > masterMax) {
+        masterMax = strokeCounts[s];
+        masterStroke = s.replace("#", "");
+      }
+    });
+
+    // 월 목표 100% 달성 여부 (현재까지 기록된 모든 월 중 1개라도 달성 시 해금)
+    const monthBuckets = {};
+    keys.forEach(dk => {
+      const ym = dk.slice(0, 7);
+      monthBuckets[ym] = (monthBuckets[ym] || 0) + 1;
+    });
+    const hitMonthlyGoal = Object.values(monthBuckets).some(cnt => cnt >= cfg.goal);
+
+    const streak = calcStreak(allLogs, cfg.dows);
+
+    const badges = [
+      { id: "first", icon: "💧", name: "수영장 첫 발", unlocked: totalDays >= 1, hint: "누적 1회 출석 시 해금" },
+      { id: "streak3", icon: "🔥", name: "꾸준함의 시작", unlocked: streak >= 3, hint: "목표 요일 기준 3회 연속 출석" },
+      { id: "goal100", icon: "🏆", name: "뽕뽑기 마스터", unlocked: hitMonthlyGoal, hint: "월 목표 출석 100% 달성" },
+      {
+        id: "stroke10",
+        icon: "🏊",
+        name: masterStroke ? `${masterStroke} 외길 인생` : "영법 외길 인생",
+        unlocked: Boolean(masterStroke),
+        hint: "한 가지 영법 10회 달성"
+      },
+      { id: "winter", icon: "❄️", name: "한파 돌파자", unlocked: hasWinter, hint: "겨울(12~2월) 출석 시 해금" },
+      { id: "summer", icon: "☀️", name: "무더위 격파자", unlocked: hasSummer, hint: "여름(6~8월) 출석 시 해금" },
+      { id: "dist10k", icon: "🌊", name: "10km 수영러", unlocked: totalDist >= 10000, hint: "누적 거리 10,000m 달성" }
+    ];
+
+    const unlocked = badges.filter(b => b.unlocked);
+    const primaryBadge = unlocked.length ? unlocked[unlocked.length - 1].name : "수영장 예비 출석러";
+
+    // XP & Level
+    const xp = totalDays * 50 + Math.floor(totalDist / 500) * 10;
+    const lv = Math.floor(xp / 150) + 1;
+    const xpInLv = xp % 150;
+    const lvTitles = [
+      "물장구 입문자", "호흡 연습생", "25m 돌파러", "자유형 러너", "레인 지배자", "수영장 전설"
+    ];
+    const lvTitle = lvTitles[Math.min(lv - 1, lvTitles.length - 1)];
+
+    return { totalDays, totalDist, strokeCounts, badges, unlocked, primaryBadge, xp, lv, xpInLv, lvTitle, streak };
+  }
+
+  function renderAll() {
+    const cfg = loadCfg();
+    const allLogs = getAllLogs();
+    const monthLogs = getMonthLogs(viewYear, viewMonth, allLogs);
+    const stats = computeStats(allLogs, cfg);
+
+    // Tank Dashboard (always reflects viewYear / viewMonth)
+    const count = monthLogs.length;
+    const goal = cfg.goal || 1;
+    const pct = Math.min(100, Math.round((count / goal) * 100));
+    const displayPct = Math.round((count / goal) * 100);
+
+    document.getElementById("tankMonthLabel").textContent = `${viewYear}년 ${viewMonth + 1}월`;
+    document.getElementById("tankTypeLabel").textContent = `${cfg.type} · ${cfg.lane === 0 ? "레인 무관" : cfg.lane + "m"}`;
+    document.getElementById("metricCount").innerHTML = `${count}<small>/${goal}회</small>`;
+    document.getElementById("metricRate").innerHTML = `${displayPct}<small>%</small>`;
+    document.getElementById("metricStreak").innerHTML = `${stats.streak}<small>회</small>`;
+    document.getElementById("tankWater").style.height = `${Math.max(count > 0 ? 12 : 0, pct)}%`;
+
+    // Empty hint
+    const emptyHint = document.getElementById("emptyHint");
+    emptyHint.style.display = stats.totalDays === 0 ? "block" : "none";
+
+    // Today quick button
+    const tk = todayKey();
+    const quickBtn = document.getElementById("btnQuickToday");
+    if (allLogs[tk]) {
+      quickBtn.textContent = "오늘 출석 완료! 기록 수정하기";
+    } else {
+      quickBtn.textContent = "오늘 출석 도장 찍기";
+    }
+
+    renderCalendar(cfg, allLogs);
+    renderRoiCard(cfg, count, goal);
+    renderRecentLogs(monthLogs);
+    renderStats(stats);
+    renderReceipt(cfg, monthLogs, stats);
+  }
+
+  function renderCalendar(cfg, allLogs) {
+    document.getElementById("calMonthLabel").textContent = `${viewYear}년 ${viewMonth + 1}월`;
+    const wdWrap = document.getElementById("calWeekdays");
+    wdWrap.innerHTML = DOW_LABELS.map((label, idx) => {
+      const cls = cfg.dows.includes(idx) ? "cal-wd target-wd" : "cal-wd";
+      return `<div class="${cls}">${label}</div>`;
+    }).join("");
+
+    const firstDow = new Date(viewYear, viewMonth, 1).getDay();
+    const lastDate = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const tk = todayKey();
+    const cells = [];
+
+    for (let i = 0; i < firstDow; i++) {
+      cells.push(`<div class="cal-cell empty"></div>`);
+    }
+
+    for (let d = 1; d <= lastDate; d++) {
+      const dk = dateKey(viewYear, viewMonth, d);
+      const dow = new Date(viewYear, viewMonth, d).getDay();
+      const classes = ["cal-cell"];
+      if (cfg.dows.includes(dow)) classes.push("target-day");
+      if (dk === tk) classes.push("today");
+      if (allLogs[dk]) classes.push("attended");
+
+      cells.push(
+        `<button type="button" class="${classes.join(" ")}" data-date="${dk}">
+          <span class="cal-day-num">${d}</span>
+          <span class="cal-stamp-dot">${allLogs[dk] ? "💧" : ""}</span>
+        </button>`
+      );
+    }
+
+    const grid = document.getElementById("calGrid");
+    grid.innerHTML = cells.join("");
+    grid.querySelectorAll("[data-date]").forEach(btn => {
+      btn.addEventListener("click", () => openLogModal(btn.dataset.date));
+    });
+  }
+
+  function renderRoiCard(cfg, count, goal) {
+    const card = document.getElementById("roiCard");
+    const title = document.getElementById("roiTitle");
+    const badge = document.getElementById("roiBadge");
+    const price = document.getElementById("roiPrice");
+    const sub = document.getElementById("roiSub");
+
+    card.classList.remove("state-expensive", "state-good", "state-free");
+    badge.classList.remove("expensive", "good", "free");
+    price.classList.remove("expensive", "good", "free");
+
+    if (!cfg.fee || cfg.fee <= 0) {
+      const remain = Math.max(0, goal - count);
+      card.classList.add("state-free");
+      badge.classList.add("free");
+      price.classList.add("free");
+      title.textContent = "이번 달 목표 달성";
+      if (remain === 0) {
+        badge.textContent = "목표 달성!";
+        price.textContent = `${count}회 완료`;
+        sub.textContent = "이번 달 목표 출석을 모두 채웠어요. 정말 멋져요!";
+      } else {
+        badge.textContent = "자유 기록";
+        price.textContent = `목표까지 ${remain}회 남음`;
+        sub.textContent = `현재 ${count}회 출석 / 목표 ${goal}회 (${Math.round((count / goal) * 100)}%)`;
+      }
+      return;
+    }
+
+    const targetUnit = cfg.fee / goal;
+    title.textContent = "실시간 강습비 뽕뽑기";
+
+    if (count === 0) {
+      card.classList.add("state-expensive");
+      badge.classList.add("expensive");
+      price.classList.add("expensive");
+      badge.textContent = "첫 출석 대기";
+      price.textContent = fmtWon(cfg.fee);
+      sub.textContent = `목표 단가는 1회당 ${fmtWon(targetUnit)}이에요. 오늘 첫 출석으로 단가를 확 낮춰 보세요!`;
+      return;
+    }
+
+    const actualUnit = cfg.fee / count;
+    if (count >= goal || actualUnit <= targetUnit) {
+      card.classList.add("state-good");
+      badge.classList.add("good");
+      price.classList.add("good");
+      badge.textContent = "본전 이상 뽑음!";
+      price.textContent = `1회 ${fmtWon(actualUnit)}`;
+      sub.textContent = `월 ${fmtWon(cfg.fee)} ÷ ${count}회 · 목표 단가(${fmtWon(targetUnit)}) 돌파 완료!`;
+    } else {
+      card.classList.add("state-expensive");
+      badge.classList.add("expensive");
+      price.classList.add("expensive");
+      badge.textContent = "아직 비싼 수영 중";
+      price.textContent = `1회 ${fmtWon(actualUnit)}`;
+      sub.textContent = `월 ${fmtWon(cfg.fee)} ÷ ${count}회 · 목표(${fmtWon(targetUnit)})까지 ${goal - count}회 남았어요.`;
+    }
+  }
+
+  function renderRecentLogs(monthLogs) {
+    const wrap = document.getElementById("recentLogList");
+    if (monthLogs.length === 0) {
+      wrap.innerHTML = `<div class="field-hint" style="text-align:center;padding:10px 0;">이번 달 출석 기록이 아직 없어요. 날짜를 눌러 기록해 보세요!</div>`;
+      return;
+    }
+    const items = monthLogs.slice().reverse().slice(0, 5);
+    wrap.innerHTML = items.map(item => {
+      const m = Number(item.date.slice(5, 7));
+      const d = Number(item.date.slice(8, 10));
+      const chips = (item.strokes || []).map(s => `<span class="mini-chip">${s}</span>`).join("");
+      const memo = item.memo ? `<div class="log-memo">${escapeHtml(item.memo)}</div>` : "";
+      const distText = Number(item.dist) > 0 ? `${fmtNum(item.dist)}m` : `컨디션 ${item.cond || "중"}`;
+      return `
+        <div class="log-item" data-open-log="${item.date}">
+          <div>
+            <div class="log-date">${m}월 ${d}일 출석</div>
+            <div class="log-tags">${chips || '<span class="mini-chip">출석 완료</span>'}</div>
+            ${memo}
+          </div>
+          <div class="log-right">${distText}</div>
+        </div>
+      `;
+    }).join("");
+
+    wrap.querySelectorAll("[data-open-log]").forEach(el => {
+      el.addEventListener("click", () => openLogModal(el.dataset.openLog));
+    });
+  }
+
+  function renderStats(stats) {
+    document.getElementById("statLevel").textContent = `Lv.${stats.lv} ${stats.lvTitle}`;
+    document.getElementById("statXpText").textContent = `${stats.xpInLv} / 150 XP (누적 ${stats.xp} XP)`;
+    document.getElementById("statXpBar").style.width = `${Math.round((stats.xpInLv / 150) * 100)}%`;
+    document.getElementById("statTotalDays").textContent = `${stats.totalDays}회`;
+    document.getElementById("statTotalDist").textContent = `${fmtNum(stats.totalDist)}m`;
+
+    const maxCnt = Math.max(1, ...Object.values(stats.strokeCounts));
+    document.getElementById("strokeBars").innerHTML = STROKES.map(s => {
+      const cnt = stats.strokeCounts[s] || 0;
+      const w = Math.round((cnt / maxCnt) * 100);
+      return `
+        <div class="bar-row">
+          <div class="bar-head"><span>${s}</span><span>${cnt}회</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${cnt > 0 ? Math.max(6, w) : 0}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("badgeCountLabel").textContent = `${stats.unlocked.length} / ${stats.badges.length} 해금`;
+    document.getElementById("badgeGrid").innerHTML = stats.badges.map(b => `
+      <div class="badge-card ${b.unlocked ? "unlocked" : "locked"}">
+        <div class="badge-icon">${b.unlocked ? b.icon : "🔒"}</div>
+        <div class="badge-name">${b.name}</div>
+        <div class="badge-hint">${b.unlocked ? "해금 완료!" : b.hint}</div>
+      </div>
+    `).join("");
+  }
+
+  function buildReceiptData(cfg, monthLogs, stats) {
+    const count = monthLogs.length;
+    const goal = cfg.goal || 1;
+    const rate = Math.round((count / goal) * 100);
+    const sCnt = {};
+    let mDist = 0;
+    monthLogs.forEach(l => {
+      if (Number(l.dist) > 0) mDist += Number(l.dist);
+      (l.strokes || []).forEach(s => { sCnt[s] = (sCnt[s] || 0) + 1; });
+    });
+    let topStroke = "기록 없음";
+    let maxS = 0;
+    Object.keys(sCnt).forEach(s => {
+      if (sCnt[s] > maxS) { maxS = sCnt[s]; topStroke = `${s} (${sCnt[s]}회)`; }
+    });
+    const feeText = cfg.fee > 0 ? fmtWon(cfg.fee) : "무료 / 미입력";
+    const unitText = cfg.fee > 0 ? (count > 0 ? fmtWon(cfg.fee / count) : "첫 출석 대기") : "-";
+
+    return {
+      title: `${viewYear}년 ${viewMonth + 1}월`,
+      sub: `${viewYear}.${pad(viewMonth + 1)} MONTHLY SWIM LOG`,
+      count,
+      goal,
+      rate,
+      topStroke,
+      mDist,
+      feeText,
+      unitText,
+      badge: stats.primaryBadge,
+      typeText: `${cfg.type} (${cfg.lane === 0 ? "레인 무관" : cfg.lane + "m"})`
+    };
+  }
+
+  function renderReceipt(cfg, monthLogs, stats) {
+    const r = buildReceiptData(cfg, monthLogs, stats);
+    document.getElementById("rcpMonthLabel").textContent = r.title;
+    document.getElementById("rcpSubTitle").textContent = r.sub;
+
+    const distRow = r.mDist > 0
+      ? `<div class="rcp-row"><span>총 수영 거리</span><strong>${fmtNum(r.mDist)}m</strong></div>`
+      : "";
+
+    document.getElementById("rcpBody").innerHTML = `
+      <div class="rcp-row"><span>수영 유형</span><strong>${r.typeText}</strong></div>
+      <div class="rcp-row"><span>총 출석 횟수</span><strong>${r.count} / ${r.goal}회</strong></div>
+      <div class="rcp-row"><span>월 출석률</span><strong>${r.rate}%</strong></div>
+      <div class="rcp-row"><span>최다 영법</span><strong>${r.topStroke}</strong></div>
+      ${distRow}
+      <div class="rcp-divider"></div>
+      <div class="rcp-row"><span>월 이용료</span><strong>${r.feeText}</strong></div>
+      <div class="rcp-total"><span>1회당 단가</span><span>${r.unitText}</span></div>
+    `;
+    document.getElementById("rcpBadgeLine").textContent = `대표 칭호: ${r.badge}`;
+
+    // Barcode SVG
+    const seed = `${viewYear}${pad(viewMonth + 1)}${r.count}`;
+    let bars = "";
+    let x = 6;
+    for (let i = 0; i < 42; i++) {
+      const ch = seed.charCodeAt(i % seed.length);
+      const w = ((ch + i * 7) % 3) + 1.5;
+      if (i % 2 === 0 || (ch + i) % 3 === 0) {
+        bars += `<rect x="${x}" y="0" width="${w}" height="34" fill="#163044"/>`;
+      }
+      x += w + 2.1;
+    }
+    document.getElementById("rcpBarcode").innerHTML =
+      `<svg width="210" height="36" viewBox="0 0 ${Math.ceil(x + 4)} 36" aria-label="영수증 바코드">${bars}</svg>`;
+  }
+
+  function exportReceiptImage() {
+    const cfg = loadCfg();
+    const allLogs = getAllLogs();
+    const monthLogs = getMonthLogs(viewYear, viewMonth, allLogs);
+    const stats = computeStats(allLogs, cfg);
+    const r = buildReceiptData(cfg, monthLogs, stats);
+
+    const canvas = document.createElement("canvas");
+    const W = 720;
+    const H = r.mDist > 0 ? 1020 : 960;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    // Pool background
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#cbeeff");
+    bg.addColorStop(1, "#e6fbf5");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Receipt paper
+    const rx = 68, ry = 70, rw = W - 136, rh = H - 140;
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "rgba(3,105,161,0.14)";
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 12;
+    ctx.fillRect(rx, ry, rw, rh);
+    ctx.shadowColor = "transparent";
+
+    // Top accent
+    ctx.fillStyle = "#0ea5e9";
+    ctx.fillRect(rx, ry, rw, 10);
+
+    // Title
+    ctx.fillStyle = "#0369a1";
+    ctx.font = "800 42px Pretendard, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("어푸로그 RECEIPT", W / 2, ry + 84);
+
+    ctx.fillStyle = "#5a768a";
+    ctx.font = "700 22px monospace";
+    ctx.fillText(r.sub, W / 2, ry + 122);
+
+    // Dashed line
+    const drawDash = (y) => {
+      ctx.save();
+      ctx.strokeStyle = "#9ab2c4";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(rx + 40, y);
+      ctx.lineTo(rx + rw - 40, y);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    let y = ry + 162;
+    drawDash(y);
+    y += 58;
+
+    const rows = [
+      ["수영 유형", r.typeText],
+      ["총 출석 횟수", `${r.count} / ${r.goal}회`],
+      ["월 출석률", `${r.rate}%`],
+      ["최다 영법", r.topStroke]
+    ];
+    if (r.mDist > 0) rows.push(["총 수영 거리", `${fmtNum(r.mDist)}m`]);
+
+    rows.forEach(([k, v]) => {
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#48657a";
+      ctx.font = "600 26px Pretendard, sans-serif";
+      ctx.fillText(k, rx + 44, y);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#0b1f2e";
+      ctx.font = "800 26px Pretendard, sans-serif";
+      ctx.fillText(v, rx + rw - 44, y);
+      y += 56;
+    });
+
+    y += 6;
+    drawDash(y);
+    y += 58;
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#48657a";
+    ctx.font = "600 26px Pretendard, sans-serif";
+    ctx.fillText("월 이용료", rx + 44, y);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#0b1f2e";
+    ctx.font = "800 26px Pretendard, sans-serif";
+    ctx.fillText(r.feeText, rx + rw - 44, y);
+    y += 64;
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#0369a1";
+    ctx.font = "800 32px Pretendard, sans-serif";
+    ctx.fillText("1회당 단가", rx + 44, y);
+    ctx.textAlign = "right";
+    ctx.fillText(r.unitText, rx + rw - 44, y);
+    y += 68;
+
+    // Badge box
+    ctx.fillStyle = "#e8f6ff";
+    ctx.fillRect(rx + 44, y - 34, rw - 88, 60);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#0369a1";
+    ctx.font = "800 25px Pretendard, sans-serif";
+    ctx.fillText(`대표 칭호: ${r.badge}`, W / 2, y + 6);
+    y += 78;
+
+    // Barcode
+    const seed = `${viewYear}${pad(viewMonth + 1)}${r.count}`;
+    let bx = W / 2 - 180;
+    ctx.fillStyle = "#163044";
+    for (let i = 0; i < 48; i++) {
+      const ch = seed.charCodeAt(i % seed.length);
+      const bw = ((ch + i * 7) % 4) + 2;
+      if (i % 2 === 0 || (ch + i) % 3 === 0) {
+        ctx.fillRect(bx, y, bw, 76);
+      }
+      bx += bw + 3.2;
+    }
+
+    canvas.toBlob(blob => {
+      if (!blob) {
+        showToast("이미지 생성에 실패했어요");
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `afoo-log-${viewYear}-${pad(viewMonth + 1)}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("영수증 PNG를 준비했어요!");
+    }, "image/png");
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  // Config modal
+  function openCfgModal(isOnboarding) {
+    cfgDraft = loadCfg();
+    document.getElementById("cfgModalTitle").textContent =
+      isOnboarding ? "반가워요! 어푸로그 시작 설정" : "수영 목표 및 설정";
+    document.getElementById("btnSaveCfg").textContent =
+      isOnboarding ? "저장하고 시작하기" : "설정 저장하기";
+    document.getElementById("cfgFee").value = cfgDraft.fee > 0 ? cfgDraft.fee : "";
+    document.getElementById("cfgGoal").value = cfgDraft.goal;
+    syncCfgChips();
+    document.getElementById("cfgModal").classList.add("open");
+  }
+
+  function syncCfgChips() {
+    document.querySelectorAll("#cfgTypeGroup .chip-btn").forEach(btn => {
+      btn.classList.toggle("selected", btn.dataset.val === cfgDraft.type);
+    });
+    document.querySelectorAll("#cfgDowGroup .dow-btn").forEach(btn => {
+      btn.classList.toggle("selected", cfgDraft.dows.includes(Number(btn.dataset.val)));
+    });
+    document.querySelectorAll("#cfgLaneGroup .chip-btn").forEach(btn => {
+      btn.classList.toggle("selected", Number(btn.dataset.val) === cfgDraft.lane);
+    });
+  }
+
+  // Log modal
+  function openLogModal(dk) {
+    activeDateKey = dk;
+    deleteConfirmArmed = false;
+    const cfg = loadCfg();
+    const parts = dk.split("-");
+    document.getElementById("logModalTitle").textContent = `${Number(parts[1])}월 ${Number(parts[2])}일 수영 기록`;
+
+    let existing = null;
+    try {
+      const raw = localStorage.getItem(LOG_PREFIX + dk);
+      if (raw) existing = JSON.parse(raw);
+    } catch (e) {}
+
+    if (existing) {
+      logDraft = {
+        attended: Boolean(existing.attended),
+        strokes: Array.isArray(existing.strokes) ? [...existing.strokes] : [],
+        laps: existing.laps || "",
+        dist: existing.dist || "",
+        cond: existing.cond || "중",
+        memo: existing.memo || ""
+      };
+      document.getElementById("btnDeleteLog").style.display = "inline-flex";
+      document.getElementById("btnDeleteLog").textContent = "삭제";
+    } else {
+      logDraft = { attended: true, strokes: [], laps: "", dist: "", cond: "중", memo: "" };
+      document.getElementById("btnDeleteLog").style.display = "none";
+    }
+
+    document.getElementById("logLaps").value = logDraft.laps;
+    document.getElementById("logDist").value = logDraft.dist;
+    document.getElementById("logMemo").value = logDraft.memo;
+    document.getElementById("lapsHint").textContent =
+      cfg.lane > 0 ? `${cfg.lane}m 레인 기준 자동 환산` : "레인 무관: 총 거리를 직접 입력해 주세요";
+
+    syncLogModalUI();
+    document.getElementById("logModal").classList.add("open");
+  }
+
+  function syncLogModalUI() {
+    const sBtn = document.getElementById("btnToggleStamp");
+    sBtn.classList.toggle("stamped", logDraft.attended);
+    document.getElementById("stampBtnIcon").textContent = logDraft.attended ? "✅" : "💧";
+    document.getElementById("stampBtnText").textContent =
+      logDraft.attended ? "출석 도장 쾅! 완료됨" : "터치해서 출석 도장 찍기";
+
+    const sWrap = document.getElementById("logStrokeGroup");
+    sWrap.innerHTML = STROKES.map(s => {
+      const sel = logDraft.strokes.includes(s) ? "selected" : "";
+      return `<button type="button" class="chip-btn ${sel}" data-stroke="${s}">${s}</button>`;
+    }).join("");
+    sWrap.querySelectorAll("[data-stroke]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const s = btn.dataset.stroke;
+        if (logDraft.strokes.includes(s)) {
+          logDraft.strokes = logDraft.strokes.filter(x => x !== s);
+        } else {
+          logDraft.strokes.push(s);
+        }
+        if (!logDraft.attended) logDraft.attended = true;
+        syncLogModalUI();
+      });
+    });
+
+    document.querySelectorAll("#logCondGroup .chip-btn").forEach(btn => {
+      btn.classList.toggle("selected", btn.dataset.val === logDraft.cond);
+    });
+  }
+
+  // Event wiring
+  document.getElementById("btnSettings").addEventListener("click", () => openCfgModal(false));
+  document.getElementById("btnCloseCfg").addEventListener("click", () => {
+    document.getElementById("cfgModal").classList.remove("open");
+  });
+
+  document.querySelectorAll("#cfgTypeGroup .chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => { cfgDraft.type = btn.dataset.val; syncCfgChips(); });
+  });
+
+  document.querySelectorAll("#cfgDowGroup .dow-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = Number(btn.dataset.val);
+      if (cfgDraft.dows.includes(val)) cfgDraft.dows = cfgDraft.dows.filter(x => x !== val);
+      else cfgDraft.dows.push(val);
+      const rec = countTargetDaysInMonth(viewYear, viewMonth, cfgDraft.dows);
+      if (rec > 0) document.getElementById("cfgGoal").value = rec;
+      syncCfgChips();
+    });
+  });
+
+  document.querySelectorAll("#cfgLaneGroup .chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => { cfgDraft.lane = Number(btn.dataset.val); syncCfgChips(); });
+  });
+
+  document.getElementById("btnSaveCfg").addEventListener("click", () => {
+    const fee = Math.max(0, Number(document.getElementById("cfgFee").value) || 0);
+    const goal = Math.max(1, Math.min(31, Number(document.getElementById("cfgGoal").value) || 12));
+    saveCfg({ type: cfgDraft.type, dows: cfgDraft.dows, fee, goal, lane: cfgDraft.lane });
+    document.getElementById("cfgModal").classList.remove("open");
+    renderAll();
+    showToast("설정이 저장됐어요!");
+  });
+
+  document.getElementById("btnQuickToday").addEventListener("click", () => {
+    viewYear = today.getFullYear();
+    viewMonth = today.getMonth();
+    renderAll();
+    openLogModal(todayKey());
+  });
+
+  document.getElementById("btnCloseLog").addEventListener("click", () => {
+    document.getElementById("logModal").classList.remove("open");
+  });
+
+  document.getElementById("btnToggleStamp").addEventListener("click", () => {
+    logDraft.attended = !logDraft.attended;
+    syncLogModalUI();
+  });
+
+  document.querySelectorAll("#logCondGroup .chip-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      logDraft.cond = btn.dataset.val;
+      syncLogModalUI();
+    });
+  });
+
+  document.getElementById("logLaps").addEventListener("input", (e) => {
+    const laps = Number(e.target.value) || 0;
+    const cfg = loadCfg();
+    if (cfg.lane > 0 && laps > 0) {
+      document.getElementById("logDist").value = laps * cfg.lane;
+    }
+  });
+
+  document.getElementById("btnSaveLog").addEventListener("click", () => {
+    if (!activeDateKey) return;
+    if (!logDraft.attended) {
+      localStorage.removeItem(LOG_PREFIX + activeDateKey);
+      document.getElementById("logModal").classList.remove("open");
+      renderAll();
+      showToast("출석 기록을 비웠어요");
+      return;
+    }
+    const payload = {
+      attended: true,
+      strokes: logDraft.strokes,
+      laps: Number(document.getElementById("logLaps").value) || 0,
+      dist: Number(document.getElementById("logDist").value) || 0,
+      cond: logDraft.cond,
+      memo: document.getElementById("logMemo").value.trim()
+    };
+    localStorage.setItem(LOG_PREFIX + activeDateKey, JSON.stringify(payload));
+    document.getElementById("logModal").classList.remove("open");
+    renderAll();
+    showToast("출석 도장 저장 완료! 💧");
+  });
+
+  document.getElementById("btnDeleteLog").addEventListener("click", () => {
+    if (!activeDateKey) return;
+    if (!deleteConfirmArmed) {
+      deleteConfirmArmed = true;
+      document.getElementById("btnDeleteLog").textContent = "정말 삭제?";
+      return;
+    }
+    localStorage.removeItem(LOG_PREFIX + activeDateKey);
+    document.getElementById("logModal").classList.remove("open");
+    renderAll();
+    showToast("기록을 삭제했어요");
+  });
+
+  // Month nav
+  function shiftMonth(delta) {
+    viewMonth += delta;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderAll();
+  }
+  document.getElementById("btnPrevMonth").addEventListener("click", () => shiftMonth(-1));
+  document.getElementById("btnNextMonth").addEventListener("click", () => shiftMonth(1));
+  document.getElementById("btnRcpPrev").addEventListener("click", () => shiftMonth(-1));
+  document.getElementById("btnRcpNext").addEventListener("click", () => shiftMonth(1));
+
+  // Receipt export
+  document.getElementById("btnShareReceipt").addEventListener("click", exportReceiptImage);
+
+  // Tabs
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("viewCalendar").classList.toggle("active", activeTab === "calendar");
+      document.getElementById("viewStats").classList.toggle("active", activeTab === "stats");
+      document.getElementById("viewReceipt").classList.toggle("active", activeTab === "receipt");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  // Init
+  renderAll();
+  if (!localStorage.getItem(ONBOARD_KEY)) {
+    openCfgModal(true);
+  }
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
