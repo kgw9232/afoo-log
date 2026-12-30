@@ -1255,6 +1255,39 @@ button, input, select, textarea {
   color: var(--ink-sub);
 }
 
+.pool-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pool-head-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pool-head-link:active {
+  opacity: 0.78;
+}
+
+.pool-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--pool);
+  background: var(--surface);
+  color: var(--pool-deep);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.pool-link-btn:active { transform: scale(0.98); }
+
 .pool-visit-btn {
   width: 100%;
   min-height: 44px;
@@ -2351,6 +2384,7 @@ button, input, select, textarea {
       icon: "♨️",
       name: "이천 테르메덴 풀앤스파",
       area: "경기 이천시 모가면",
+      url: "https://termeden.com/",
       desc: "독일식 바데하우스를 모티브로 한 대표 온천 스파예요. 실내 바데풀과 숲속 야외 인피니티풀, 불빛과 함께하는 파이어배스가 유명해요.",
       tags: ["독일식 바데풀", "숲속 노천탕", "인피니티풀"]
     },
@@ -2360,6 +2394,7 @@ button, input, select, textarea {
       icon: "🌲",
       name: "제천 포레스트 리솜 해브나인 스파",
       area: "충북 제천시 백운면",
+      url: "http://www.resom.co.kr/resomTree/spa/spa.asp",
       desc: "해발 500m 숲을 마주 보는 인피니티풀과 커다란 돌을 파내 만든 프라이빗 스톤스파가 매력인 힐링 스파예요.",
       tags: ["해발 500m 숲 뷰", "스톤스파", "바데풀"]
     },
@@ -2369,6 +2404,7 @@ button, input, select, textarea {
       icon: "🌙",
       name: "아산 파라다이스 스파 도고",
       area: "충남 아산시 선장면",
+      url: "https://www.paradisespa.co.kr/",
       desc: "국민보양온천 1호로 꼽히는 곳이에요. 겨울에도 가동되는 온천 파도풀과 150m 실외 유수풀, 밤에 즐기는 나이트 스파가 인기예요.",
       tags: ["국민보양온천", "150m 유수풀", "나이트 스파"]
     },
@@ -2378,6 +2414,7 @@ button, input, select, textarea {
       icon: "🫧",
       name: "아산 스파비스",
       area: "충남 아산시 음봉면",
+      url: "https://www.spavis.co.kr/",
       desc: "천연 온천수로 채운 실내·외 워터파크예요. 대형 파도풀과 야외 노천스파, 버블마사지존까지 물놀이와 휴식을 한 번에 즐길 수 있어요.",
       tags: ["천연 온천수", "실내 온수풀", "노천스파"]
     },
@@ -2387,6 +2424,7 @@ button, input, select, textarea {
       icon: "🍃",
       name: "포천 신북온천 스프링폴",
       area: "경기 포천시 신북면",
+      url: "https://shinbukresort.com/",
       desc: "서울 근교에서 가깝게 찾는 천연 중탄산나트륨 온천이에요. 자연 휴양림 속 야외 노천탕과 바데풀이 있어 주말 당일치기에 딱이에요.",
       tags: ["서울 근교", "중탄산나트륨수", "바데풀"]
     },
@@ -2396,6 +2434,7 @@ button, input, select, textarea {
       icon: "🔥",
       name: "예산 스플라스 리솜",
       area: "충남 예산군 덕산면",
+      url: "https://www.resom.co.kr/spa/main/main.asp",
       desc: "600년 내력의 덕산온천수를 쓰는 워터파크예요. 겨울에도 따뜻한 야외 급류 파도풀과 15개 노천탕이 이색적이에요.",
       tags: ["덕산온천수", "급류 파도풀", "15개 노천탕"]
     },
@@ -2405,6 +2444,7 @@ button, input, select, textarea {
       icon: "🤿",
       name: "가평 K-26",
       area: "경기 가평군 청평면",
+      url: "https://k-26.com/",
       desc: "최대 수심 26m의 실내 잠수풀이에요. 연중 28~29도 따뜻한 물속에서 수직·수평 동굴과 에어포켓을 체험할 수 있어요.",
       tags: ["수심 26m", "수중 동굴", "연중 28~29도"]
     },
@@ -2414,6 +2454,7 @@ button, input, select, textarea {
       icon: "🌊",
       name: "용인 딥스테이션",
       area: "경기 용인시 처인구",
+      url: "https://deepstation.kr/",
       desc: "최대 수심 36m로 국내에서 손꼽히는 깊은 실내 다이빙풀이에요. 단계별 수심 존이 잘 나뉘어 있어 프리·스쿠버 연습에 알맞아요.",
       tags: ["수심 36m", "단계별 수심", "프리·스쿠버"]
     },
@@ -2423,6 +2464,7 @@ button, input, select, textarea {
       icon: "📸",
       name: "시흥 파라다이브",
       area: "경기 시흥시",
+      url: "https://www.paradive.co.kr/service/pc/index.php",
       desc: "수심 35m 규모의 테마형 다이빙풀이에요. 물속 구조물과 포토존이 꾸며져 있어 이색 체험과 수중 촬영으로 많이 찾아요.",
       tags: ["수심 35m", "테마 구조물", "수중 촬영"]
     }
@@ -2471,21 +2513,26 @@ button, input, select, textarea {
       const visited = isPoolVisited(p.id);
       return `
         <article class="pool-card${visited ? " visited" : ""}">
-          <div class="tip-head">
-            <div class="tip-title-wrap">
-              <span class="tip-icon" aria-hidden="true">${p.icon}</span>
-              <h3 class="tip-title" style="margin:0;">${escapeHtml(p.name)}</h3>
+          <a class="pool-head-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">
+            <div class="tip-head">
+              <div class="tip-title-wrap">
+                <span class="tip-icon" aria-hidden="true">${p.icon}</span>
+                <h3 class="tip-title" style="margin:0;">${escapeHtml(p.name)}</h3>
+              </div>
+              <span class="tip-cat">${escapeHtml(p.cat)}</span>
             </div>
-            <span class="tip-cat">${escapeHtml(p.cat)}</span>
+            <div class="pool-meta">📍 ${escapeHtml(p.area)}</div>
+            <p class="pool-desc">${escapeHtml(p.desc)}</p>
+            <div class="pool-tags">
+              ${p.tags.map(t => `<span class="pool-tag">#${escapeHtml(t)}</span>`).join("")}
+            </div>
+          </a>
+          <div class="pool-actions">
+            <a class="pool-link-btn" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">홈페이지 ↗</a>
+            <button type="button" class="pool-visit-btn" data-visit-pool="${escapeHtml(p.id)}">
+              ${visited ? "✅ 방문 완료" : "방문 체크"}
+            </button>
           </div>
-          <div class="pool-meta">📍 ${escapeHtml(p.area)}</div>
-          <p class="pool-desc">${escapeHtml(p.desc)}</p>
-          <div class="pool-tags">
-            ${p.tags.map(t => `<span class="pool-tag">#${escapeHtml(t)}</span>`).join("")}
-          </div>
-          <button type="button" class="pool-visit-btn" data-visit-pool="${escapeHtml(p.id)}">
-            ${visited ? "✅ 방문 완료 · 다시 눌러 해제" : "다녀온 곳으로 체크하기"}
-          </button>
         </article>
       `;
     }).join("");
