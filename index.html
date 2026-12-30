@@ -959,8 +959,8 @@ button, input, select, textarea {
   width: 100%;
   max-width: 760px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
 }
 
 .nav-btn {
@@ -968,6 +968,7 @@ button, input, select, textarea {
   border-radius: 14px;
   border: none;
   background: transparent;
+  white-space: nowrap;
   color: var(--ink-mute);
   display: flex;
   flex-direction: column;
@@ -1694,54 +1695,48 @@ button, input, select, textarea {
     </div>
   </section>
 
-  <!-- 탭 3: 수영 팁 · 이색 수영장 -->
+  <!-- 탭 3: 수영 팁 -->
   <section id="viewTips" class="view">
-    <div class="tips-seg" role="tablist" aria-label="팁과 이색 수영장 전환">
-      <button type="button" class="tips-seg-btn active" data-tips-sub="tips">수영 팁</button>
-      <button type="button" class="tips-seg-btn" data-tips-sub="pools">이색 수영장</button>
+    <div class="tip-hero" id="tipHeroCard" role="button" tabindex="0" aria-label="오늘의 한 줄 팁 바꾸기">
+      <div class="tip-hero-top">
+        <span class="tip-hero-label">오늘의 한 줄 팁</span>
+        <span class="tip-hero-refresh">눌러서 다른 팁 보기 ↻</span>
+      </div>
+      <div class="tip-hero-text" id="tipHeroText"></div>
     </div>
 
-    <div id="tipsSubTips">
-      <div class="tip-hero" id="tipHeroCard" role="button" tabindex="0" aria-label="오늘의 한 줄 팁 바꾸기">
-        <div class="tip-hero-top">
-          <span class="tip-hero-label">오늘의 한 줄 팁</span>
-          <span class="tip-hero-refresh">눌러서 다른 팁 보기 ↻</span>
-        </div>
-        <div class="tip-hero-text" id="tipHeroText"></div>
-      </div>
-
-      <div class="tip-filter-row" id="tipFilterRow" role="tablist" aria-label="수영 팁 분류">
-        <button type="button" class="tip-filter-btn active" data-tip-cat="전체">전체</button>
-        <button type="button" class="tip-filter-btn" data-tip-cat="영법">영법</button>
-        <button type="button" class="tip-filter-btn" data-tip-cat="호흡·자세">호흡·자세</button>
-        <button type="button" class="tip-filter-btn" data-tip-cat="장비·관리">장비·관리</button>
-        <button type="button" class="tip-filter-btn" data-tip-cat="예절·상식">예절·상식</button>
-      </div>
-
-      <div class="tip-list" id="tipList"></div>
+    <div class="tip-filter-row" id="tipFilterRow" role="tablist" aria-label="수영 팁 분류">
+      <button type="button" class="tip-filter-btn active" data-tip-cat="전체">전체</button>
+      <button type="button" class="tip-filter-btn" data-tip-cat="영법">영법</button>
+      <button type="button" class="tip-filter-btn" data-tip-cat="호흡·자세">호흡·자세</button>
+      <button type="button" class="tip-filter-btn" data-tip-cat="장비·관리">장비·관리</button>
+      <button type="button" class="tip-filter-btn" data-tip-cat="예절·상식">예절·상식</button>
     </div>
 
-    <div id="tipsSubPools" style="display:none;">
-      <div class="pool-progress-card">
-        <div class="pool-progress-head">
-          <span class="pool-progress-title">전국 이색 수영장 도장 깨기</span>
-          <span class="pool-progress-count" id="poolVisitedCount">0 / 9곳 방문</span>
-        </div>
-        <div class="pool-progress-track">
-          <div class="pool-progress-fill" id="poolProgressFill" style="width:0%;"></div>
-        </div>
-      </div>
+    <div class="tip-list" id="tipList"></div>
+  </section>
 
-      <div class="tip-filter-row" id="poolFilterRow" role="tablist" aria-label="이색 수영장 분류">
-        <button type="button" class="tip-filter-btn active" data-pool-cat="전체">전체</button>
-        <button type="button" class="tip-filter-btn" data-pool-cat="온천·스파">온천·스파</button>
-        <button type="button" class="tip-filter-btn" data-pool-cat="딥다이빙풀">딥다이빙풀</button>
-        <button type="button" class="tip-filter-btn" data-pool-cat="방문완료">방문완료</button>
+  <!-- 탭 4: 이색 수영장 -->
+  <section id="viewPools" class="view">
+    <div class="pool-progress-card">
+      <div class="pool-progress-head">
+        <span class="pool-progress-title">전국 이색 수영장 도장 깨기</span>
+        <span class="pool-progress-count" id="poolVisitedCount">0 / 9곳 방문</span>
       </div>
-
-      <div class="tip-list" id="poolList"></div>
-      <p class="pool-note">운영시간·요금·휴무는 계절과 시설 사정에 따라 바뀔 수 있어요. 방문 전 공식 안내를 꼭 확인하세요.</p>
+      <div class="pool-progress-track">
+        <div class="pool-progress-fill" id="poolProgressFill" style="width:0%;"></div>
+      </div>
     </div>
+
+    <div class="tip-filter-row" id="poolFilterRow" role="tablist" aria-label="이색 수영장 분류">
+      <button type="button" class="tip-filter-btn active" data-pool-cat="전체">전체</button>
+      <button type="button" class="tip-filter-btn" data-pool-cat="온천·스파">온천·스파</button>
+      <button type="button" class="tip-filter-btn" data-pool-cat="딥다이빙풀">딥다이빙풀</button>
+      <button type="button" class="tip-filter-btn" data-pool-cat="방문완료">방문완료</button>
+    </div>
+
+    <div class="tip-list" id="poolList"></div>
+    <p class="pool-note">운영시간·요금·휴무는 계절과 시설 사정에 따라 바뀔 수 있어요. 방문 전 공식 안내를 꼭 확인하세요.</p>
   </section>
 
   <!-- 탭 4: 월간 수영 영수증 -->
@@ -1771,16 +1766,19 @@ button, input, select, textarea {
 <nav class="bottom-nav" aria-label="메뉴">
   <div class="bottom-nav-inner">
     <button type="button" class="nav-btn active" data-tab="calendar">
-      <span class="nav-ico">📅</span><span>출석 달력</span>
+      <span class="nav-ico">📅</span><span>달력</span>
     </button>
     <button type="button" class="nav-btn" data-tab="stats">
-      <span class="nav-ico">🏅</span><span>스탯·칭호</span>
+      <span class="nav-ico">🏅</span><span>스탯</span>
     </button>
     <button type="button" class="nav-btn" data-tab="tips">
-      <span class="nav-ico">📘</span><span>수영 팁</span>
+      <span class="nav-ico">📘</span><span>팁</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="pools">
+      <span class="nav-ico">🏝️</span><span>이색풀</span>
     </button>
     <button type="button" class="nav-btn" data-tab="receipt">
-      <span class="nav-ico">🧾</span><span>월간 영수증</span>
+      <span class="nav-ico">🧾</span><span>영수증</span>
     </button>
   </div>
 </nav>
@@ -3318,17 +3316,7 @@ button, input, select, textarea {
   // Receipt export
   document.getElementById("btnShareReceipt").addEventListener("click", exportReceiptImage);
 
-  // Tips / Unique Pools sub-segment
-  document.querySelectorAll("[data-tips-sub]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activeTipsSub = btn.dataset.tipsSub;
-      document.querySelectorAll("[data-tips-sub]").forEach(b => b.classList.toggle("active", b === btn));
-      document.getElementById("tipsSubTips").style.display = activeTipsSub === "tips" ? "block" : "none";
-      document.getElementById("tipsSubPools").style.display = activeTipsSub === "pools" ? "block" : "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
-
+  // Unique pools filter
   document.querySelectorAll("[data-pool-cat]").forEach(btn => {
     btn.addEventListener("click", () => {
       activePoolCat = btn.dataset.poolCat;
@@ -3359,6 +3347,7 @@ button, input, select, textarea {
       document.getElementById("viewCalendar").classList.toggle("active", activeTab === "calendar");
       document.getElementById("viewStats").classList.toggle("active", activeTab === "stats");
       document.getElementById("viewTips").classList.toggle("active", activeTab === "tips");
+      document.getElementById("viewPools").classList.toggle("active", activeTab === "pools");
       document.getElementById("viewReceipt").classList.toggle("active", activeTab === "receipt");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
