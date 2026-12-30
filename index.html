@@ -1138,6 +1138,162 @@ button, input, select, textarea {
   color: var(--warn);
 }
 
+/* Sub-segment switch inside Tips tab */
+.tips-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+
+.tips-seg-btn {
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink-sub);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.tips-seg-btn:active { transform: scale(0.97); }
+
+.tips-seg-btn.active {
+  background: linear-gradient(135deg, var(--pool), var(--mint));
+  color: #ffffff;
+}
+
+.pool-progress-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pool-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.pool-progress-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.pool-progress-count {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--pool-deep);
+}
+
+.pool-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.pool-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pool), var(--mint));
+  transition: width 0.25s ease;
+}
+
+.pool-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease;
+}
+
+.pool-card.visited {
+  border-color: var(--mint);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), var(--surface) 45%);
+}
+
+.pool-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pool-deep);
+  margin-bottom: 6px;
+}
+
+.pool-desc {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-sub);
+}
+
+.pool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.pool-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--ink-sub);
+}
+
+.pool-visit-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.pool-visit-btn:active { transform: scale(0.98); }
+
+.pool-card.visited .pool-visit-btn {
+  border-color: var(--mint);
+  background: var(--mint);
+  color: #ffffff;
+}
+
+.pool-empty {
+  text-align: center;
+  padding: 28px 16px;
+  border-radius: 18px;
+  border: 1.5px dashed var(--border);
+  color: var(--ink-sub);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pool-note {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink-sub);
+  text-align: center;
+}
+
 /* Modals */
 .modal-backdrop {
   position: fixed;
@@ -1505,25 +1661,54 @@ button, input, select, textarea {
     </div>
   </section>
 
-  <!-- 탭 3: 수영 팁 · 영법 상식 -->
+  <!-- 탭 3: 수영 팁 · 이색 수영장 -->
   <section id="viewTips" class="view">
-    <div class="tip-hero" id="tipHeroCard" role="button" tabindex="0" aria-label="오늘의 한 줄 팁 바꾸기">
-      <div class="tip-hero-top">
-        <span class="tip-hero-label">오늘의 한 줄 팁</span>
-        <span class="tip-hero-refresh">눌러서 다른 팁 보기 ↻</span>
+    <div class="tips-seg" role="tablist" aria-label="팁과 이색 수영장 전환">
+      <button type="button" class="tips-seg-btn active" data-tips-sub="tips">수영 팁</button>
+      <button type="button" class="tips-seg-btn" data-tips-sub="pools">이색 수영장</button>
+    </div>
+
+    <div id="tipsSubTips">
+      <div class="tip-hero" id="tipHeroCard" role="button" tabindex="0" aria-label="오늘의 한 줄 팁 바꾸기">
+        <div class="tip-hero-top">
+          <span class="tip-hero-label">오늘의 한 줄 팁</span>
+          <span class="tip-hero-refresh">눌러서 다른 팁 보기 ↻</span>
+        </div>
+        <div class="tip-hero-text" id="tipHeroText"></div>
       </div>
-      <div class="tip-hero-text" id="tipHeroText"></div>
+
+      <div class="tip-filter-row" id="tipFilterRow" role="tablist" aria-label="수영 팁 분류">
+        <button type="button" class="tip-filter-btn active" data-tip-cat="전체">전체</button>
+        <button type="button" class="tip-filter-btn" data-tip-cat="영법">영법</button>
+        <button type="button" class="tip-filter-btn" data-tip-cat="호흡·자세">호흡·자세</button>
+        <button type="button" class="tip-filter-btn" data-tip-cat="장비·관리">장비·관리</button>
+        <button type="button" class="tip-filter-btn" data-tip-cat="예절·상식">예절·상식</button>
+      </div>
+
+      <div class="tip-list" id="tipList"></div>
     </div>
 
-    <div class="tip-filter-row" id="tipFilterRow" role="tablist" aria-label="수영 팁 분류">
-      <button type="button" class="tip-filter-btn active" data-tip-cat="전체">전체</button>
-      <button type="button" class="tip-filter-btn" data-tip-cat="영법">영법</button>
-      <button type="button" class="tip-filter-btn" data-tip-cat="호흡·자세">호흡·자세</button>
-      <button type="button" class="tip-filter-btn" data-tip-cat="장비·관리">장비·관리</button>
-      <button type="button" class="tip-filter-btn" data-tip-cat="예절·상식">예절·상식</button>
-    </div>
+    <div id="tipsSubPools" style="display:none;">
+      <div class="pool-progress-card">
+        <div class="pool-progress-head">
+          <span class="pool-progress-title">전국 이색 수영장 도장 깨기</span>
+          <span class="pool-progress-count" id="poolVisitedCount">0 / 9곳 방문</span>
+        </div>
+        <div class="pool-progress-track">
+          <div class="pool-progress-fill" id="poolProgressFill" style="width:0%;"></div>
+        </div>
+      </div>
 
-    <div class="tip-list" id="tipList"></div>
+      <div class="tip-filter-row" id="poolFilterRow" role="tablist" aria-label="이색 수영장 분류">
+        <button type="button" class="tip-filter-btn active" data-pool-cat="전체">전체</button>
+        <button type="button" class="tip-filter-btn" data-pool-cat="온천·스파">온천·스파</button>
+        <button type="button" class="tip-filter-btn" data-pool-cat="딥다이빙풀">딥다이빙풀</button>
+        <button type="button" class="tip-filter-btn" data-pool-cat="방문완료">방문완료</button>
+      </div>
+
+      <div class="tip-list" id="poolList"></div>
+      <p class="pool-note">운영시간·요금·휴무는 계절과 시설 사정에 따라 바뀔 수 있어요. 방문 전 공식 안내를 꼭 확인하세요.</p>
+    </div>
   </section>
 
   <!-- 탭 4: 월간 수영 영수증 -->
@@ -2159,8 +2344,156 @@ button, input, select, textarea {
     "킥판 잡을 땐 어깨 힘을 빼고 발목에 힘 빼서 부드럽게 차 주세요."
   ];
 
+  const UNIQUE_POOLS = [
+    {
+      id: "termeden",
+      cat: "온천·스파",
+      icon: "♨️",
+      name: "이천 테르메덴 풀앤스파",
+      area: "경기 이천시 모가면",
+      desc: "독일식 바데하우스를 모티브로 한 대표 온천 스파예요. 실내 바데풀과 숲속 야외 인피니티풀, 불빛과 함께하는 파이어배스가 유명해요.",
+      tags: ["독일식 바데풀", "숲속 노천탕", "인피니티풀"]
+    },
+    {
+      id: "resom-forest",
+      cat: "온천·스파",
+      icon: "🌲",
+      name: "제천 포레스트 리솜 해브나인 스파",
+      area: "충북 제천시 백운면",
+      desc: "해발 500m 숲을 마주 보는 인피니티풀과 커다란 돌을 파내 만든 프라이빗 스톤스파가 매력인 힐링 스파예요.",
+      tags: ["해발 500m 숲 뷰", "스톤스파", "바데풀"]
+    },
+    {
+      id: "dogo",
+      cat: "온천·스파",
+      icon: "🌙",
+      name: "아산 파라다이스 스파 도고",
+      area: "충남 아산시 선장면",
+      desc: "국민보양온천 1호로 꼽히는 곳이에요. 겨울에도 가동되는 온천 파도풀과 150m 실외 유수풀, 밤에 즐기는 나이트 스파가 인기예요.",
+      tags: ["국민보양온천", "150m 유수풀", "나이트 스파"]
+    },
+    {
+      id: "spavis",
+      cat: "온천·스파",
+      icon: "🫧",
+      name: "아산 스파비스",
+      area: "충남 아산시 음봉면",
+      desc: "천연 온천수로 채운 실내·외 워터파크예요. 대형 파도풀과 야외 노천스파, 버블마사지존까지 물놀이와 휴식을 한 번에 즐길 수 있어요.",
+      tags: ["천연 온천수", "실내 온수풀", "노천스파"]
+    },
+    {
+      id: "sinbuk",
+      cat: "온천·스파",
+      icon: "🍃",
+      name: "포천 신북온천 스프링폴",
+      area: "경기 포천시 신북면",
+      desc: "서울 근교에서 가깝게 찾는 천연 중탄산나트륨 온천이에요. 자연 휴양림 속 야외 노천탕과 바데풀이 있어 주말 당일치기에 딱이에요.",
+      tags: ["서울 근교", "중탄산나트륨수", "바데풀"]
+    },
+    {
+      id: "splas",
+      cat: "온천·스파",
+      icon: "🔥",
+      name: "예산 스플라스 리솜",
+      area: "충남 예산군 덕산면",
+      desc: "600년 내력의 덕산온천수를 쓰는 워터파크예요. 겨울에도 따뜻한 야외 급류 파도풀과 15개 노천탕이 이색적이에요.",
+      tags: ["덕산온천수", "급류 파도풀", "15개 노천탕"]
+    },
+    {
+      id: "k26",
+      cat: "딥다이빙풀",
+      icon: "🤿",
+      name: "가평 K-26",
+      area: "경기 가평군 청평면",
+      desc: "최대 수심 26m의 실내 잠수풀이에요. 연중 28~29도 따뜻한 물속에서 수직·수평 동굴과 에어포켓을 체험할 수 있어요.",
+      tags: ["수심 26m", "수중 동굴", "연중 28~29도"]
+    },
+    {
+      id: "deepstation",
+      cat: "딥다이빙풀",
+      icon: "🌊",
+      name: "용인 딥스테이션",
+      area: "경기 용인시 처인구",
+      desc: "최대 수심 36m로 국내에서 손꼽히는 깊은 실내 다이빙풀이에요. 단계별 수심 존이 잘 나뉘어 있어 프리·스쿠버 연습에 알맞아요.",
+      tags: ["수심 36m", "단계별 수심", "프리·스쿠버"]
+    },
+    {
+      id: "paradive",
+      cat: "딥다이빙풀",
+      icon: "📸",
+      name: "시흥 파라다이브",
+      area: "경기 시흥시",
+      desc: "수심 35m 규모의 테마형 다이빙풀이에요. 물속 구조물과 포토존이 꾸며져 있어 이색 체험과 수중 촬영으로 많이 찾아요.",
+      tags: ["수심 35m", "테마 구조물", "수중 촬영"]
+    }
+  ];
+
   let activeTipCat = "전체";
+  let activeTipsSub = "tips";
+  let activePoolCat = "전체";
   let tipHeroIdx = Math.floor(Math.random() * QUICK_ONE_LINERS.length);
+
+  function isPoolVisited(id) {
+    try { return localStorage.getItem("afoo_visited_" + id) === "1"; } catch (e) { return false; }
+  }
+
+  function togglePoolVisited(id) {
+    const next = !isPoolVisited(id);
+    try {
+      if (next) localStorage.setItem("afoo_visited_" + id, "1");
+      else localStorage.removeItem("afoo_visited_" + id);
+    } catch (e) {}
+    renderPools();
+  }
+
+  function renderPools() {
+    const listEl = document.getElementById("poolList");
+    const countEl = document.getElementById("poolVisitedCount");
+    const fillEl = document.getElementById("poolProgressFill");
+    if (!listEl) return;
+
+    const visitedCount = UNIQUE_POOLS.filter(p => isPoolVisited(p.id)).length;
+    if (countEl) countEl.textContent = `${visitedCount} / ${UNIQUE_POOLS.length}곳 방문`;
+    if (fillEl) fillEl.style.width = `${Math.round((visitedCount / UNIQUE_POOLS.length) * 100)}%`;
+
+    const filtered = UNIQUE_POOLS.filter(p => {
+      if (activePoolCat === "전체") return true;
+      if (activePoolCat === "방문완료") return isPoolVisited(p.id);
+      return p.cat === activePoolCat;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="pool-empty">아직 체크한 방문완료 수영장이 없어요.<br>다녀온 곳의 버튼을 눌러 도장을 찍어 보세요!</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(p => {
+      const visited = isPoolVisited(p.id);
+      return `
+        <article class="pool-card${visited ? " visited" : ""}">
+          <div class="tip-head">
+            <div class="tip-title-wrap">
+              <span class="tip-icon" aria-hidden="true">${p.icon}</span>
+              <h3 class="tip-title" style="margin:0;">${escapeHtml(p.name)}</h3>
+            </div>
+            <span class="tip-cat">${escapeHtml(p.cat)}</span>
+          </div>
+          <div class="pool-meta">📍 ${escapeHtml(p.area)}</div>
+          <p class="pool-desc">${escapeHtml(p.desc)}</p>
+          <div class="pool-tags">
+            ${p.tags.map(t => `<span class="pool-tag">#${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <button type="button" class="pool-visit-btn" data-visit-pool="${escapeHtml(p.id)}">
+            ${visited ? "✅ 방문 완료 · 다시 눌러 해제" : "다녀온 곳으로 체크하기"}
+          </button>
+        </article>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll("[data-visit-pool]").forEach(btn => {
+      btn.addEventListener("click", () => togglePoolVisited(btn.dataset.visitPool));
+    });
+  }
 
   function renderTips() {
     const heroEl = document.getElementById("tipHeroText");
@@ -2226,6 +2559,7 @@ button, input, select, textarea {
     renderRecentLogs(monthLogs, cfg);
     renderStats(stats);
     renderTips();
+    renderPools();
     renderReceipt(cfg, monthLogs, stats);
   }
 
@@ -2936,6 +3270,25 @@ button, input, select, textarea {
 
   // Receipt export
   document.getElementById("btnShareReceipt").addEventListener("click", exportReceiptImage);
+
+  // Tips / Unique Pools sub-segment
+  document.querySelectorAll("[data-tips-sub]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTipsSub = btn.dataset.tipsSub;
+      document.querySelectorAll("[data-tips-sub]").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("tipsSubTips").style.display = activeTipsSub === "tips" ? "block" : "none";
+      document.getElementById("tipsSubPools").style.display = activeTipsSub === "pools" ? "block" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  document.querySelectorAll("[data-pool-cat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activePoolCat = btn.dataset.poolCat;
+      document.querySelectorAll("[data-pool-cat]").forEach(b => b.classList.toggle("active", b === btn));
+      renderPools();
+    });
+  });
 
   // Tips interactions
   document.getElementById("tipHeroCard").addEventListener("click", () => {
