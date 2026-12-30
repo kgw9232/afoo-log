@@ -959,8 +959,8 @@ button, input, select, textarea {
   width: 100%;
   max-width: 760px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
 }
 
 .nav-btn {
@@ -989,6 +989,154 @@ button, input, select, textarea {
 /* Views */
 .view { display: none; }
 .view.active { display: block; }
+
+/* Swim Tips */
+.tip-hero {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.16));
+  border: 1.5px solid rgba(14, 165, 233, 0.35);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.tip-hero:active { transform: scale(0.985); }
+
+.tip-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tip-hero-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pool-deep);
+}
+
+.tip-hero-refresh {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+
+.tip-hero-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.48;
+}
+
+.tip-filter-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  scrollbar-width: none;
+}
+
+.tip-filter-row::-webkit-scrollbar { display: none; }
+
+.tip-filter-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-sub);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.tip-filter-btn:active { transform: scale(0.95); }
+
+.tip-filter-btn.active {
+  background: var(--pool);
+  border-color: var(--pool);
+  color: #ffffff;
+}
+
+.tip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tip-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tip-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tip-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tip-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.tip-cat {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--pool-deep);
+  white-space: nowrap;
+}
+
+.tip-points {
+  margin: 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--ink-sub);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tip-mistake {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.tip-mistake strong {
+  color: var(--warn);
+}
 
 /* Modals */
 .modal-backdrop {
@@ -1357,7 +1505,28 @@ button, input, select, textarea {
     </div>
   </section>
 
-  <!-- 탭 3: 월간 수영 영수증 -->
+  <!-- 탭 3: 수영 팁 · 영법 상식 -->
+  <section id="viewTips" class="view">
+    <div class="tip-hero" id="tipHeroCard" role="button" tabindex="0" aria-label="오늘의 한 줄 팁 바꾸기">
+      <div class="tip-hero-top">
+        <span class="tip-hero-label">오늘의 한 줄 팁</span>
+        <span class="tip-hero-refresh">눌러서 다른 팁 보기 ↻</span>
+      </div>
+      <div class="tip-hero-text" id="tipHeroText"></div>
+    </div>
+
+    <div class="tip-filter-row" id="tipFilterRow" role="tablist" aria-label="수영 팁 분류">
+      <button type="button" class="tip-filter-btn active" data-tip-cat="전체">전체</button>
+      <button type="button" class="tip-filter-btn" data-tip-cat="영법">영법</button>
+      <button type="button" class="tip-filter-btn" data-tip-cat="호흡·자세">호흡·자세</button>
+      <button type="button" class="tip-filter-btn" data-tip-cat="장비·관리">장비·관리</button>
+      <button type="button" class="tip-filter-btn" data-tip-cat="예절·상식">예절·상식</button>
+    </div>
+
+    <div class="tip-list" id="tipList"></div>
+  </section>
+
+  <!-- 탭 4: 월간 수영 영수증 -->
   <section id="viewReceipt" class="view">
     <div class="cal-nav" style="max-width:360px;margin:0 auto 12px;">
       <button type="button" class="cal-arrow" id="btnRcpPrev">&lt;</button>
@@ -1388,6 +1557,9 @@ button, input, select, textarea {
     </button>
     <button type="button" class="nav-btn" data-tab="stats">
       <span class="nav-ico">🏅</span><span>스탯·칭호</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tips">
+      <span class="nav-ico">📘</span><span>수영 팁</span>
     </button>
     <button type="button" class="nav-btn" data-tab="receipt">
       <span class="nav-ico">🧾</span><span>월간 영수증</span>
@@ -1839,6 +2011,184 @@ button, input, select, textarea {
     return { totalDays, totalDist, strokeCounts, badges, unlocked, primaryBadge, xp, lv, xpInLv, lvTitle, streak };
   }
 
+  const SWIM_TIPS = [
+    {
+      cat: "영법",
+      icon: "🏊",
+      title: "자유형",
+      points: [
+        "시선은 바닥에서 살짝 앞을 보고, 고개를 들지 않아야 하체가 뜨기 쉬워요.",
+        "발차기는 무릎보다 허벅지 뿌리에서 부드럽게, 발목 힘을 빼서 물살을 밀어내세요.",
+        "호흡할 때는 고개를 위로 들지 말고, 한쪽 귀를 팔에 붙이듯 옆으로만 돌리세요."
+      ],
+      tip: "숨 쉴 때 앞을 보면 허리가 가라앉기 쉬워요. 입수 전 '음' 하고 천천히 숨을 다 뱉어야 들이마실 때 편해요."
+    },
+    {
+      cat: "영법",
+      icon: "🔙",
+      title: "배영",
+      points: [
+        "배꼽과 골반을 수면 가까이 띄우고, 시선은 천장 한 점을 고정하세요.",
+        "손이 물에 들어갈 때는 새끼손가락부터, 밀어낼 때는 손바닥으로 물을 허벅지까지 밀어 주세요.",
+        "어깨가 번갈아 롤링되면 팔이 훨씬 가볍고 저항이 줄어들어요."
+      ],
+      tip: "벽이 가까워지면 천장 깃발 개수를 미리 세어 두면 머리 부딪힐 걱정이 줄어요."
+    },
+    {
+      cat: "영법",
+      icon: "🐸",
+      title: "평영",
+      points: [
+        "팔 당기기 → 호흡 → 발차기 → 글라이딩 순서의 리듬이 핵심이에요.",
+        "무릎을 배 쪽으로 너무 당기기보다, 발뒤꿈치를 엉덩이 가까이 접었다가 옆뒤로 차세요.",
+        "발을 모은 뒤 1초에서 2초 정도 쭉 미끄러지는 글라이딩 구간을 꼭 챙기세요."
+      ],
+      tip: "팔과 다리를 동시에 움직이면 앞으로 나가는 힘이 흩어져요. 천천히 끊어 타면 속도가 오히려 빨라져요."
+    },
+    {
+      cat: "영법",
+      icon: "🦋",
+      title: "접영",
+      points: [
+        "가슴을 먼저 눌러 주고, 그 반동이 허리와 엉덩이를 거쳐 발끝으로 흐르게 웨이브를 만드세요.",
+        "팔 한 바퀴에 발차기는 두 번, 입수 때 한 번 그리고 팔을 밀어낼 때 한 번 차는 리듬이에요.",
+        "고개만 억지로 들기보다 가슴을 낮추면 자연스럽게 턱이 수면 위로 올라와요."
+      ],
+      tip: "처음부터 힘을 많이 주면 금방 지쳐요. 작은 돌핀킥으로 리듬부터 익히는 게 훨씬 빨라요."
+    },
+    {
+      cat: "호흡·자세",
+      icon: "🫧",
+      title: "음파 호흡법",
+      points: [
+        "물속에서는 코와 입으로 '음' 소리를 내며 들이마신 숨을 천천히 끝까지 내쉬세요.",
+        "고개를 돌려 수면 위로 나오면 내쉴 시간 없이 바로 '파' 하고 가볍게 들이마시면 돼요.",
+        "숨을 참고 있으면 가슴이 긴장해서 몸이 빨리 굳고 호흡이 더 가빠져요."
+      ],
+      tip: "초반에 숨이 차는 가장 큰 이유는 덜 내쉰 상태라 새 공기가 들어갈 자리가 없기 때문이에요."
+    },
+    {
+      cat: "호흡·자세",
+      icon: "📏",
+      title: "유선형 자세",
+      points: [
+        "두 팔을 귀 뒤에 붙이고 손바닥을 겹쳐 몸을 최대한 길고 얇게 만드세요.",
+        "배꼽을 등 쪽으로 가볍게 당겨 코어를 잡으면 허리가 꺾이지 않고 수평이 유지돼요.",
+        "벽을 차고 나갈 때 2초에서 3초간 미끄러지며 저항을 줄이는 습관을 들이세요."
+      ],
+      tip: "수영 실력은 힘보다 물의 저항을 얼마나 줄이느냐에서 큰 차이가 나요."
+    },
+    {
+      cat: "호흡·자세",
+      icon: "🦵",
+      title: "킥판 드릴 활용법",
+      points: [
+        "킥판을 잡을 때 어깨에 힘이 들어가지 않도록 팔꿈치를 살짝 펴서 가볍게 얹어 두세요.",
+        "발등으로 물을 아래로 누르듯 차고, 발끝이 수면 밖으로 너무 튀지 않게 유지하세요.",
+        "강습 전 2바퀴 정도 워밍업으로 차면 본 운동에서 자세가 훨씬 안정돼요."
+      ],
+      tip: "물보라가 크게 튄다면 다리가 너무 깊거나 얕게 움직이고 있다는 신호예요."
+    },
+    {
+      cat: "장비·관리",
+      icon: "🥽",
+      title: "수경 김 서림 방지",
+      points: [
+        "안쪽 렌즈에는 코팅이 있어 손가락이나 수건으로 문지르면 김 서림이 더 심해져요.",
+        "사용 후에는 흐르는 찬물에 헹궈 물기만 털어 자연 건조하세요.",
+        "김이 자주 서린다면 수영장 입수 전 안티포그액을 한 방울 떨어뜨려 얇게 펴 주세요."
+      ],
+      tip: "렌즈 안쪽은 절대 손톱이나 거친 천으로 닦지 않는 게 수경 수명을 지키는 지름길이에요."
+    },
+    {
+      cat: "장비·관리",
+      icon: "🩲",
+      title: "수영복·수모 오래 쓰기",
+      points: [
+        "염소는 섬유를 빠르게 상하게 하니, 끝나자마자 찬물에 가볍게 헹궈 탈수하세요.",
+        "뜨거운 물이나 세탁기, 건조기, 강한 비틀어 짜기는 탄력을 확 떨어뜨려요.",
+        "수건으로 꾹꾹 눌러 물기를 뺀 뒤 그늘에서 말려 주면 훨씬 오래 입을 수 있어요."
+      ],
+      tip: "젖은 수영복을 가방 속에 오래 두면 냄새와 이염이 생기기 쉬워요."
+    },
+    {
+      cat: "예절·상식",
+      icon: "🚦",
+      title: "레인 이용 매너",
+      points: [
+        "보통 레인 안에서 우측 통행으로 돌고, 벽에서는 턴하는 사람과 겹치지 않게 한쪽으로 비켜서세요.",
+        "뒤따라오는 사람이 더 빠르면 벽에서 잠시 멈춰 먼저 보내 주는 게 서로 편해요.",
+        "추월할 때는 앞사람 발끝을 가볍게 톡 쳐서 신호한 뒤 지나가세요."
+      ],
+      tip: "같은 속도대 레인을 고르면 충돌 걱정도 줄고 운동 집중도가 올라가요."
+    },
+    {
+      cat: "예절·상식",
+      icon: "🚿",
+      title: "입수 전 샤워·준비운동",
+      points: [
+        "수영장 들어가기 전 화장·선크림·땀을 비누로 깨끗이 씻으면 수질 유지에 큰 도움이 돼요.",
+        "어깨·목·손목·발목·무릎을 3분 정도 가볍게 풀어 주면 쥐 나는 걸 줄일 수 있어요.",
+        "식사 직후에는 소화가 방해되기 쉬우니 1시간에서 2시간쯤 지나서 입수하는 게 좋아요."
+      ],
+      tip: "발에 쥐가 자주 난다면 탈수일 수 있어요. 수영 전후로 물을 조금씩 챙겨 마시세요."
+    },
+    {
+      cat: "예절·상식",
+      icon: "⏱️",
+      title: "초보자 페이스 잡기",
+      points: [
+        "처음에는 거리보다 호흡이 무너지지 않는 속도로 25m를 편하게 완주하는 게 먼저예요.",
+        "힘들 때는 무리해서 끝까지 가지 말고, 벽에서 15초 정도 쉬며 심박수를 가라앉히세요.",
+        "일주일에 2회 이상 꾸준히 물에 뜨는 감각을 유지하면 실력이 빠르게 늘어요."
+      ],
+      tip: "오늘은 어제보다 1바퀴 더 가기보다, 어제보다 더 편안하게 숨 쉬는 걸 목표로 해 보세요."
+    }
+  ];
+
+  const QUICK_ONE_LINERS = [
+    "자유형 호흡은 고개를 들지 않고 한쪽 귀를 팔에 붙이듯 옆으로 돌리세요.",
+    "숨이 차다면 물속에서 '음' 하고 끝까지 내쉬고 있는지 먼저 확인해 보세요.",
+    "수경 안쪽 렌즈는 손가락으로 문지르지 말고 찬물에 헹궈 자연 건조하세요.",
+    "평영은 팔·호흡·발차기 뒤 1초에서 2초 글라이딩이 속도를 만들어 줘요.",
+    "배영할 때 시선을 천장 한 점에 고정하면 몸이 흔들리지 않아요.",
+    "수영장 입수 전 샤워로 선크림과 화장기를 씻으면 모두에게 쾌적해요.",
+    "뒤 사람이 더 빠르면 벽에서 잠깐 비켜 주는 게 수영장 최고의 매너예요.",
+    "식사 후 1시간에서 2시간 뒤에 입수하고, 수영 전후 물을 조금씩 마셔 주세요.",
+    "접영은 힘으로 올라오기보다 가슴을 눌러 만드는 작은 웨이브가 핵심이에요.",
+    "킥판 잡을 땐 어깨 힘을 빼고 발목에 힘 빼서 부드럽게 차 주세요."
+  ];
+
+  let activeTipCat = "전체";
+  let tipHeroIdx = Math.floor(Math.random() * QUICK_ONE_LINERS.length);
+
+  function renderTips() {
+    const heroEl = document.getElementById("tipHeroText");
+    if (heroEl) heroEl.textContent = QUICK_ONE_LINERS[tipHeroIdx % QUICK_ONE_LINERS.length];
+
+    const listEl = document.getElementById("tipList");
+    if (!listEl) return;
+    const filtered = activeTipCat === "전체"
+      ? SWIM_TIPS
+      : SWIM_TIPS.filter(t => t.cat === activeTipCat);
+
+    listEl.innerHTML = filtered.map(item => `
+      <article class="tip-card">
+        <div class="tip-head">
+          <div class="tip-title-wrap">
+            <span class="tip-icon" aria-hidden="true">${item.icon}</span>
+            <h3 class="tip-title" style="margin:0;">${escapeHtml(item.title)}</h3>
+          </div>
+          <span class="tip-cat">${escapeHtml(item.cat)}</span>
+        </div>
+        <ul class="tip-points">
+          ${item.points.map(p => `<li>${escapeHtml(p)}</li>`).join("")}
+        </ul>
+        <div class="tip-mistake"><strong>콕 짚기 · </strong>${escapeHtml(item.tip)}</div>
+      </article>
+    `).join("");
+  }
+
   function renderAll() {
     const cfg = loadCfg();
     const allLogs = getAllLogs();
@@ -1875,6 +2225,7 @@ button, input, select, textarea {
     renderRoiCard(cfg, monthLogs, goal);
     renderRecentLogs(monthLogs, cfg);
     renderStats(stats);
+    renderTips();
     renderReceipt(cfg, monthLogs, stats);
   }
 
@@ -2586,6 +2937,20 @@ button, input, select, textarea {
   // Receipt export
   document.getElementById("btnShareReceipt").addEventListener("click", exportReceiptImage);
 
+  // Tips interactions
+  document.getElementById("tipHeroCard").addEventListener("click", () => {
+    tipHeroIdx = (tipHeroIdx + 1) % QUICK_ONE_LINERS.length;
+    document.getElementById("tipHeroText").textContent = QUICK_ONE_LINERS[tipHeroIdx];
+  });
+
+  document.querySelectorAll("[data-tip-cat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeTipCat = btn.dataset.tipCat;
+      document.querySelectorAll("[data-tip-cat]").forEach(b => b.classList.toggle("active", b === btn));
+      renderTips();
+    });
+  });
+
   // Tabs
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -2593,6 +2958,7 @@ button, input, select, textarea {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
       document.getElementById("viewCalendar").classList.toggle("active", activeTab === "calendar");
       document.getElementById("viewStats").classList.toggle("active", activeTab === "stats");
+      document.getElementById("viewTips").classList.toggle("active", activeTab === "tips");
       document.getElementById("viewReceipt").classList.toggle("active", activeTab === "receipt");
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
