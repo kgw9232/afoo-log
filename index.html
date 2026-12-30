@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>어푸로그 - 수영 출석 & 강습비 뽕뽑기</title>
+<title>어푸로그</title>
 <meta name="theme-color" content="#0ea5e9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1324,7 +1324,7 @@ button, input, select, textarea {
       <div class="xp-box">
         <div>
           <div class="lv-pill" id="statLevel">Lv.1 물장구 입문자</div>
-          <div class="field-hint" id="statXpText">0 / 100 XP (출석 1회당 +50 XP)</div>
+          <div class="field-hint" id="statXpText">0 / 150 XP</div>
         </div>
         <div style="font-size:32px;" aria-hidden="true">🏊</div>
       </div>
@@ -1414,7 +1414,7 @@ button, input, select, textarea {
     </div>
 
     <div class="field">
-      <span class="field-label">2. 목표 요일 (복수 선택 가능)</span>
+      <span class="field-label">2. 목표 요일</span>
       <div class="dow-grid" id="cfgDowGroup">
         <button type="button" class="dow-btn" data-val="1">월</button>
         <button type="button" class="dow-btn" data-val="2">화</button>
@@ -1428,12 +1428,12 @@ button, input, select, textarea {
     </div>
 
     <div class="field">
-      <label class="field-label" for="cfgFee">3. 월 강습비 / 이용권 금액 (원)</label>
-      <input type="number" inputmode="numeric" min="0" step="1000" id="cfgFee" class="input" placeholder="예: 120000 (0원 입력 시 달성률 중심)">
+      <label class="field-label" for="cfgFee">3. 월 강습비 / 이용권 금액</label>
+      <input type="number" inputmode="numeric" min="0" step="1000" id="cfgFee" class="input" placeholder="예: 120000">
     </div>
 
     <div class="field">
-      <label class="field-label" for="cfgGoal">4. 월 목표 출석 횟수 (회)</label>
+      <label class="field-label" for="cfgGoal">4. 월 목표 출석 횟수</label>
       <input type="number" inputmode="numeric" min="1" max="31" id="cfgGoal" class="input" placeholder="예: 12">
     </div>
 
@@ -1466,28 +1466,28 @@ button, input, select, textarea {
     </button>
 
     <div class="field">
-      <span class="field-label">출석 유형 (강습비 단가 계산 기준)</span>
+      <span class="field-label">출석 유형</span>
       <div class="chip-group" id="logSessionGroup">
-        <button type="button" class="chip-btn" data-val="강습">💧 강습 (강습비 포함)</button>
-        <button type="button" class="chip-btn" data-val="자유수영">🏊 자유수영 (강습비 제외)</button>
+        <button type="button" class="chip-btn" data-val="강습">💧 강습</button>
+        <button type="button" class="chip-btn" data-val="자유수영">🏊 자유수영</button>
       </div>
       <div class="field-hint">자유수영으로 저장하면 강습비 1회당 단가에서 나눠지지 않아요.</div>
     </div>
 
     <div class="field">
-      <span class="field-label">오늘 한 영법 / 활동 (다중 선택)</span>
+      <span class="field-label">오늘 한 영법 / 활동</span>
       <div class="chip-group" id="logStrokeGroup"></div>
     </div>
 
     <div class="field">
-      <span class="field-label">오늘 수영 거리 (선택)</span>
+      <span class="field-label">오늘 수영 거리</span>
       <div class="dist-grid">
         <div>
           <input type="number" inputmode="numeric" min="0" id="logLaps" class="input" placeholder="바퀴 수">
           <div class="field-hint" id="lapsHint">25m 레인 기준 자동 환산</div>
         </div>
         <div>
-          <input type="number" inputmode="numeric" min="0" step="25" id="logDist" class="input" placeholder="총 거리(m)">
+          <input type="number" inputmode="numeric" min="0" step="25" id="logDist" class="input" placeholder="총 거리 m">
           <div class="field-hint">직접 입력도 가능해요</div>
         </div>
       </div>
@@ -1503,15 +1503,15 @@ button, input, select, textarea {
     </div>
 
     <div class="field">
-      <label class="field-label" for="logMemo">오늘의 1줄 메모 (선택)</label>
+      <label class="field-label" for="logMemo">오늘의 1줄 메모</label>
       <input type="text" id="logMemo" class="input" maxlength="80" placeholder="강사님 피드백이나 오늘 기분을 남겨 보세요">
     </div>
 
     <div class="field">
-      <span class="field-label">오늘의 사진 (선택)</span>
+      <span class="field-label">오늘의 사진</span>
       <div class="photo-box">
         <input type="file" id="logPhotoInput" accept="image/*" style="display:none;">
-        <label class="photo-pick-btn" for="logPhotoInput" id="logPhotoPickLabel">📷 사진 첨부하기 (자동 압축 저장)</label>
+        <label class="photo-pick-btn" for="logPhotoInput" id="logPhotoPickLabel">📷 사진 첨부하기</label>
         <div class="photo-preview-wrap" id="logPhotoPreviewWrap" style="display:none;">
           <img id="logPhotoPreviewImg" class="photo-preview-img" alt="첨부 사진 미리보기">
           <button type="button" class="photo-remove-btn" id="btnRemovePhoto">사진 삭제</button>
@@ -1819,8 +1819,8 @@ button, input, select, textarea {
         unlocked: Boolean(masterStroke),
         hint: "한 가지 영법 10회 달성"
       },
-      { id: "winter", icon: "❄️", name: "한파 돌파자", unlocked: hasWinter, hint: "겨울(12~2월) 출석 시 해금" },
-      { id: "summer", icon: "☀️", name: "무더위 격파자", unlocked: hasSummer, hint: "여름(6~8월) 출석 시 해금" },
+      { id: "winter", icon: "❄️", name: "한파 돌파자", unlocked: hasWinter, hint: "12~2월 출석 시 해금" },
+      { id: "summer", icon: "☀️", name: "무더위 격파자", unlocked: hasSummer, hint: "6~8월 출석 시 해금" },
       { id: "dist10k", icon: "🌊", name: "10km 수영러", unlocked: totalDist >= 10000, hint: "누적 거리 10,000m 달성" }
     ];
 
@@ -1965,7 +1965,7 @@ button, input, select, textarea {
       } else {
         badge.textContent = "자유 기록";
         price.textContent = `목표까지 ${remain}회 남음`;
-        sub.textContent = `현재 ${totalCount}회 (강습 ${lessonCount} · 자수 ${freeCount}) / 목표 ${goal}회`;
+        sub.textContent = `현재 ${totalCount}회 · 강습 ${lessonCount} · 자수 ${freeCount} / 목표 ${goal}회`;
       }
       return;
     }
@@ -1990,7 +1990,7 @@ button, input, select, textarea {
     }
 
     const actualUnit = cfg.fee / billingCount;
-    const extraFreeNote = isLessonBilling && freeCount > 0 ? ` (자수 ${freeCount}회 제외)` : "";
+    const extraFreeNote = isLessonBilling && freeCount > 0 ? ` · 자수 ${freeCount}회 제외` : "";
     if (billingCount >= goal || actualUnit <= targetUnit) {
       card.classList.add("state-good");
       badge.classList.add("good");
@@ -2004,7 +2004,7 @@ button, input, select, textarea {
       price.classList.add("expensive");
       badge.textContent = "아직 비싼 수영 중";
       price.textContent = `1회 ${fmtWon(actualUnit)}`;
-      sub.textContent = `월 ${fmtWon(cfg.fee)} ÷ ${billingLabel} ${billingCount}회${extraFreeNote} · 목표(${fmtWon(targetUnit)})까지 ${goal - billingCount}회 남았어요.`;
+      sub.textContent = `월 ${fmtWon(cfg.fee)} ÷ ${billingLabel} ${billingCount}회${extraFreeNote} · 목표 ${fmtWon(targetUnit)}까지 ${goal - billingCount}회 남았어요.`;
     }
   }
 
@@ -2044,7 +2044,7 @@ button, input, select, textarea {
 
   function renderStats(stats) {
     document.getElementById("statLevel").textContent = `Lv.${stats.lv} ${stats.lvTitle}`;
-    document.getElementById("statXpText").textContent = `${stats.xpInLv} / 150 XP (누적 ${stats.xp} XP)`;
+    document.getElementById("statXpText").textContent = `${stats.xpInLv} / 150 XP · 누적 ${stats.xp} XP`;
     document.getElementById("statXpBar").style.width = `${Math.round((stats.xpInLv / 150) * 100)}%`;
     document.getElementById("statTotalDays").textContent = `${stats.totalDays}회`;
     document.getElementById("statTotalDist").textContent = `${fmtNum(stats.totalDist)}m`;
@@ -2088,7 +2088,7 @@ button, input, select, textarea {
     let topStroke = "기록 없음";
     let maxS = 0;
     Object.keys(sCnt).forEach(s => {
-      if (sCnt[s] > maxS) { maxS = sCnt[s]; topStroke = `${s} (${sCnt[s]}회)`; }
+      if (sCnt[s] > maxS) { maxS = sCnt[s]; topStroke = `${s} ${sCnt[s]}회`; }
     });
     const feeText = cfg.fee > 0 ? fmtWon(cfg.fee) : "무료 / 미입력";
     const unitText = cfg.fee > 0
@@ -2113,7 +2113,7 @@ button, input, select, textarea {
       feeText,
       unitText,
       badge: stats.primaryBadge,
-      typeText: `${cfg.type} (${cfg.lane === 0 ? "레인 무관" : cfg.lane + "m"})`
+      typeText: `${cfg.type} · ${cfg.lane === 0 ? "레인 무관" : cfg.lane + "m"}`
     };
   }
 
@@ -2338,7 +2338,7 @@ button, input, select, textarea {
     const parts = dk.split("-");
     const holidayName = getHolidayName(dk);
     document.getElementById("logModalTitle").textContent =
-      `${Number(parts[1])}월 ${Number(parts[2])}일${holidayName ? " (" + holidayName + ")" : ""} 수영 기록`;
+      `${Number(parts[1])}월 ${Number(parts[2])}일${holidayName ? " · " + holidayName : ""} 수영 기록`;
 
     let existing = null;
     try {
@@ -2411,7 +2411,7 @@ button, input, select, textarea {
     } else {
       pImg.src = "";
       pWrap.style.display = "none";
-      pLabel.textContent = "📷 사진 첨부하기 (자동 압축 저장)";
+      pLabel.textContent = "📷 사진 첨부하기";
     }
 
     const sWrap = document.getElementById("logStrokeGroup");
@@ -2603,12 +2603,14 @@ button, input, select, textarea {
   if (!localStorage.getItem(ONBOARD_KEY)) {
     openCfgModal(true);
   }
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    });
-  }
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
