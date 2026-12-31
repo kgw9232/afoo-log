@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>어푸로그</title>
-  <meta name="theme-color" content="#0ea5e9">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="어푸로그">
+<meta name="theme-color" content="#0284c7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="어푸로그">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
 <style>
 /*
   디자인 구상 (own-look.md):
@@ -1594,6 +1595,188 @@ button, input, select, textarea {
       border-color: rgba(251,146,60,0.35);
     }
   }
+/* Character Customizer */
+.avatar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.avatar-stage-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar-stage {
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  cursor: pointer;
+  background: #dff3ff;
+  transition: transform 0.16s ease;
+}
+
+.avatar-stage:active { transform: scale(0.95); }
+.avatar-stage svg { display: block; width: 100%; height: 100%; }
+
+.avatar-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.avatar-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.avatar-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.avatar-unlock-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-mint);
+  color: var(--mint);
+}
+
+.avatar-btn-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.avatar-mini-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.avatar-mini-btn.primary {
+  background: var(--pool);
+  border-color: var(--pool);
+  color: #fff;
+}
+
+.avatar-mini-btn:active { transform: scale(0.95); }
+
+.avatar-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+}
+
+.avatar-drawer.open { display: flex; }
+
+.avatar-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.avatar-tab-btn {
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-sub);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.avatar-tab-btn.active {
+  background: var(--pool);
+  border-color: var(--pool);
+  color: #fff;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.avatar-opt {
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.avatar-opt:active { transform: scale(0.96); }
+
+.avatar-opt.selected {
+  border-color: var(--pool);
+  background: var(--surface);
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18);
+}
+
+.avatar-opt.locked {
+  opacity: 0.56;
+  background: var(--surface);
+  border-style: dashed;
+}
+
+.avatar-opt-preview {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e6f6ff;
+}
+
+.avatar-opt-preview svg { display: block; width: 100%; height: 100%; }
+
+.avatar-opt-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.avatar-opt-hint {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-mute);
+}
+
 </style>
 </head>
 <body>
@@ -1690,6 +1873,33 @@ button, input, select, textarea {
 
   <!-- 탭 2: 나의 수영 스탯 & 칭호 -->
   <section id="viewStats" class="view">
+    <div class="card avatar-card">
+      <div class="avatar-stage-wrap">
+        <div class="avatar-stage" id="avatarStage" role="button" tabindex="0" aria-label="수영 캐릭터 꾸미기 열기"></div>
+        <div class="avatar-info">
+          <div class="avatar-name-row">
+            <span class="avatar-title" id="avatarTitle">하얀 물범</span>
+            <span class="avatar-unlock-pill" id="avatarUnlockPill">0 / 0 해금</span>
+          </div>
+          <div class="field-hint" id="avatarSubtitle">출석 XP로 수영모·수경·튜브·배경이 하나씩 열려요.</div>
+          <div class="avatar-btn-row">
+            <button type="button" class="avatar-mini-btn primary" id="btnToggleAvatarEdit">캐릭터 꾸미기</button>
+            <button type="button" class="avatar-mini-btn" id="btnRandomAvatar">랜덤 조합</button>
+          </div>
+        </div>
+      </div>
+      <div class="avatar-drawer" id="avatarDrawer">
+        <div class="avatar-tabs" id="avatarPartTabs" role="tablist" aria-label="캐릭터 파츠 분류">
+          <button type="button" class="avatar-tab-btn active" data-part="animal">동물</button>
+          <button type="button" class="avatar-tab-btn" data-part="cap">수영모</button>
+          <button type="button" class="avatar-tab-btn" data-part="goggles">수경</button>
+          <button type="button" class="avatar-tab-btn" data-part="tube">튜브</button>
+          <button type="button" class="avatar-tab-btn" data-part="bg">배경</button>
+        </div>
+        <div class="avatar-grid" id="avatarPartGrid"></div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="xp-box">
         <div>
@@ -2876,7 +3086,241 @@ button, input, select, textarea {
     });
   }
 
+  // Avatar Customizer (Animal Swim Character)
+  const AVATAR_KEY = "afoo_avatar";
+  const AVATAR_DEFAULT = { animal: "seal", cap: "sky", goggles: "clear", tube: "none", bg: "pool" };
+  let activeAvatarTab = "animal";
+  let avatarDrawerOpen = false;
+  let lastAvatarStats = null;
+
+  const AVATAR_PARTS = {
+    animal: [
+      { id: "seal", name: "하얀 물범", needXp: 0, hint: "기본" },
+      { id: "duck", name: "노랑 오리", needXp: 0, hint: "기본" },
+      { id: "cat", name: "크림 고양이", needDays: 1, hint: "출석 1회" },
+      { id: "penguin", name: "꼬마 펭귄", needDays: 3, hint: "출석 3회" },
+      { id: "otter", name: "아기 수달", needDays: 5, hint: "출석 5회" },
+      { id: "bear", name: "코코아 곰", needXp: 300, hint: "누적 300 XP" }
+    ],
+    cap: [
+      { id: "none", name: "맨머리", needXp: 0, hint: "기본", color: "" },
+      { id: "sky", name: "스카이 모자", needXp: 0, hint: "기본", color: "#38bdf8" },
+      { id: "mint", name: "민트 모자", needDays: 2, hint: "출석 2회", color: "#2dd4bf" },
+      { id: "coral", name: "코랄 모자", needDays: 5, hint: "출석 5회", color: "#fb7185" },
+      { id: "lemon", name: "레몬 모자", needXp: 200, hint: "누적 200 XP", color: "#facc15" },
+      { id: "navy", name: "선수 네이비", needDays: 10, hint: "출석 10회", color: "#1e3a8a" }
+    ],
+    goggles: [
+      { id: "none", name: "미착용", needXp: 0, hint: "기본" },
+      { id: "clear", name: "클리어 수경", needXp: 0, hint: "기본", frame: "#0284c7", lens: "#bae6fd" },
+      { id: "pink", name: "딸기 수경", needDays: 2, hint: "출석 2회", frame: "#ec4899", lens: "#fbcfe8" },
+      { id: "amber", name: "미러 골드", needXp: 250, hint: "누적 250 XP", frame: "#d97706", lens: "#fde68a" },
+      { id: "dark", name: "다크 미러", needDays: 7, hint: "출석 7회", frame: "#1e293b", lens: "#38bdf8" },
+      { id: "mintg", name: "민트 라임", needDays: 12, hint: "출석 12회", frame: "#059669", lens: "#99f6e4" }
+    ],
+    tube: [
+      { id: "none", name: "없음", needXp: 0, hint: "기본" },
+      { id: "stripe", name: "구명 튜브", needXp: 0, hint: "기본" },
+      { id: "duck", name: "오리 튜브", needDays: 3, hint: "출석 3회" },
+      { id: "donut", name: "도넛 튜브", needXp: 250, hint: "누적 250 XP" },
+      { id: "melon", name: "수박 튜브", needDays: 8, hint: "출석 8회" },
+      { id: "star", name: "별빛 튜브", needDays: 15, hint: "출석 15회" }
+    ],
+    bg: [
+      { id: "pool", name: "실내 수영장", needXp: 0, hint: "기본", top: "#7dd3fc", bot: "#0284c7", wave: "#bae6fd" },
+      { id: "mint", name: "아쿠아 민트", needXp: 0, hint: "기본", top: "#99f6e4", bot: "#0d9488", wave: "#ccfbf1" },
+      { id: "sunset", name: "노을 리조트", needDays: 4, hint: "출석 4회", top: "#fdba74", bot: "#f43f5e", wave: "#fed7aa" },
+      { id: "night", name: "야간 자유수영", needXp: 200, hint: "누적 200 XP", top: "#1e3a8a", bot: "#0f172a", wave: "#38bdf8" },
+      { id: "cherry", name: "봄날 온천", needDays: 9, hint: "출석 9회", top: "#fbcfe8", bot: "#a855f7", wave: "#fce7f3" },
+      { id: "gold", name: "챔피언 풀", needDays: 20, hint: "출석 20회", top: "#fde68a", bot: "#0284c7", wave: "#fef3c7" }
+    ]
+  };
+
+  function isAvatarItemUnlocked(item, stats) {
+    if (!item) return false;
+    if (!stats) return !item.needXp && !item.needDays;
+    if (item.needDays && stats.totalDays < item.needDays) return false;
+    if (item.needXp && stats.xp < item.needXp) return false;
+    return true;
+  }
+
+  function loadAvatar() {
+    try {
+      const raw = localStorage.getItem(AVATAR_KEY);
+      if (!raw) return { ...AVATAR_DEFAULT };
+      const p = JSON.parse(raw);
+      return {
+        animal: AVATAR_PARTS.animal.some(x => x.id === p.animal) ? p.animal : AVATAR_DEFAULT.animal,
+        cap: AVATAR_PARTS.cap.some(x => x.id === p.cap) ? p.cap : AVATAR_DEFAULT.cap,
+        goggles: AVATAR_PARTS.goggles.some(x => x.id === p.goggles) ? p.goggles : AVATAR_DEFAULT.goggles,
+        tube: AVATAR_PARTS.tube.some(x => x.id === p.tube) ? p.tube : AVATAR_DEFAULT.tube,
+        bg: AVATAR_PARTS.bg.some(x => x.id === p.bg) ? p.bg : AVATAR_DEFAULT.bg
+      };
+    } catch (e) {
+      return { ...AVATAR_DEFAULT };
+    }
+  }
+
+  function saveAvatar(av) {
+    try { localStorage.setItem(AVATAR_KEY, JSON.stringify(av)); } catch (e) {}
+  }
+
+  function buildAvatarSvg(av, uid) {
+    const bg = AVATAR_PARTS.bg.find(x => x.id === av.bg) || AVATAR_PARTS.bg[0];
+    const cap = AVATAR_PARTS.cap.find(x => x.id === av.cap) || AVATAR_PARTS.cap[0];
+    const gog = AVATAR_PARTS.goggles.find(x => x.id === av.goggles) || AVATAR_PARTS.goggles[0];
+    const gid = `afbg_${uid || "m"}`;
+
+    let ears = "";
+    let bodyFill = "#f8fafc";
+    let bodyStroke = "#cbd5e1";
+    let bellyFill = "#ffffff";
+    let cheek = "#fda4af";
+    let muzzle = `<ellipse cx="60" cy="64" rx="14" ry="10" fill="#fff"/><circle cx="60" cy="60" r="3.6" fill="#1e293b"/><path d="M55 66 Q60 70 65 66" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>`;
+
+    if (av.animal === "duck") {
+      bodyFill = "#fde047"; bodyStroke = "#eab308"; bellyFill = "#fef9c3"; cheek = "#fb7185";
+      ears = `<path d="M56 26 Q60 18 64 26 Q68 20 70 28" fill="#fde047" stroke="#eab308" stroke-width="2" stroke-linecap="round"/>`;
+      muzzle = `<ellipse cx="60" cy="63" rx="11" ry="6.5" fill="#fb923c" stroke="#ea580c" stroke-width="1.5"/><path d="M52 63 Q60 66 68 63" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round"/>`;
+    } else if (av.animal === "cat") {
+      bodyFill = "#ffedd5"; bodyStroke = "#fdba74"; bellyFill = "#fff7ed";
+      ears = `<path d="M31 44 L27 21 L47 33 Z" fill="#ffedd5" stroke="#fdba74" stroke-width="2.2" stroke-linejoin="round"/><path d="M33 40 L31 26 L43 34 Z" fill="#fda4af"/><path d="M89 44 L93 21 L73 33 Z" fill="#ffedd5" stroke="#fdba74" stroke-width="2.2" stroke-linejoin="round"/><path d="M87 40 L89 26 L77 34 Z" fill="#fda4af"/>`;
+      muzzle = `<path d="M56 61 L64 61 L60 65 Z" fill="#fb7185"/><path d="M54 66 Q57 69 60 65 Q63 69 66 66" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>`;
+    } else if (av.animal === "penguin") {
+      bodyFill = "#334155"; bodyStroke = "#1e293b"; bellyFill = "#f8fafc"; cheek = "#f9a8d4";
+      muzzle = `<ellipse cx="60" cy="62" rx="10" ry="6" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/><path d="M53 62 Q60 65 67 62" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>`;
+    } else if (av.animal === "otter") {
+      bodyFill = "#b48a6c"; bodyStroke = "#855e42"; bellyFill = "#f5e6d3"; cheek = "#fca5a5";
+      ears = `<circle cx="31" cy="36" r="8" fill="#b48a6c" stroke="#855e42" stroke-width="2"/><circle cx="31" cy="36" r="4" fill="#f5e6d3"/><circle cx="89" cy="36" r="8" fill="#b48a6c" stroke="#855e42" stroke-width="2"/><circle cx="89" cy="36" r="4" fill="#f5e6d3"/>`;
+      muzzle = `<ellipse cx="60" cy="64" rx="13" ry="9" fill="#f5e6d3"/><path d="M55 59 Q60 56 65 59 Q62 63 60 63 Q58 63 55 59 Z" fill="#3f2b1f"/><path d="M55 67 Q60 70 65 67" fill="none" stroke="#3f2b1f" stroke-width="2" stroke-linecap="round"/>`;
+    } else if (av.animal === "bear") {
+      bodyFill = "#9a6b4c"; bodyStroke = "#6d452c"; bellyFill = "#f3e2cf"; cheek = "#fca5a5";
+      ears = `<circle cx="30" cy="32" r="10" fill="#9a6b4c" stroke="#6d452c" stroke-width="2"/><circle cx="30" cy="32" r="5" fill="#f3e2cf"/><circle cx="90" cy="32" r="10" fill="#9a6b4c" stroke="#6d452c" stroke-width="2"/><circle cx="90" cy="32" r="5" fill="#f3e2cf"/>`;
+      muzzle = `<ellipse cx="60" cy="64" rx="13" ry="9.5" fill="#f3e2cf"/><circle cx="60" cy="60" r="4" fill="#3f2b1f"/><path d="M55 67 Q60 71 65 67" fill="none" stroke="#3f2b1f" stroke-width="2" stroke-linecap="round"/>`;
+    } else {
+      ears = `<circle cx="28" cy="54" r="5" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/><circle cx="92" cy="54" r="5" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5"/>`;
+    }
+
+    const faceOverlay = av.animal === "penguin"
+      ? `<ellipse cx="60" cy="58" rx="22" ry="18" fill="#f8fafc"/>`
+      : `<ellipse cx="60" cy="84" rx="20" ry="15" fill="${bellyFill}"/>`;
+
+    let capSvg = "";
+    if (cap.id !== "none" && cap.color) {
+      capSvg = `<path d="M27 50 Q27 21 60 21 Q93 21 93 50 Q78 44 60 44 Q42 44 27 50 Z" fill="${cap.color}" stroke="rgba(15,42,61,0.18)" stroke-width="2"/><path d="M38 35 Q48 27 60 27" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="3.5" stroke-linecap="round"/>`;
+    }
+
+    let gogSvg = "";
+    if (gog.id !== "none") {
+      gogSvg = `<line x1="27" y1="53" x2="36" y2="53" stroke="${gog.frame}" stroke-width="4" stroke-linecap="round"/><line x1="84" y1="53" x2="93" y2="53" stroke="${gog.frame}" stroke-width="4" stroke-linecap="round"/><rect x="35" y="45" width="21" height="15" rx="7" fill="${gog.lens}" stroke="${gog.frame}" stroke-width="3"/><rect x="64" y="45" width="21" height="15" rx="7" fill="${gog.lens}" stroke="${gog.frame}" stroke-width="3"/><path d="M56 52 Q60 49 64 52" fill="none" stroke="${gog.frame}" stroke-width="3" stroke-linecap="round"/><path d="M39 49 L44 49" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round"/><path d="M68 49 L73 49" stroke="rgba(255,255,255,0.75)" stroke-width="2" stroke-linecap="round"/>`;
+    }
+
+    let tubeSvg = "";
+    if (av.tube === "stripe") {
+      tubeSvg = `<ellipse cx="60" cy="96" rx="44" ry="16" fill="#f8fafc" stroke="#ef4444" stroke-width="6"/><path d="M26 89 L34 103 M86 89 L94 103 M56 80 L64 80" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/><ellipse cx="60" cy="95" rx="22" ry="7" fill="${bg.bot}" opacity="0.28"/>`;
+    } else if (av.tube === "duck") {
+      tubeSvg = `<ellipse cx="60" cy="96" rx="44" ry="15" fill="#fde047" stroke="#eab308" stroke-width="3"/><circle cx="22" cy="84" r="10" fill="#fde047" stroke="#eab308" stroke-width="2.5"/><circle cx="19" cy="82" r="1.8" fill="#1e293b"/><path d="M12 85 L6 87 L12 90 Z" fill="#f97316"/>`;
+    } else if (av.tube === "donut") {
+      tubeSvg = `<ellipse cx="60" cy="96" rx="44" ry="16" fill="#f59e0b" stroke="#b45309" stroke-width="2.5"/><ellipse cx="60" cy="94" rx="42" ry="12" fill="#f472b6"/><circle cx="34" cy="95" r="2" fill="#fef08a"/><circle cx="48" cy="99" r="2" fill="#7dd3fc"/><circle cx="72" cy="98" r="2" fill="#a7f3d0"/><circle cx="86" cy="94" r="2" fill="#fef08a"/>`;
+    } else if (av.tube === "melon") {
+      tubeSvg = `<ellipse cx="60" cy="96" rx="44" ry="16" fill="#16a34a" stroke="#15803d" stroke-width="3"/><ellipse cx="60" cy="94" rx="38" ry="11" fill="#fb7185"/><circle cx="38" cy="95" r="1.8" fill="#1e293b"/><circle cx="52" cy="98" r="1.8" fill="#1e293b"/><circle cx="68" cy="98" r="1.8" fill="#1e293b"/><circle cx="82" cy="95" r="1.8" fill="#1e293b"/>`;
+    } else if (av.tube === "star") {
+      tubeSvg = `<ellipse cx="60" cy="96" rx="44" ry="16" fill="#6366f1" stroke="#4338ca" stroke-width="3"/><text x="34" y="99" font-size="11" fill="#fde047">★</text><text x="76" y="99" font-size="11" fill="#fde047">★</text><text x="55" y="102" font-size="10" fill="#fef08a">✦</text>`;
+    }
+
+    const deco = bg.id === "night"
+      ? `<circle cx="22" cy="22" r="2" fill="#fef08a"/><circle cx="98" cy="18" r="2.2" fill="#fff"/><circle cx="84" cy="30" r="1.4" fill="#bae6fd"/>`
+      : bg.id === "gold"
+      ? `<text x="14" y="26" font-size="12" fill="#fef08a">✦</text><text x="95" y="28" font-size="12" fill="#fef08a">✦</text>`
+      : `<circle cx="22" cy="24" r="5" fill="rgba(255,255,255,0.28)"/><circle cx="98" cy="20" r="7" fill="rgba(255,255,255,0.22)"/>`;
+
+    return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="내 수영 캐릭터">
+      <defs>
+        <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${bg.top}"/>
+          <stop offset="100%" stop-color="${bg.bot}"/>
+        </linearGradient>
+      </defs>
+      <rect width="120" height="120" rx="22" fill="url(#${gid})"/>
+      ${deco}
+      ${ears}
+      <ellipse cx="60" cy="70" rx="34" ry="38" fill="${bodyFill}" stroke="${bodyStroke}" stroke-width="2.5"/>
+      ${faceOverlay}
+      ${capSvg}
+      <circle cx="46" cy="53" r="3.4" fill="#0f172a"/>
+      <circle cx="74" cy="53" r="3.4" fill="#0f172a"/>
+      <circle cx="44.8" cy="51.6" r="1.1" fill="#fff"/>
+      <circle cx="72.8" cy="51.6" r="1.1" fill="#fff"/>
+      <ellipse cx="38" cy="61" rx="5.5" ry="3.2" fill="${cheek}" opacity="0.65"/>
+      <ellipse cx="82" cy="61" rx="5.5" ry="3.2" fill="${cheek}" opacity="0.65"/>
+      ${muzzle}
+      ${gogSvg}
+      ${tubeSvg}
+      <path d="M0 105 Q20 99 40 105 T80 105 T120 105 L120 120 L0 120 Z" fill="${bg.wave}" opacity="0.45"/>
+      <path d="M0 111 Q30 106 60 111 T120 111 L120 120 L0 120 Z" fill="#ffffff" opacity="0.3"/>
+    </svg>`;
+  }
+
+  function renderAvatar(stats) {
+    lastAvatarStats = stats || lastAvatarStats;
+    const av = loadAvatar();
+    const stage = document.getElementById("avatarStage");
+    if (!stage) return;
+    stage.innerHTML = buildAvatarSvg(av, "stage");
+
+    const animalObj = AVATAR_PARTS.animal.find(x => x.id === av.animal) || AVATAR_PARTS.animal[0];
+    document.getElementById("avatarTitle").textContent = animalObj.name;
+
+    let unlockedCnt = 0;
+    let totalCnt = 0;
+    Object.keys(AVATAR_PARTS).forEach(k => {
+      AVATAR_PARTS[k].forEach(it => {
+        totalCnt += 1;
+        if (isAvatarItemUnlocked(it, lastAvatarStats)) unlockedCnt += 1;
+      });
+    });
+    document.getElementById("avatarUnlockPill").textContent = `${unlockedCnt} / ${totalCnt} 해금`;
+
+    const drawer = document.getElementById("avatarDrawer");
+    drawer.classList.toggle("open", avatarDrawerOpen);
+    document.getElementById("btnToggleAvatarEdit").textContent = avatarDrawerOpen ? "꾸미기 닫기" : "캐릭터 꾸미기";
+
+    const list = AVATAR_PARTS[activeAvatarTab] || [];
+    const grid = document.getElementById("avatarPartGrid");
+    grid.innerHTML = list.map(item => {
+      const unlocked = isAvatarItemUnlocked(item, lastAvatarStats);
+      const selected = av[activeAvatarTab] === item.id;
+      const previewAv = { ...av, [activeAvatarTab]: item.id };
+      return `
+        <button type="button" class="avatar-opt ${selected ? "selected" : ""} ${unlocked ? "" : "locked"}" data-av-part="${activeAvatarTab}" data-av-id="${item.id}">
+          <div class="avatar-opt-preview">${buildAvatarSvg(previewAv, `${activeAvatarTab}_${item.id}`)}</div>
+          <div class="avatar-opt-name">${item.name}</div>
+          <div class="avatar-opt-hint">${unlocked ? (selected ? "착용 중" : item.hint) : `🔒 ${item.hint}`}</div>
+        </button>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-av-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const part = btn.dataset.avPart;
+        const id = btn.dataset.avId;
+        const item = (AVATAR_PARTS[part] || []).find(x => x.id === id);
+        if (!item) return;
+        if (!isAvatarItemUnlocked(item, lastAvatarStats)) {
+          showToast(`${item.hint} 달성 시 열려요!`);
+          return;
+        }
+        const cur = loadAvatar();
+        cur[part] = id;
+        saveAvatar(cur);
+        renderAvatar(lastAvatarStats);
+        showToast(`${item.name} 착용했어요!`);
+      });
+    });
+  }
+
   function renderStats(stats) {
+    renderAvatar(stats);
     document.getElementById("statLevel").textContent = `Lv.${stats.lv} ${stats.lvTitle}`;
     document.getElementById("statXpText").textContent = `${stats.xpInLv} / 150 XP · 누적 ${stats.xp} XP`;
     document.getElementById("statXpBar").style.width = `${Math.round((stats.xpInLv / 150) * 100)}%`;
@@ -3462,6 +3906,33 @@ button, input, select, textarea {
       activeTipCat = btn.dataset.tipCat;
       document.querySelectorAll("[data-tip-cat]").forEach(b => b.classList.toggle("active", b === btn));
       renderTips();
+    });
+  });
+
+  // Avatar Customizer Events
+  document.getElementById("avatarStage").addEventListener("click", () => {
+    avatarDrawerOpen = !avatarDrawerOpen;
+    renderAvatar(lastAvatarStats);
+  });
+  document.getElementById("btnToggleAvatarEdit").addEventListener("click", () => {
+    avatarDrawerOpen = !avatarDrawerOpen;
+    renderAvatar(lastAvatarStats);
+  });
+  document.getElementById("btnRandomAvatar").addEventListener("click", () => {
+    const next = { ...AVATAR_DEFAULT };
+    Object.keys(AVATAR_PARTS).forEach(part => {
+      const avail = AVATAR_PARTS[part].filter(x => isAvatarItemUnlocked(x, lastAvatarStats));
+      if (avail.length > 0) next[part] = avail[Math.floor(Math.random() * avail.length)].id;
+    });
+    saveAvatar(next);
+    renderAvatar(lastAvatarStats);
+    showToast("새 수영 코디로 갈아입었어요!");
+  });
+  document.querySelectorAll("[data-part]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeAvatarTab = btn.dataset.part;
+      document.querySelectorAll("[data-part]").forEach(b => b.classList.toggle("active", b === btn));
+      renderAvatar(lastAvatarStats);
     });
   });
 
