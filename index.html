@@ -3726,18 +3726,18 @@ button, input, select, textarea {
     let mKcal = 0;
     let mDist = 0;
     mLogs.forEach(item => {
-      const info = estimateKcalDetail(item.data, cfg);
-      mKcal += info.kcal;
-      mDist += Number(item.data.dist) || 0;
+      const kcalVal = Number(item.kcal) > 0 ? Number(item.kcal) : estimateKcalDetail(item, cfg).kcal;
+      mKcal += kcalVal;
+      mDist += Number(item.dist) || 0;
     });
     const allSorted = Object.keys(allLogs).sort().reverse().slice(0, 5).map(dk => {
       const d = allLogs[dk];
-      const info = estimateKcalDetail(d, cfg);
+      const kcalVal = Number(d.kcal) > 0 ? Number(d.kcal) : estimateKcalDetail(d, cfg).kcal;
       return {
         date: dk,
         sessionType: d.sessionType === "자유수영" ? "자유수영" : "강습",
         dist: Number(d.dist) || 0,
-        kcal: info.kcal,
+        kcal: kcalVal,
         strokes: Array.isArray(d.strokes) ? d.strokes.slice(0, 3) : []
       };
     });
