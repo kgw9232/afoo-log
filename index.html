@@ -3713,7 +3713,7 @@ button, input, select, textarea {
 
   function currentMonthKey() {
     const now = new Date();
-    return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
   }
 
   function buildMyCloudPayload() {
@@ -3721,7 +3721,7 @@ button, input, select, textarea {
     const cfg = loadCfg();
     const allLogs = getAllLogs();
     const now = new Date();
-    const mKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
+    const mKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}`;
     const mLogs = getMonthLogs(now.getFullYear(), now.getMonth(), allLogs);
     let mKcal = 0;
     let mDist = 0;
@@ -3842,7 +3842,7 @@ button, input, select, textarea {
     if (!iso) return "";
     const d = new Date(iso);
     if (isNaN(d.getTime())) return "";
-    return `${d.getMonth() + 1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
   function renderFriendsSection() {
@@ -3893,7 +3893,7 @@ button, input, select, textarea {
           isMe: false,
           friend_code: c,
           nickname: item.nickname || "친구",
-          avatar: item.avatar || DEFAULT_AVATAR,
+          avatar: item.avatar || AVATAR_DEFAULT,
           month_key: item.month_key || "",
           month_count: sameMonth ? (Number(item.month_count) || 0) : 0,
           month_kcal: sameMonth ? (Number(item.month_kcal) || 0) : 0,
@@ -3908,7 +3908,7 @@ button, input, select, textarea {
           missing: true,
           friend_code: c,
           nickname: c,
-          avatar: DEFAULT_AVATAR,
+          avatar: AVATAR_DEFAULT,
           month_count: 0,
           month_kcal: 0,
           month_dist: 0,
@@ -3927,7 +3927,7 @@ button, input, select, textarea {
     let html = rows.map((r, idx) => {
       const rank = idx + 1;
       const isOpen = openFriendCode === r.friend_code;
-      const av = Object.assign({}, DEFAULT_AVATAR, r.avatar || {});
+      const av = Object.assign({}, AVATAR_DEFAULT, r.avatar || {});
       const logsHtml = (r.recent_logs || []).length
         ? r.recent_logs.map(lg => {
             const parts = [lg.sessionType || "강습"];
