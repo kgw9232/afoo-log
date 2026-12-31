@@ -1777,6 +1777,265 @@ button, input, select, textarea {
   color: var(--ink-mute);
 }
 
+/* Friends & Social Board */
+.stats-sub-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--surface-soft);
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.stats-sub-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-mute);
+  font-size: 13px;
+  font-weight: 800;
+  min-height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stats-sub-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.friend-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--primary-soft);
+  border: 1px solid rgba(2, 132, 199, 0.18);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+
+.friend-code-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+}
+
+.friend-code-val {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.friend-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.friend-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.friend-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.friend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.friend-item {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 16px;
+  padding: 12px;
+  transition: border-color 0.15s ease;
+}
+
+.friend-item.is-me {
+  background: var(--primary-soft);
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+.friend-item-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.friend-rank {
+  width: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink-mute);
+  flex-shrink: 0;
+}
+
+.friend-rank.top1 { color: #d97706; }
+
+.friend-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e6f6ff;
+  border: 1px solid rgba(2, 132, 199, 0.18);
+  flex-shrink: 0;
+}
+
+.friend-avatar svg { display: block; width: 100%; height: 100%; }
+
+.friend-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.friend-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.friend-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.friend-me-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--primary);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.friend-sub {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  margin-top: 2px;
+}
+
+.friend-score {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.friend-score-num {
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.friend-score-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+}
+
+.friend-detail {
+  display: none;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.friend-item.open .friend-detail {
+  display: block;
+}
+
+.friend-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  padding: 5px 0;
+  color: var(--ink);
+}
+
+.friend-log-date {
+  font-weight: 800;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.friend-log-info {
+  color: var(--ink-mute);
+  font-weight: 600;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.friend-detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.friend-del-btn {
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: transparent;
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.friend-empty {
+  text-align: center;
+  padding: 20px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-mute);
+  background: var(--surface-soft);
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+}
+
+.friend-status-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
 </style>
 </head>
 <body>
@@ -1900,40 +2159,86 @@ button, input, select, textarea {
       </div>
     </div>
 
-    <div class="card">
-      <div class="xp-box">
-        <div>
-          <div class="lv-pill" id="statLevel">Lv.1 물장구 입문자</div>
-          <div class="field-hint" id="statXpText">0 / 150 XP</div>
+    <div class="stats-sub-tabs" role="tablist" aria-label="스탯과 친구 전환">
+      <button type="button" class="stats-sub-btn active" data-stats-sub="my">내 스탯</button>
+      <button type="button" class="stats-sub-btn" data-stats-sub="friends">친구</button>
+    </div>
+
+    <div id="statsMyPane">
+      <div class="card">
+        <div class="xp-box">
+          <div>
+            <div class="lv-pill" id="statLevel">Lv.1 물장구 입문자</div>
+            <div class="field-hint" id="statXpText">0 / 150 XP</div>
+          </div>
+          <div style="font-size:32px;" aria-hidden="true">🏊</div>
         </div>
-        <div style="font-size:32px;" aria-hidden="true">🏊</div>
+        <div class="xp-bar-track"><div class="xp-bar-fill" id="statXpBar" style="width:0%"></div></div>
+        <div class="stat-summary-grid">
+          <div class="stat-box">
+            <div class="stat-box-label">누적 출석</div>
+            <div class="stat-box-val" id="statTotalDays">0회</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">누적 거리</div>
+            <div class="stat-box-val" id="statTotalDist">0m</div>
+          </div>
+        </div>
       </div>
-      <div class="xp-bar-track"><div class="xp-bar-fill" id="statXpBar" style="width:0%"></div></div>
-      <div class="stat-summary-grid">
-        <div class="stat-box">
-          <div class="stat-box-label">누적 출석</div>
-          <div class="stat-box-val" id="statTotalDays">0회</div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">영법별 누적 기록</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-box-label">누적 거리</div>
-          <div class="stat-box-val" id="statTotalDist">0m</div>
+        <div id="strokeBars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">수영 칭호</div>
+          <span class="field-hint" id="badgeCountLabel">0 / 7 해금</span>
         </div>
+        <div class="badge-grid" id="badgeGrid"></div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title-row">
-        <div class="card-title">영법별 누적 기록</div>
+    <div id="statsFriendPane" style="display:none;">
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">내 친구 코드</div>
+          <button type="button" class="avatar-mini-btn primary" id="btnSyncMyProfile">기록 올리기</button>
+        </div>
+        <div class="friend-input-row">
+          <input type="text" class="friend-input" id="friendNicknameInput" maxlength="20" placeholder="친구에게 보일 닉네임" />
+          <button type="button" class="avatar-mini-btn" id="btnSaveFriendNick">저장</button>
+        </div>
+        <div class="friend-code-row">
+          <div>
+            <div class="friend-code-label">내 코드</div>
+            <div class="friend-code-val" id="myFriendCode">AF-000000</div>
+          </div>
+          <button type="button" class="avatar-mini-btn" id="btnCopyFriendCode">복사</button>
+        </div>
+        <div class="friend-status-note" id="friendSyncStatus">강습비와 사진은 공유되지 않고 닉네임·캐릭터·출석 요약만 올라가요.</div>
       </div>
-      <div id="strokeBars"></div>
-    </div>
 
-    <div class="card">
-      <div class="card-title-row">
-        <div class="card-title">수영 칭호</div>
-        <span class="field-hint" id="badgeCountLabel">0 / 7 해금</span>
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">친구 추가</div>
+        </div>
+        <div class="friend-input-row">
+          <input type="text" class="friend-input" id="addFriendCodeInput" maxlength="16" placeholder="친구 코드 입력 예: AF-AB12CD" />
+          <button type="button" class="avatar-mini-btn primary" id="btnAddFriend">추가</button>
+        </div>
       </div>
-      <div class="badge-grid" id="badgeGrid"></div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title" id="friendBoardTitle">이번 달 친구 보드</div>
+          <button type="button" class="avatar-mini-btn" id="btnRefreshFriends">새로고침</button>
+        </div>
+        <div class="friend-list" id="friendList"></div>
+      </div>
     </div>
   </section>
 
@@ -3314,13 +3619,466 @@ button, input, select, textarea {
         cur[part] = id;
         saveAvatar(cur);
         renderAvatar(lastAvatarStats);
+        if (typeof maybeAutoSyncProfile === "function") maybeAutoSyncProfile();
         showToast(`${item.name} 착용했어요!`);
       });
     });
   }
 
+  // Friends & Supabase Cloud Sync
+  const SUPABASE_URL = "https://zicpkvbokzxucchntpwt.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_E4sKG0rQDdr_rTVRGDX0jQ_ijngSaZ8";
+  const FRIEND_PROFILE_KEY = "afoo_friend_profile";
+  const FRIENDS_LIST_KEY = "afoo_friends";
+  const FRIENDS_CACHE_KEY = "afoo_friend_cache";
+  let activeStatsSub = "my";
+  let openFriendCode = "";
+  let friendBusy = false;
+
+  function randomChars(len) {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let out = "";
+    const arr = new Uint8Array(len);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(arr);
+      for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+    } else {
+      for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return out;
+  }
+
+  function loadFriendProfile() {
+    try {
+      const raw = localStorage.getItem(FRIEND_PROFILE_KEY);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && p.friendCode && p.syncToken) {
+          return {
+            friendCode: String(p.friendCode).toUpperCase(),
+            syncToken: String(p.syncToken),
+            nickname: String(p.nickname || "수영러").slice(0, 20),
+            syncedOnce: !!p.syncedOnce,
+            lastSyncedAt: p.lastSyncedAt || ""
+          };
+        }
+      }
+    } catch (e) {}
+    const fresh = {
+      friendCode: "AF-" + randomChars(6),
+      syncToken: randomChars(24),
+      nickname: "수영러",
+      syncedOnce: false,
+      lastSyncedAt: ""
+    };
+    saveFriendProfile(fresh);
+    return fresh;
+  }
+
+  function saveFriendProfile(p) {
+    try { localStorage.setItem(FRIEND_PROFILE_KEY, JSON.stringify(p)); } catch (e) {}
+  }
+
+  function loadFriendsList() {
+    try {
+      const raw = localStorage.getItem(FRIENDS_LIST_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.map(x => String(x).toUpperCase().trim()).filter(Boolean) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFriendsList(list) {
+    const uniq = Array.from(new Set(list.map(x => String(x).toUpperCase().trim()).filter(Boolean)));
+    try { localStorage.setItem(FRIENDS_LIST_KEY, JSON.stringify(uniq)); } catch (e) {}
+    return uniq;
+  }
+
+  function loadFriendsCache() {
+    try {
+      const raw = localStorage.getItem(FRIENDS_CACHE_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === "object" ? obj : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveFriendsCache(obj) {
+    try { localStorage.setItem(FRIENDS_CACHE_KEY, JSON.stringify(obj || {})); } catch (e) {}
+  }
+
+  function currentMonthKey() {
+    const now = new Date();
+    return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
+  }
+
+  function buildMyCloudPayload() {
+    const profile = loadFriendProfile();
+    const cfg = loadCfg();
+    const allLogs = getAllLogs();
+    const now = new Date();
+    const mKey = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}`;
+    const mLogs = getMonthLogs(now.getFullYear(), now.getMonth(), allLogs);
+    let mKcal = 0;
+    let mDist = 0;
+    mLogs.forEach(item => {
+      const info = estimateKcalDetail(item.data, cfg);
+      mKcal += info.kcal;
+      mDist += Number(item.data.dist) || 0;
+    });
+    const allSorted = Object.keys(allLogs).sort().reverse().slice(0, 5).map(dk => {
+      const d = allLogs[dk];
+      const info = estimateKcalDetail(d, cfg);
+      return {
+        date: dk,
+        sessionType: d.sessionType === "자유수영" ? "자유수영" : "강습",
+        dist: Number(d.dist) || 0,
+        kcal: info.kcal,
+        strokes: Array.isArray(d.strokes) ? d.strokes.slice(0, 3) : []
+      };
+    });
+    return {
+      p_friend_code: profile.friendCode,
+      p_nickname: profile.nickname || "수영러",
+      p_sync_token: profile.syncToken,
+      p_avatar: loadAvatar(),
+      p_month_key: mKey,
+      p_month_count: mLogs.length,
+      p_month_kcal: mKcal,
+      p_month_dist: mDist,
+      p_total_count: Object.keys(allLogs).length,
+      p_recent_logs: allSorted
+    };
+  }
+
+  function sbHeaders(extra) {
+    return Object.assign({
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type": "application/json"
+    }, extra || {});
+  }
+
+  async function syncMyProfileToCloud(silent) {
+    const statusEl = document.getElementById("friendSyncStatus");
+    const btn = document.getElementById("btnSyncMyProfile");
+    if (btn && !silent) btn.textContent = "올리는 중...";
+    try {
+      const payload = buildMyCloudPayload();
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/upsert_afoo_profile`, {
+        method: "POST",
+        headers: sbHeaders(),
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const ok = await res.json();
+      if (!ok) throw new Error("token_mismatch");
+      const profile = loadFriendProfile();
+      profile.syncedOnce = true;
+      profile.lastSyncedAt = new Date().toISOString();
+      saveFriendProfile(profile);
+      if (statusEl) {
+        statusEl.textContent = "방금 공유 보드에 올렸어요! 친구에게 위 코드를 알려 주세요.";
+      }
+      if (!silent) showToast("내 기록과 캐릭터를 올렸어요!");
+      renderFriendsSection();
+      return true;
+    } catch (e) {
+      if (statusEl && !silent) {
+        statusEl.textContent = "지금은 연결되지 않았어요. 웹앱 주소에서 다시 눌러 주세요.";
+      }
+      if (!silent) showToast("친구 공유는 웹앱 주소에서 실시간으로 연결돼요");
+      return false;
+    } finally {
+      if (btn && !silent) btn.textContent = "기록 올리기";
+    }
+  }
+
+  function maybeAutoSyncProfile() {
+    try {
+      const profile = loadFriendProfile();
+      if (profile.syncedOnce) {
+        syncMyProfileToCloud(true);
+      }
+    } catch (e) {}
+  }
+
+  async function fetchFriendsFromCloud(silent) {
+    const codes = loadFriendsList();
+    const btn = document.getElementById("btnRefreshFriends");
+    if (btn && !silent) btn.textContent = "불러오는 중...";
+    try {
+      if (codes.length === 0) {
+        saveFriendsCache({});
+        renderFriendsSection();
+        return;
+      }
+      const encoded = codes.map(c => encodeURIComponent(c)).join(",");
+      const url = `${SUPABASE_URL}/rest/v1/afoo_profiles?friend_code=in.(${encoded})&select=friend_code,nickname,avatar,month_key,month_count,month_kcal,month_dist,total_count,recent_logs,updated_at`;
+      const res = await fetch(url, { headers: sbHeaders() });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const rows = await res.json();
+      const cache = {};
+      if (Array.isArray(rows)) {
+        rows.forEach(r => {
+          if (r && r.friend_code) cache[String(r.friend_code).toUpperCase()] = r;
+        });
+      }
+      saveFriendsCache(cache);
+      renderFriendsSection();
+      if (!silent) showToast("친구 기록을 새로고침했어요!");
+    } catch (e) {
+      if (!silent) showToast("친구 공유는 웹앱 주소에서 실시간으로 연결돼요");
+    } finally {
+      if (btn && !silent) btn.textContent = "새로고침";
+    }
+  }
+
+  function fmtShortTime(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return `${d.getMonth() + 1}/${d.getDate()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+
+  function renderFriendsSection() {
+    const profile = loadFriendProfile();
+    const codeEl = document.getElementById("myFriendCode");
+    const nickEl = document.getElementById("friendNicknameInput");
+    const statusEl = document.getElementById("friendSyncStatus");
+    const titleEl = document.getElementById("friendBoardTitle");
+    const listEl = document.getElementById("friendList");
+    if (!codeEl || !listEl) return;
+
+    codeEl.textContent = profile.friendCode;
+    if (nickEl && document.activeElement !== nickEl) {
+      nickEl.value = profile.nickname || "";
+    }
+    if (statusEl && profile.lastSyncedAt) {
+      statusEl.textContent = `마지막 동기화 ${fmtShortTime(profile.lastSyncedAt)} · 강습비와 사진은 비공개`;
+    }
+
+    const mKey = currentMonthKey();
+    const now = new Date();
+    if (titleEl) titleEl.textContent = `${now.getMonth() + 1}월 친구 보드`;
+
+    const myPayload = buildMyCloudPayload();
+    const rows = [
+      {
+        isMe: true,
+        friend_code: profile.friendCode,
+        nickname: profile.nickname || "수영러",
+        avatar: myPayload.p_avatar,
+        month_key: myPayload.p_month_key,
+        month_count: myPayload.p_month_count,
+        month_kcal: myPayload.p_month_kcal,
+        month_dist: myPayload.p_month_dist,
+        total_count: myPayload.p_total_count,
+        recent_logs: myPayload.p_recent_logs,
+        updated_at: profile.lastSyncedAt || ""
+      }
+    ];
+
+    const codes = loadFriendsList();
+    const cache = loadFriendsCache();
+    codes.forEach(c => {
+      const item = cache[c];
+      if (item) {
+        const sameMonth = item.month_key === mKey;
+        rows.push({
+          isMe: false,
+          friend_code: c,
+          nickname: item.nickname || "친구",
+          avatar: item.avatar || DEFAULT_AVATAR,
+          month_key: item.month_key || "",
+          month_count: sameMonth ? (Number(item.month_count) || 0) : 0,
+          month_kcal: sameMonth ? (Number(item.month_kcal) || 0) : 0,
+          month_dist: sameMonth ? (Number(item.month_dist) || 0) : 0,
+          total_count: Number(item.total_count) || 0,
+          recent_logs: Array.isArray(item.recent_logs) ? item.recent_logs : [],
+          updated_at: item.updated_at || ""
+        });
+      } else {
+        rows.push({
+          isMe: false,
+          missing: true,
+          friend_code: c,
+          nickname: c,
+          avatar: DEFAULT_AVATAR,
+          month_count: 0,
+          month_kcal: 0,
+          month_dist: 0,
+          total_count: 0,
+          recent_logs: []
+        });
+      }
+    });
+
+    rows.sort((a, b) => {
+      if (b.month_count !== a.month_count) return b.month_count - a.month_count;
+      if (b.month_kcal !== a.month_kcal) return b.month_kcal - a.month_kcal;
+      return b.total_count - a.total_count;
+    });
+
+    let html = rows.map((r, idx) => {
+      const rank = idx + 1;
+      const isOpen = openFriendCode === r.friend_code;
+      const av = Object.assign({}, DEFAULT_AVATAR, r.avatar || {});
+      const logsHtml = (r.recent_logs || []).length
+        ? r.recent_logs.map(lg => {
+            const parts = [lg.sessionType || "강습"];
+            if (lg.dist) parts.push(`${fmtNum(lg.dist)}m`);
+            if (lg.kcal) parts.push(`${fmtNum(lg.kcal)} kcal`);
+            return `<div class="friend-log-row"><span class="friend-log-date">${escapeHtml(String(lg.date || "").slice(5))}</span><span class="friend-log-info">${escapeHtml(parts.join(" · "))}</span></div>`;
+          }).join("")
+        : `<div class="field-hint">${r.missing ? "아직 올라온 기록이 없어요. 새로고침을 눌러 보세요." : "최근 기록이 아직 없어요."}</div>`;
+      return `
+        <div class="friend-item ${r.isMe ? "is-me" : ""} ${isOpen ? "open" : ""}" data-friend-card="${escapeHtml(r.friend_code)}">
+          <div class="friend-item-top">
+            <div class="friend-rank ${rank === 1 ? "top1" : ""}">${rank === 1 ? "🥇" : rank}</div>
+            <div class="friend-avatar">${buildAvatarSvg(av, `fr_${idx}_${r.friend_code}`)}</div>
+            <div class="friend-meta">
+              <div class="friend-name-row">
+                <span class="friend-name">${escapeHtml(r.nickname)}</span>
+                ${r.isMe ? `<span class="friend-me-badge">나</span>` : ""}
+              </div>
+              <div class="friend-sub">${r.missing ? "기록 대기 중" : `${fmtNum(r.month_kcal)} kcal · ${fmtNum(r.month_dist)}m`}</div>
+            </div>
+            <div class="friend-score">
+              <div class="friend-score-num">${r.month_count}회</div>
+              <div class="friend-score-unit">누적 ${r.total_count}회</div>
+            </div>
+          </div>
+          <div class="friend-detail">
+            ${logsHtml}
+            ${r.isMe ? "" : `<div class="friend-detail-actions"><button type="button" class="friend-del-btn" data-remove-friend="${escapeHtml(r.friend_code)}">친구 삭제</button></div>`}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    if (codes.length === 0) {
+      html += `<div class="friend-empty">아직 추가한 친구가 없어요. 친구 코드를 입력하면 캐릭터랑 출석 기록이 나란히 떠요!</div>`;
+    }
+
+    listEl.innerHTML = html;
+
+    listEl.querySelectorAll("[data-friend-card] .friend-item-top").forEach(el => {
+      el.addEventListener("click", () => {
+        const card = el.closest("[data-friend-card]");
+        const code = card ? card.dataset.friendCard : "";
+        openFriendCode = openFriendCode === code ? "" : code;
+        renderFriendsSection();
+      });
+    });
+
+    listEl.querySelectorAll("[data-remove-friend]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const code = btn.dataset.removeFriend;
+        const next = loadFriendsList().filter(c => c !== code);
+        saveFriendsList(next);
+        const cache = loadFriendsCache();
+        delete cache[code];
+        saveFriendsCache(cache);
+        if (openFriendCode === code) openFriendCode = "";
+        renderFriendsSection();
+        showToast("친구 목록에서 뺐어요");
+      });
+    });
+  }
+
+  function bindFriendEvents() {
+    document.querySelectorAll("[data-stats-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeStatsSub = btn.dataset.statsSub;
+        document.querySelectorAll("[data-stats-sub]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("statsMyPane").style.display = activeStatsSub === "my" ? "block" : "none";
+        document.getElementById("statsFriendPane").style.display = activeStatsSub === "friends" ? "block" : "none";
+        if (activeStatsSub === "friends") {
+          renderFriendsSection();
+          fetchFriendsFromCloud(true);
+        }
+      });
+    });
+
+    const nickBtn = document.getElementById("btnSaveFriendNick");
+    if (nickBtn) {
+      nickBtn.addEventListener("click", () => {
+        const val = document.getElementById("friendNicknameInput").value.trim().slice(0, 20);
+        if (!val) { showToast("닉네임을 입력해 주세요"); return; }
+        const p = loadFriendProfile();
+        p.nickname = val;
+        saveFriendProfile(p);
+        renderFriendsSection();
+        if (p.syncedOnce) syncMyProfileToCloud(true);
+        showToast("닉네임 저장 완료!");
+      });
+    }
+
+    const copyBtn = document.getElementById("btnCopyFriendCode");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const code = loadFriendProfile().friendCode;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => showToast(`코드 복사 완료 · ${code}`)).catch(() => showToast(`내 코드 · ${code}`));
+        } else {
+          showToast(`내 코드 · ${code}`);
+        }
+      });
+    }
+
+    const syncBtn = document.getElementById("btnSyncMyProfile");
+    if (syncBtn) {
+      syncBtn.addEventListener("click", () => {
+        if (friendBusy) return;
+        const nickInput = document.getElementById("friendNicknameInput");
+        if (nickInput && nickInput.value.trim()) {
+          const p = loadFriendProfile();
+          p.nickname = nickInput.value.trim().slice(0, 20);
+          saveFriendProfile(p);
+        }
+        friendBusy = true;
+        syncMyProfileToCloud(false).finally(() => { friendBusy = false; });
+      });
+    }
+
+    const addBtn = document.getElementById("btnAddFriend");
+    if (addBtn) {
+      addBtn.addEventListener("click", async () => {
+        const inp = document.getElementById("addFriendCodeInput");
+        const code = String(inp.value || "").toUpperCase().replace(/\s+/g, "").trim();
+        if (!code || code.length < 4) { showToast("친구 코드를 입력해 주세요"); return; }
+        if (code === loadFriendProfile().friendCode) { showToast("내 코드는 추가할 수 없어요"); return; }
+        const next = saveFriendsList([...loadFriendsList(), code]);
+        inp.value = "";
+        renderFriendsSection();
+        await fetchFriendsFromCloud(true);
+        const cache = loadFriendsCache();
+        if (cache[code]) {
+          showToast(`${cache[code].nickname} 님을 친구로 추가했어요!`);
+        } else if (next.includes(code)) {
+          showToast("친구 코드를 저장했어요. 상대가 기록을 올리면 표시돼요!");
+        }
+      });
+    }
+
+    const refreshBtn = document.getElementById("btnRefreshFriends");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", async () => {
+        if (friendBusy) return;
+        friendBusy = true;
+        await fetchFriendsFromCloud(false);
+        friendBusy = false;
+      });
+    }
+  }
+
   function renderStats(stats) {
     renderAvatar(stats);
+    renderFriendsSection();
     document.getElementById("statLevel").textContent = `Lv.${stats.lv} ${stats.lvTitle}`;
     document.getElementById("statXpText").textContent = `${stats.xpInLv} / 150 XP · 누적 ${stats.xp} XP`;
     document.getElementById("statXpBar").style.width = `${Math.round((stats.xpInLv / 150) * 100)}%`;
@@ -3854,6 +4612,7 @@ button, input, select, textarea {
     savePhoto(activeDateKey, logDraft.photo || "");
     document.getElementById("logModal").classList.remove("open");
     renderAll();
+    maybeAutoSyncProfile();
     showToast(payload.sessionType === "자유수영" ? "자유수영 기록 저장 완료! 🏊" : "강습 출석 도장 저장 완료! 💧");
   });
 
@@ -3868,6 +4627,7 @@ button, input, select, textarea {
     savePhoto(activeDateKey, "");
     document.getElementById("logModal").classList.remove("open");
     renderAll();
+    maybeAutoSyncProfile();
     showToast("기록을 삭제했어요");
   });
 
@@ -3951,6 +4711,7 @@ button, input, select, textarea {
   });
 
   // Init
+  bindFriendEvents();
   renderAll();
   if (!localStorage.getItem(ONBOARD_KEY)) {
     openCfgModal(true);
