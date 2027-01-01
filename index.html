@@ -4,321 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>어푸로그</title>
-<meta name="theme-color" content="#0284c7">
+<meta name="theme-color" content="#0ea5e9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="어푸로그">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-
 <style>
-/*
-  디자인 구상 (own-look.md):
-  1. 세 가지 물성/색상 후보:
-     - 맑은 실내 수영장 타일 & 레인 라인(스카이블루/민트 물빛, 화이트 세라믹 카드)
-     - 탈의실 스틸 라커룸(쿨그레이/금속 번호판, 오렌지 고무 키링)
-     - 수영장 코치용 레드 스톱워치(매트 블랙/형광 레드 타이머)
-  2. 선택: 첫 번째 — '어푸로그'는 매일 10초 만에 출석 도장을 찍어 수조에 물을 채우고 강습비 뽕을 뽑는 상쾌한 앱이다.
-  3. 바탕: 맑은 하늘빛·민트 물빛 그라데이션(#DDF3FF → #F0FBFA) 위에 물방울처럼 깔끔한 화이트 세라믹 카드(#FFFFFF)와 스카이블루(#0284C7)·민트(#10B981) 포인트.
-  4. 다크 모드: 야간 자유수영 시간대의 깊은 실내 수영장(#071B2B → #0B253A) 위에 은은한 네온 시안/민트 수조 물빛.
-*/
-
-:root {
-  --bg-top: #d9f2ff;
-  --bg-bottom: #effbf9;
-  --surface: #ffffff;
-  --surface-soft: #f1f9ff;
-  --surface-mint: #e8fbf5;
-  --surface-warn: #fff4ed;
-  --ink: #0f2a3d;
-  --ink-sub: #4c6b80;
-  --ink-mute: #6d899c;
-  --border: #d5eaf7;
-  --pool: #0284c7;
-  --pool-bright: #0ea5e9;
-  --pool-deep: #0369a1;
-  --mint: #059669;
-  --mint-bright: #10b981;
-  --warn: #d9480f;
-  --warn-bright: #f97316;
-  --holiday: #dc2626;
-  --holiday-soft: rgba(220, 38, 38, 0.08);
-  --water-a: #38bdf8;
-  --water-b: #06b6d4;
-  --water-c: #2dd4bf;
-  --receipt-bg: #ffffff;
-  --receipt-ink: #112233;
-  --shadow: 0 10px 26px rgba(3, 105, 161, 0.10);
-  --shadow-sm: 0 4px 12px rgba(3, 105, 161, 0.08);
-  --radius: 20px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-top: #071b2b;
-    --bg-bottom: #0b263a;
-    --surface: #0f2c42;
-    --surface-soft: #143752;
-    --surface-mint: #0d3a33;
-    --surface-warn: #3d2215;
-    --ink: #eaf6ff;
-    --ink-sub: #a8cbe0;
-    --ink-mute: #7ea3ba;
-    --border: #1e4663;
-    --pool: #38bdf8;
-    --pool-bright: #0ea5e9;
-    --pool-deep: #7dd3fc;
-    --mint: #34d399;
-    --mint-bright: #10b981;
-    --warn: #fb923c;
-    --warn-bright: #f97316;
-    --holiday: #f87171;
-    --holiday-soft: rgba(248, 113, 113, 0.14);
-    --water-a: #0ea5e9;
-    --water-b: #0891b2;
-    --water-c: #14b8a6;
-    --receipt-bg: #f8fbff;
-    --receipt-ink: #112233;
-    --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
-  }
-}
-
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-  color: var(--ink);
-  overflow-x: hidden;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  color: inherit;
-}
-
-.app-shell {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 12px 14px calc(92px + env(safe-area-inset-bottom, 0px));
-}
-
-/* Header */
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 4px 2px 10px;
-}
-
-.brand {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.brand-title {
-  font-family: "Jua", "Do Hyeon", "Pretendard", sans-serif;
-  font-size: 24px;
-  letter-spacing: -0.02em;
-  color: var(--pool-deep);
-}
-
-.brand-sub {
-  font-size: 12px;
-  color: var(--ink-sub);
-  font-weight: 600;
-}
-
-.icon-btn {
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  font-size: 13px;
-  font-weight: 700;
-  padding: 0 12px;
-  transition: transform 0.12s ease;
-}
-
-.icon-btn:active { transform: scale(0.95); }
-
-/* Tank Dashboard */
-.tank-card {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  box-shadow: var(--shadow);
-  margin-bottom: 14px;
-  min-height: 156px;
-}
-
-.tank-bg-lanes {
-  position: absolute;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(2, 132, 199, 0.05) 0px,
-      rgba(2, 132, 199, 0.05) 2px,
-      transparent 2px,
-      transparent 64px
-    );
-  pointer-events: none;
-}
-
-.tank-water-wrap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 0%;
-  transition: height 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  background: linear-gradient(180deg, rgba(56, 189, 248, 0.55) 0%, rgba(14, 165, 233, 0.72) 55%, rgba(20, 184, 166, 0.78) 100%);
-  pointer-events: none;
-}
-
-.tank-wave {
-  position: absolute;
-  top: -15px;
-  left: 0;
-  width: 200%;
-  height: 18px;
-  animation: waveMove 6s linear infinite;
-}
-
-.tank-wave.wave2 {
-  top: -11px;
-  opacity: 0.55;
-  animation: waveMove 9s linear infinite reverse;
-}
-
-@keyframes waveMove {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.tank-content {
-  position: relative;
-  z-index: 2;
-  padding: 16px 18px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.tank-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.tank-month-badge {
-  font-weight: 800;
-  font-size: 13px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  color: #0369a1;
-  border: 1px solid rgba(2, 132, 199, 0.22);
-}
-
-.tank-type-tag {
-  font-size: 12px;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
-  color: #0f2a3d;
-}
-
-.tank-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.metric-pill {
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(4px);
-  border-radius: 16px;
-  padding: 10px 8px;
-  text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-}
-
-@media (prefers-color-scheme: dark) {
-  .tank-month-badge,
-  .tank-type-tag,
-  .metric-pill {
-    background: rgba(11, 35, 54, 0.82);
-    color: #eaf6ff;
-    border-color: rgba(125, 211, 252, 0.25);
-  }
-}
-
-.metric-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-sub);
-  margin-bottom: 3px;
-}
-
-.metric-val {
-  font-family: "JetBrains Mono", "Pretendard", monospace;
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-}
-
-.metric-val small {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-sub);
-}
-
-/* Cards */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 12px;
-}
-
-.card-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.card-title {
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 17px;
-  color: var(--ink);
-}
-
+/* ---- css_roi.css ---- */
 /* ROI card */
 .roi-card {
   border-width: 1.5px;
@@ -378,199 +72,7 @@ button, input, select, textarea {
   line-height: 1.45;
 }
 
-/* Quick stamp CTA */
-.quick-cta {
-  width: 100%;
-  min-height: 48px;
-  border: none;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--pool-bright), #06b6d4);
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.28);
-  margin-bottom: 12px;
-  transition: transform 0.12s ease;
-}
-
-.quick-cta:active { transform: scale(0.98); }
-
-/* Empty hint */
-.empty-hint {
-  text-align: center;
-  padding: 14px 12px;
-  border-radius: 14px;
-  background: var(--surface-soft);
-  border: 1px dashed var(--border);
-  color: var(--ink-sub);
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-/* Calendar */
-.cal-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.cal-month-label {
-  font-family: "Jua", "Pretendard", sans-serif;
-  font-size: 19px;
-}
-
-.cal-arrow {
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.cal-arrow:active { transform: scale(0.94); }
-
-.cal-weekdays, .cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.cal-wd {
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-mute);
-  padding: 4px 0;
-}
-
-.cal-wd.target-wd {
-  color: var(--pool);
-}
-
-.cal-wd.holiday-wd {
-  color: var(--holiday);
-}
-
-.cal-cell {
-  min-height: 54px;
-  border-radius: 13px;
-  border: 1px solid transparent;
-  background: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  cursor: pointer;
-  padding: 3px 1px;
-  position: relative;
-  transition: transform 0.1s ease, background 0.15s ease;
-}
-
-.cal-cell:active { transform: scale(0.92); }
-
-.cal-cell.empty { cursor: default; pointer-events: none; }
-
-.cal-cell.target-day {
-  background: rgba(14, 165, 233, 0.10);
-  border-color: rgba(14, 165, 233, 0.22);
-}
-
-.cal-cell.today {
-  border-color: var(--pool);
-  border-width: 1.5px;
-}
-
-.cal-cell.attended {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.24));
-  border-color: rgba(16, 185, 129, 0.55);
-}
-
-.cal-cell.attended.session-free {
-  background: linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(16, 185, 129, 0.18));
-  border-color: rgba(20, 184, 166, 0.55);
-  border-style: dashed;
-}
-
-.cal-day-num {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.1;
-}
-
-.cal-cell.is-red .cal-day-num,
-.cal-cell.attended.is-red .cal-day-num {
-  color: var(--holiday);
-}
-
-.cal-holiday-name {
-  font-size: 8.5px;
-  font-weight: 700;
-  color: var(--holiday);
-  line-height: 1;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 0 2px;
-}
-
-.cal-cell.attended .cal-day-num {
-  color: var(--pool-deep);
-  font-weight: 800;
-}
-
-.cal-stamp-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  min-height: 13px;
-}
-
-.cal-stamp-dot {
-  font-size: 11px;
-  line-height: 1;
-}
-
-.cal-photo-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--warn-bright);
-  display: inline-block;
-}
-
-.cal-legend {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-  font-size: 11px;
-  color: var(--ink-sub);
-  justify-content: center;
-}
-
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.legend-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-}
-
+/* ---- css_logs.css ---- */
 /* Recent logs */
 .log-list { display: flex; flex-direction: column; gap: 8px; }
 
@@ -705,6 +207,7 @@ button, input, select, textarea {
   cursor: pointer;
 }
 
+/* ---- css_statsbits.css ---- */
 /* Tab 2: Stats & Badges */
 .xp-box {
   display: flex;
@@ -829,6 +332,7 @@ button, input, select, textarea {
   line-height: 1.35;
 }
 
+/* ---- css_receipt.css ---- */
 /* Tab 3: Receipt */
 .receipt-wrap {
   max-width: 360px;
@@ -941,57 +445,7 @@ button, input, select, textarea {
 
 .share-btn:active { transform: scale(0.98); }
 
-/* Bottom Nav */
-.bottom-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 40;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  justify-content: center;
-  box-shadow: 0 -6px 20px rgba(3, 105, 161, 0.08);
-}
-
-.bottom-nav-inner {
-  width: 100%;
-  max-width: 760px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2px;
-}
-
-.nav-btn {
-  min-height: 48px;
-  border-radius: 14px;
-  border: none;
-  background: transparent;
-  white-space: nowrap;
-  color: var(--ink-mute);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.nav-btn.active {
-  background: var(--surface-soft);
-  color: var(--pool-deep);
-}
-
-.nav-ico { font-size: 18px; line-height: 1; }
-
-/* Views */
-.view { display: none; }
-.view.active { display: block; }
-
+/* ---- css_tips.css ---- */
 /* Swim Tips */
 .tip-hero {
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.16));
@@ -1140,37 +594,7 @@ button, input, select, textarea {
   color: var(--warn);
 }
 
-/* Sub-segment switch inside Tips tab */
-.tips-seg {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 5px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  margin-bottom: 12px;
-}
-
-.tips-seg-btn {
-  min-height: 44px;
-  border: none;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--ink-sub);
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
-}
-
-.tips-seg-btn:active { transform: scale(0.97); }
-
-.tips-seg-btn.active {
-  background: linear-gradient(135deg, var(--pool), var(--mint));
-  color: #ffffff;
-}
-
+/* ---- css_pools.css ---- */
 .pool-progress-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1329,6 +753,7 @@ button, input, select, textarea {
   text-align: center;
 }
 
+/* ---- css_modals.css ---- */
 /* Modals */
 .modal-backdrop {
   position: fixed;
@@ -1554,15 +979,7 @@ button, input, select, textarea {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Wide desktop layout */
-@media (min-width: 720px) {
-  .main-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 14px;
-    align-items: start;
-  }
-}
+/* ---- css_kcal.css ---- */
   .kcal-preview {
     margin-top: 10px;
     padding: 12px 14px;
@@ -1595,6 +1012,8 @@ button, input, select, textarea {
       border-color: rgba(251,146,60,0.35);
     }
   }
+
+/* ---- css_avatar.css ---- */
 /* Character Customizer */
 .avatar-card {
   display: flex;
@@ -1777,6 +1196,7 @@ button, input, select, textarea {
   color: var(--ink-mute);
 }
 
+/* ---- css_friends.css ---- */
 /* Friends & Social Board */
 .stats-sub-tabs {
   display: grid;
@@ -2038,173 +1458,1293 @@ button, input, select, textarea {
   line-height: 1.45;
 }
 
+/* ---- v14 core ---- */
+/*
+  어푸로그 v14 — 시안 리디자인 (아쿠아·스카이블루 멀티링 도넛 / 물방울 출석 / 5탭)
+  바탕: 맑은 하늘빛 수영장 물빛 그라데이션 위에 화이트 세라믹 카드(둥근 20~26px)와
+        스카이블루 그라데이션 액센트. 영법 색: 자유형 #3B82F6 · 접영 #14B8A6 · 평영 #F59E0B · 배영 #A855F7.
+*/
+
+:root {
+  --bg-top: #e2f3ff;
+  --bg-mid: #f2faff;
+  --bg-bottom: #ecfaf6;
+  --surface: #ffffff;
+  --surface-soft: #f2f8fe;
+  --surface-mint: #e8faf4;
+  --surface-warn: #fff4ec;
+  --ink: #0b2540;
+  --ink-sub: #45617a;
+  --ink-mute: #5c7690;
+  --border: #e0edf8;
+  --pool: #0ea5e9;
+  --pool-bright: #38bdf8;
+  --pool-deep: #0369a1;
+  --primary: #0ea5e9;
+  --primary-soft: #edf7ff;
+  --sub: #4f6a82;
+  --mint: #0d9488;
+  --mint-bright: #14b8a6;
+  --warn: #c2410c;
+  --warn-bright: #f97316;
+  --holiday: #e11d48;
+  --holiday-soft: rgba(225, 29, 72, 0.08);
+  --water-a: #38bdf8;
+  --water-b: #06b6d4;
+  --water-c: #2dd4bf;
+  --receipt-bg: #ffffff;
+  --receipt-ink: #112233;
+  --shadow: 0 12px 30px rgba(32, 120, 200, 0.11);
+  --shadow-sm: 0 4px 14px rgba(32, 120, 200, 0.07);
+  --radius: 22px;
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --header-bg: rgba(226, 243, 255, 0.88);
+  --ring-track: #e7f1f9;
+  --st-free: #3b82f6;
+  --st-fly: #14b8a6;
+  --st-breast: #f59e0b;
+  --st-back: #a855f7;
+  --tile-free-bg: rgba(59, 130, 246, 0.12);
+  --tile-fly-bg: rgba(20, 184, 166, 0.13);
+  --tile-breast-bg: rgba(245, 158, 11, 0.15);
+  --tile-back-bg: rgba(168, 85, 247, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-top: #061a29;
+    --bg-mid: #082133;
+    --bg-bottom: #0a2a3d;
+    --surface: #0f2c42;
+    --surface-soft: #143752;
+    --surface-mint: #0d3a33;
+    --surface-warn: #3d2215;
+    --ink: #eaf6ff;
+    --ink-sub: #a8cbe0;
+    --ink-mute: #7ea3ba;
+    --border: #1e4663;
+    --pool: #38bdf8;
+    --pool-bright: #0ea5e9;
+    --pool-deep: #7dd3fc;
+    --primary: #38bdf8;
+    --primary-soft: #123750;
+    --sub: #a8cbe0;
+    --mint: #34d399;
+    --mint-bright: #10b981;
+    --warn: #fb923c;
+    --warn-bright: #f97316;
+    --holiday: #f87171;
+    --holiday-soft: rgba(248, 113, 113, 0.14);
+    --water-a: #0ea5e9;
+    --water-b: #0891b2;
+    --water-c: #14b8a6;
+    --receipt-bg: #f8fbff;
+    --receipt-ink: #112233;
+    --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --nav-bg: rgba(13, 40, 60, 0.94);
+    --header-bg: rgba(6, 26, 41, 0.88);
+    --ring-track: #1a415c;
+    --st-free: #60a5fa;
+    --st-fly: #2dd4bf;
+    --st-breast: #fbbf24;
+    --st-back: #c084fc;
+    --tile-free-bg: rgba(96, 165, 250, 0.16);
+    --tile-fly-bg: rgba(45, 212, 191, 0.16);
+    --tile-breast-bg: rgba(251, 191, 36, 0.16);
+    --tile-back-bg: rgba(192, 132, 252, 0.16);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html {
+  background: var(--bg-bottom);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 42%, var(--bg-bottom) 100%);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 14px calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 0 10px;
+  margin: 0 -14px 4px;
+  padding-left: 14px;
+  padding-right: 14px;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand {
+  grid-column: 2;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.brand-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 23px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-sub);
+  margin-top: 1px;
+}
+
+.top-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  border: none;
+  background: transparent;
+  color: var(--ink-sub);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+  padding: 0;
+}
+
+.icon-btn:active { transform: scale(0.92); background: var(--surface); }
+.icon-btn svg { width: 24px; height: 24px; display: block; }
+
+.icon-btn .dot {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fb4d6d;
+  border: 1.5px solid var(--bg-top);
+  display: none;
+}
+
+.icon-btn.has-dot .dot { display: block; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 2px 12px;
+}
+
+.page-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 22px;
+  margin: 0;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+/* Views */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ---------- 홈 ---------- */
+.greet {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 8px 2px 12px;
+  letter-spacing: -0.01em;
+}
+
+.hero-card {
+  padding: 18px 16px 12px;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+.donut-wrap {
+  position: relative;
+  width: min(76vw, 292px);
+  aspect-ratio: 1 / 1;
+  margin: 2px auto 6px;
+}
+
+.donut-svg { width: 100%; height: 100%; display: block; }
+
+.ring-track { stroke: var(--ring-track); }
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.donut-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+
+.donut-value {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 35px;
+  line-height: 1.08;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.donut-goal {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-mute);
+}
+
+.donut-pct {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--pool-deep);
+  margin-top: 1px;
+}
+
+.hero-metric-cap {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  margin: 0 0 4px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  margin-top: 6px;
+  padding-top: 12px;
+}
+
+.hm {
+  position: relative;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.hm + .hm::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background: var(--border);
+}
+
+.hm-ico {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hm-ico svg { width: 26px; height: 26px; display: block; }
+
+.hm-val {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-val small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  margin-left: 1px;
+}
+
+.hm-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  margin-top: 3px;
+}
+
+.stroke-caption {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-sub);
+  margin: 14px 4px 8px;
+}
+
+.stroke-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stroke-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 12px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stroke-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stroke-ico svg { width: 28px; height: 28px; display: block; }
+.stroke-ico.free { background: var(--tile-free-bg); color: var(--st-free); }
+.stroke-ico.fly { background: var(--tile-fly-bg); color: var(--st-fly); }
+.stroke-ico.breast { background: var(--tile-breast-bg); color: var(--st-breast); }
+.stroke-ico.back { background: var(--tile-back-bg); color: var(--st-back); }
+
+.stroke-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-sub);
+  line-height: 1.2;
+}
+
+.stroke-dist {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stroke-dist small {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  margin-left: 1px;
+}
+
+/* ---------- 캘린더(기록) ---------- */
+.cal-card { padding: 16px 14px 14px; }
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cal-nav-btns { display: flex; gap: 4px; }
+
+.cal-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.cal-month-label {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.cal-arrow {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink-sub);
+  font-size: 18px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cal-arrow:active { transform: scale(0.92); background: var(--surface-soft); }
+
+.cal-weekdays, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.cal-wd {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  padding: 4px 0 6px;
+}
+
+.cal-wd.holiday-wd { color: var(--holiday); }
+
+.cal-cell {
+  min-height: 56px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  padding: 3px 1px;
+  position: relative;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.cal-cell:active { transform: scale(0.92); background: var(--surface-soft); }
+.cal-cell.empty { cursor: default; pointer-events: none; }
+
+.cal-cell.target-day::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: rgba(14, 165, 233, 0.55);
+}
+
+.cal-cell.today { border-color: var(--pool); background: var(--primary-soft); }
+
+.cal-day-num {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-cell.is-red .cal-day-num { color: var(--holiday); }
+
+.cal-holiday-name {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--holiday);
+  line-height: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px;
+}
+
+.cal-drop-wrap {
+  position: relative;
+  width: 36px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-drop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 6px rgba(37, 99, 235, 0.3));
+}
+
+.cal-drop .drop-body { fill: #2f8cf5; }
+.cal-drop .drop-shine { fill: #ffffff; opacity: 0.34; }
+.cal-drop .drop-small { fill: #55a8fa; opacity: 0.9; }
+.cal-cell.session-free .cal-drop .drop-body { fill: #14b8a6; }
+.cal-cell.session-free .cal-drop .drop-small { fill: #5eead4; }
+.cal-cell.session-free .cal-drop { filter: drop-shadow(0 4px 6px rgba(13, 148, 136, 0.3)); }
+
+.cal-drop-num {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-top: 6px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-photo-dot {
+  position: absolute;
+  right: 1px;
+  bottom: 0;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--warn-bright);
+  border: 2px solid var(--surface);
+  display: inline-block;
+}
+
+.cal-legend {
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-sub);
+  justify-content: center;
+}
+
+.legend-item { display: inline-flex; align-items: center; gap: 5px; }
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.legend-swatch.drop { border-radius: 50% 50% 50% 2px; transform: rotate(-45deg); }
+
+/* 요약 링크 카드 */
+.link-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.link-card:active { transform: scale(0.99); }
+
+.link-card-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-sub);
+}
+
+.link-card-value {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 20px;
+  color: var(--ink);
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.link-card .chev {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: var(--ink-mute);
+}
+
+/* ---------- 통계 ---------- */
+.chart-card { padding-bottom: 12px; }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--pool-deep);
+  white-space: nowrap;
+}
+
+.seg-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  margin: 2px 0 12px;
+}
+
+.seg-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--ink-mute);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 8px 14px;
+  min-height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.seg-toggle button.active {
+  background: var(--surface);
+  color: var(--pool-deep);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.bar-chart {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  align-items: end;
+  padding: 4px 2px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bar-well {
+  width: 100%;
+  height: 126px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar-stack {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.bar-val {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-mute);
+  height: 14px;
+  line-height: 14px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-fill2 {
+  width: min(22px, 72%);
+  min-height: 6px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, #67d0fb 0%, #2b9bf0 52%, #2563eb 100%);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+  transition: height 0.35s ease;
+  max-height: calc(100% - 18px);
+}
+
+.bar-fill2.zero {
+  min-height: 0;
+  height: 0 !important;
+  box-shadow: none;
+}
+
+.bar-lab {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-mute);
+  padding-bottom: 6px;
+  white-space: nowrap;
+}
+
+.bar-empty-note {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-mute);
+  padding: 10px 0 2px;
+}
+
+.stat-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stat-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+/* ---------- 챌린지 ---------- */
+.seg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-mute);
+  font-size: 13px;
+  font-weight: 800;
+  min-height: 42px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.seg-btn.active {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.28);
+}
+
+.seg-btn:active { transform: scale(0.97); }
+
+/* ---------- 마이 ---------- */
+.info-list { display: flex; flex-direction: column; }
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child { border-bottom: none; }
+
+.info-key {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-sub);
+  white-space: nowrap;
+}
+
+.info-val {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mini-btn {
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--pool-deep);
+  font-size: 12px;
+  font-weight: 800;
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mini-btn:active { transform: scale(0.95); }
+
+
+.selectable {
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+/* Bottom Nav (5 tabs) */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 0 8px calc(0px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+
+.bottom-nav-inner {
+  pointer-events: auto;
+  max-width: 560px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  box-shadow: 0 -8px 26px rgba(32, 120, 200, 0.12);
+  padding: 6px 4px 4px;
+}
+
+.nav-btn {
+  min-height: 54px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--ink-mute);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 14px;
+  transition: color 0.15s ease, transform 0.12s ease;
+  padding: 0;
+}
+
+.nav-btn svg { width: 24px; height: 24px; display: block; }
+.nav-btn:active { transform: scale(0.93); }
+.nav-btn.active { color: #0b8ee0; font-weight: 800; }
+.nav-btn.active svg { stroke-width: 2.2; }
+
+@media (prefers-color-scheme: dark) {
+  .nav-btn.active { color: #38bdf8; }
+}
+
+/* Shared buttons */
+.btn-primary {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 52%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.3);
+  transition: transform 0.12s ease;
+  padding: 0 16px;
+}
+
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-ghost {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--pool-deep);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-danger {
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(220, 38, 38, 0.3);
+  background: rgba(220, 38, 38, 0.06);
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 영법별 거리 입력 */
+.stroke-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stroke-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  padding: 6px 10px;
+  min-height: 46px;
+}
+
+.stroke-input .si-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-sub);
+  white-space: nowrap;
+}
+
+.stroke-input input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: right;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  padding: 4px 0;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.stroke-input .si-unit { font-size: 11px; font-weight: 700; color: var(--ink-mute); }
+
+.stroke-input.free { border-color: rgba(59, 130, 246, 0.32); }
+.stroke-input.fly { border-color: rgba(20, 184, 166, 0.36); }
+.stroke-input.breast { border-color: rgba(245, 158, 11, 0.4); }
+.stroke-input.back { border-color: rgba(168, 85, 247, 0.34); }
+
+/* Wide layout */
+@media (min-width: 720px) {
+  .home-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .home-grid .hero-card { margin-bottom: 0; }
+  .stroke-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bottom-nav { padding-left: 0; padding-right: 0; }
+}
+
+
+
+.modal-actions .btn-primary { width: auto; flex: 1; min-height: 50px; }
+.modal-actions { align-items: stretch; }
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <header class="topbar">
+    <div></div>
     <div class="brand">
       <div class="brand-title">어푸로그</div>
-      <div class="brand-sub">수영 출석 & 강습비 뽕뽑기</div>
+      <div class="brand-sub">오늘도 어푸어푸! 🏊</div>
     </div>
-    <button type="button" class="icon-btn" id="btnSettings" aria-label="설정">설정</button>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="btnBell" aria-label="오늘의 어푸 기록">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 17.3h11l-1.3-1.9a5 5 0 0 1-.8-2.7v-1.5a3.4 3.4 0 0 0-6.8 0v1.5a5 5 0 0 1-.8 2.7z"/><path d="M10.2 19.6a2 2 0 0 0 3.6 0"/></svg>
+        <span class="dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="설정">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9.5M18.5 7H20M4 12h4.5M12.5 12H20M4 17h9.5M18.5 17H20"/><circle cx="16" cy="7" r="2.1"/><circle cx="10" cy="12" r="2.1"/><circle cx="16" cy="17" r="2.1"/></svg>
+      </button>
+    </div>
   </header>
 
-  <!-- 상단 고정 수조 게이지 -->
-  <section class="tank-card" aria-label="이번 달 수영 수조 게이지">
-    <div class="tank-bg-lanes"></div>
-    <div class="tank-water-wrap" id="tankWater">
-      <svg class="tank-wave" viewBox="0 0 1200 24" preserveAspectRatio="none">
-        <path d="M0,12 C150,24 300,0 450,12 C600,24 750,0 900,12 C1050,24 1200,0 1200,12 L1200,24 L0,24 Z" fill="rgba(56,189,248,0.55)"/>
-      </svg>
-      <svg class="tank-wave wave2" viewBox="0 0 1200 24" preserveAspectRatio="none">
-        <path d="M0,12 C150,0 300,24 450,12 C600,0 750,24 900,12 C1050,0 1200,24 1200,12 L1200,24 L0,24 Z" fill="rgba(45,212,191,0.5)"/>
-      </svg>
-    </div>
-    <div class="tank-content">
-      <div class="tank-top-row">
-        <span class="tank-month-badge" id="tankMonthLabel">2026년 12월</span>
-        <span class="tank-type-tag" id="tankTypeLabel">강습 · 25m</span>
-      </div>
-      <div class="tank-metrics">
-        <div class="metric-pill">
-          <div class="metric-label">이번 달 출석</div>
-          <div class="metric-val" id="metricCount">0<small>/12회</small></div>
-        </div>
-        <div class="metric-pill">
-          <div class="metric-label">달성률</div>
-          <div class="metric-val" id="metricRate">0<small>%</small></div>
-        </div>
-        <div class="metric-pill">
-          <div class="metric-label">연속 출석</div>
-          <div class="metric-val" id="metricStreak">0<small>회</small></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 탭 1: 출석 달력 & 기록 -->
-  <main id="viewCalendar" class="view active">
-    <button type="button" class="quick-cta" id="btnQuickToday">오늘 출석 도장 찍기</button>
-    <div class="empty-hint" id="emptyHint" style="display:none;">
-      오늘 첫 출석 도장을 찍고 물을 채워보세요!
-    </div>
-
-    <div class="main-grid">
-      <div>
-        <section class="card">
-          <div class="cal-nav">
-            <button type="button" class="cal-arrow" id="btnPrevMonth" aria-label="이전 달">&lt;</button>
-            <div class="cal-month-label" id="calMonthLabel">2026년 12월</div>
-            <button type="button" class="cal-arrow" id="btnNextMonth" aria-label="다음 달">&gt;</button>
+  <!-- 1. 홈 -->
+  <main id="viewHome" class="view active">
+    <h2 class="greet">오늘도 수영하셨나요?</h2>
+    <div class="home-grid">
+      <section class="card hero-card" aria-label="수영 달성률">
+        <div class="donut-wrap">
+          <svg class="donut-svg" id="homeDonut" viewBox="0 0 240 240" role="img" aria-label="영법별 수영 달성률 도넛 차트"></svg>
+          <div class="donut-center">
+            <div class="donut-label" id="homeDonutLabel">오늘 수영</div>
+            <div class="donut-value" id="homeDonutValue">0m</div>
+            <div class="donut-goal" id="homeDonutGoal">목표 1,000m</div>
+            <div class="donut-pct" id="homeDonutPct">0%</div>
           </div>
-          <div class="cal-weekdays" id="calWeekdays"></div>
-          <div class="cal-grid" id="calGrid"></div>
-          <div class="cal-legend">
-            <span class="legend-item"><span class="legend-swatch" style="background:rgba(14,165,233,0.22);"></span>목표 요일</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:rgba(16,185,129,0.45);"></span>강습</span>
-            <span class="legend-item"><span class="legend-swatch" style="border:1.5px dashed rgba(20,184,166,0.85);background:rgba(45,212,191,0.22);"></span>자유수영</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#dc2626;"></span>주말·공휴일</span>
-            <span class="legend-item"><span class="legend-swatch" style="border-radius:50%;background:#f97316;"></span>사진</span>
+        </div>
+        <div class="hero-metric-cap" id="homeMetricCaption">아직 기록이 없어요</div>
+        <div class="hero-metrics">
+          <div class="hm">
+            <div class="hm-ico" style="color:#3b82f6;" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7"/><path d="M12 9.8v3.7l2.3 1.5"/><path d="M9.5 3h5"/><path d="M12 3v2.4"/></svg>
+            </div>
+            <div class="hm-val" id="homeTime">-</div>
+            <div class="hm-label">시간</div>
           </div>
-        </section>
-      </div>
+          <div class="hm">
+            <div class="hm-ico" style="color:#ef4444;" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c.6 3.3 3 4.8 3 8.2a3 3 0 0 1-6 0c0-1.3.6-2.2.6-2.2-1.6 1.2-2.6 2.9-2.6 5a5 5 0 0 0 10 0c0-4.4-3.2-7.3-5-11z"/></svg>
+            </div>
+            <div class="hm-val" id="homeKcal">-</div>
+            <div class="hm-label">칼로리</div>
+          </div>
+          <div class="hm">
+            <div class="hm-ico" style="color:#f97316;" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5a8 8 0 1 1 15 0"/><path d="M12 15.5 15.8 9.4"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+            </div>
+            <div class="hm-val" id="homePace">-</div>
+            <div class="hm-label">페이스</div>
+          </div>
+        </div>
+      </section>
 
       <div>
-        <section class="card roi-card state-free" id="roiCard">
-          <div class="card-title-row">
-            <div class="card-title" id="roiTitle">강습비 뽕뽑기</div>
-            <span class="roi-badge free" id="roiBadge">목표 설정</span>
-          </div>
-          <div class="roi-main">
-            <div class="roi-price free" id="roiPrice">-</div>
-          </div>
-          <div class="roi-sub" id="roiSub">출석 기록이 쌓이면 1회당 실제 단가가 자동으로 계산돼요.</div>
-        </section>
-
-        <section class="card">
-          <div class="card-title-row">
-            <div class="card-title">이번 달 최근 기록</div>
-          </div>
-          <div class="log-list" id="recentLogList"></div>
-        </section>
+        <div class="stroke-caption" id="homeStrokeCaption">오늘 영법별 거리</div>
+        <section class="stroke-grid" id="homeStrokeGrid" aria-label="영법별 거리"></section>
+        <button type="button" class="btn-primary" id="btnHomeLog">오늘 수영 기록하기</button>
       </div>
     </div>
   </main>
 
-  <!-- 탭 2: 나의 수영 스탯 & 칭호 -->
-  <section id="viewStats" class="view">
-    <div class="card avatar-card">
-      <div class="avatar-stage-wrap">
-        <div class="avatar-stage" id="avatarStage" role="button" tabindex="0" aria-label="수영 캐릭터 꾸미기 열기"></div>
-        <div class="avatar-info">
-          <div class="avatar-name-row">
-            <span class="avatar-title" id="avatarTitle">하얀 물범</span>
-            <span class="avatar-unlock-pill" id="avatarUnlockPill">0 / 0 해금</span>
-          </div>
-          <div class="field-hint" id="avatarSubtitle">출석 XP로 수영모·수경·튜브·배경이 하나씩 열려요.</div>
-          <div class="avatar-btn-row">
-            <button type="button" class="avatar-mini-btn primary" id="btnToggleAvatarEdit">캐릭터 꾸미기</button>
-            <button type="button" class="avatar-mini-btn" id="btnRandomAvatar">랜덤 조합</button>
-          </div>
+  <!-- 2. 기록 -->
+  <main id="viewLog" class="view">
+    <div class="page-head">
+      <h2 class="page-title">수영 분석 &amp; 캘린더</h2>
+    </div>
+
+    <section class="card cal-card">
+      <div class="cal-nav">
+        <div class="cal-title" id="calMonthLabel">2027년 1월</div>
+        <div class="cal-nav-btns">
+          <button type="button" class="cal-arrow" id="btnPrevMonth" aria-label="이전 달">&#8249;</button>
+          <button type="button" class="cal-arrow" id="btnNextMonth" aria-label="다음 달">&#8250;</button>
         </div>
       </div>
-      <div class="avatar-drawer" id="avatarDrawer">
-        <div class="avatar-tabs" id="avatarPartTabs" role="tablist" aria-label="캐릭터 파츠 분류">
-          <button type="button" class="avatar-tab-btn active" data-part="animal">동물</button>
-          <button type="button" class="avatar-tab-btn" data-part="cap">수영모</button>
-          <button type="button" class="avatar-tab-btn" data-part="goggles">수경</button>
-          <button type="button" class="avatar-tab-btn" data-part="tube">튜브</button>
-          <button type="button" class="avatar-tab-btn" data-part="bg">배경</button>
-        </div>
-        <div class="avatar-grid" id="avatarPartGrid"></div>
+      <div class="cal-weekdays" id="calWeekdays"></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span class="legend-item"><span class="legend-swatch drop" style="background:#2f8cf5;"></span>강습 출석</span>
+        <span class="legend-item"><span class="legend-swatch drop" style="background:#14b8a6;"></span>자유수영</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:rgba(14,165,233,0.55);border-radius:50%;width:6px;height:6px;"></span>목표 요일</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#e11d48;width:6px;height:6px;border-radius:50%;"></span>주말·공휴일</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#f97316;border-radius:50%;width:8px;height:8px;"></span>사진</span>
+      </div>
+    </section>
+
+    <button type="button" class="card link-card" id="btnLogToStats">
+      <div>
+        <div class="link-card-label" id="logMonthDistTitle">이번 달 수영 거리</div>
+        <div class="link-card-value" id="logMonthDist">0.0 km, 총 0회 어푸!</div>
+      </div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+
+    <button type="button" class="card link-card" id="btnLogToday">
+      <div>
+        <div class="link-card-label">오늘의 어푸</div>
+        <div class="link-card-value" id="logTodayText">기록해보세요</div>
+      </div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">최근 기록</div>
+      </div>
+      <div class="log-list" id="recentLogList"></div>
+    </section>
+  </main>
+
+  <!-- 3. 통계 -->
+  <main id="viewStats" class="view">
+    <div class="page-head">
+      <h2 class="page-title">수영 통계</h2>
+      <div class="cal-nav-btns">
+        <button type="button" class="cal-arrow" id="btnStatPrev" aria-label="이전 달">&#8249;</button>
+        <span class="cal-title" id="statMonthLabel" style="min-width:78px;text-align:center;">2027년 1월</span>
+        <button type="button" class="cal-arrow" id="btnStatNext" aria-label="다음 달">&#8250;</button>
       </div>
     </div>
 
-    <div class="stats-sub-tabs" role="tablist" aria-label="스탯과 친구 전환">
-      <button type="button" class="stats-sub-btn active" data-stats-sub="my">내 스탯</button>
-      <button type="button" class="stats-sub-btn" data-stats-sub="friends">친구</button>
+    <section class="card chart-card">
+      <div class="card-head">
+        <div class="card-title" id="chartTitle">요일별 수영량</div>
+        <span class="pill" id="chartTotalPill">0m</span>
+      </div>
+      <div class="seg-toggle" id="chartToggle" role="tablist" aria-label="차트 보기">
+        <button type="button" class="active" data-chart-mode="dow">요일별</button>
+        <button type="button" data-chart-mode="week">주간별</button>
+      </div>
+      <div class="bar-chart" id="weekBarChart"></div>
+      <div class="bar-empty-note" id="chartEmptyNote" style="display:none;">이 달에 기록한 거리가 아직 없어요</div>
+    </section>
+
+    <section class="card roi-card state-free" id="roiCard">
+      <div class="card-title-row">
+        <div class="card-title" id="roiTitle">강습비 뽕뽑기</div>
+        <span class="roi-badge free" id="roiBadge">목표 설정</span>
+      </div>
+      <div class="roi-main">
+        <div class="roi-price free" id="roiPrice">-</div>
+      </div>
+      <div class="roi-sub" id="roiSub">출석 기록이 쌓이면 1회당 실제 단가가 자동으로 계산돼요.</div>
+    </section>
+
+    <section class="card">
+      <div class="xp-box">
+        <div>
+          <div class="lv-pill" id="statLevel">Lv.1 물장구 입문자</div>
+          <div class="field-hint" id="statXpText">0 / 150 XP</div>
+        </div>
+      </div>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="statXpBar" style="width:0%"></div></div>
+      <div class="stat-summary-grid" style="margin-top:12px;">
+        <div class="stat-box">
+          <div class="stat-box-label">누적 출석</div>
+          <div class="stat-box-val" id="statTotalDays">0회</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">누적 거리</div>
+          <div class="stat-box-val" id="statTotalDist">0m</div>
+        </div>
+      </div>
+      <div class="card-title-row" style="margin-top:16px;">
+        <div class="card-title">영법별 누적 기록</div>
+      </div>
+      <div id="strokeBars"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">수영 칭호</div>
+        <span class="field-hint" id="badgeCountLabel">0 / 7 해금</span>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </section>
+
+    <section class="receipt-section" id="receiptSection">
+      <div class="card-title-row" style="padding:4px 4px 0;">
+        <div class="card-title">월간 수영 영수증</div>
+        <span class="field-hint" id="rcpMonthLabel">2027년 1월</span>
+      </div>
+      <article class="receipt-wrap" id="receiptCard">
+        <div class="rcp-head">
+          <div class="rcp-logo">어푸로그 RECEIPT</div>
+          <div class="rcp-sub" id="rcpSubTitle">2027.01 MONTHLY SWIM LOG</div>
+        </div>
+        <div id="rcpBody"></div>
+        <div class="rcp-badge-line" id="rcpBadgeLine">대표 칭호: 수영장 예비 출석러</div>
+        <div class="rcp-barcode" id="rcpBarcode"></div>
+      </article>
+      <button type="button" class="share-btn" id="btnShareReceipt">이미지로 저장 / 공유하기</button>
+      <p class="field-hint" style="text-align:center;margin-top:8px;">인스타 스토리·단톡방에 바로 올릴 수 있는 PNG 영수증이 저장돼요.</p>
+    </section>
+  </main>
+
+  <!-- 4. 챌린지 -->
+  <main id="viewChallenge" class="view">
+    <div class="page-head">
+      <h2 class="page-title">챌린지</h2>
     </div>
 
-    <div id="statsMyPane">
-      <div class="card">
-        <div class="xp-box">
-          <div>
-            <div class="lv-pill" id="statLevel">Lv.1 물장구 입문자</div>
-            <div class="field-hint" id="statXpText">0 / 150 XP</div>
-          </div>
-          <div style="font-size:32px;" aria-hidden="true">🏊</div>
-        </div>
-        <div class="xp-bar-track"><div class="xp-bar-fill" id="statXpBar" style="width:0%"></div></div>
-        <div class="stat-summary-grid">
-          <div class="stat-box">
-            <div class="stat-box-label">누적 출석</div>
-            <div class="stat-box-val" id="statTotalDays">0회</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box-label">누적 거리</div>
-            <div class="stat-box-val" id="statTotalDist">0m</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title-row">
-          <div class="card-title">영법별 누적 기록</div>
-        </div>
-        <div id="strokeBars"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title-row">
-          <div class="card-title">수영 칭호</div>
-          <span class="field-hint" id="badgeCountLabel">0 / 7 해금</span>
-        </div>
-        <div class="badge-grid" id="badgeGrid"></div>
-      </div>
+    <div class="seg-tabs" role="tablist" aria-label="챌린지 메뉴">
+      <button type="button" class="seg-btn active" data-ch-sub="friends">친구 보드</button>
+      <button type="button" class="seg-btn" data-ch-sub="pools">이색풀</button>
+      <button type="button" class="seg-btn" data-ch-sub="tips">수영 팁</button>
     </div>
 
-    <div id="statsFriendPane" style="display:none;">
+    <div id="chFriendsPane">
       <div class="card">
         <div class="card-title-row">
           <div class="card-title">내 친구 코드</div>
@@ -2242,92 +2782,145 @@ button, input, select, textarea {
         <div class="friend-list" id="friendList"></div>
       </div>
     </div>
-  </section>
 
-  <!-- 탭 3: 수영 팁 -->
-  <section id="viewTips" class="view">
-    <div class="tip-hero" id="tipHeroCard" role="button" tabindex="0" aria-label="오늘의 한 줄 팁 바꾸기">
-      <div class="tip-hero-top">
-        <span class="tip-hero-label">오늘의 한 줄 팁</span>
-        <span class="tip-hero-refresh">눌러서 다른 팁 보기 ↻</span>
+    <div id="chPoolsPane" style="display:none;">
+      <div class="pool-progress-card">
+        <div class="pool-progress-head">
+          <span class="pool-progress-title">전국 이색 수영장 도장 깨기</span>
+          <span class="pool-progress-count" id="poolVisitedCount">0 / 9곳 방문</span>
+        </div>
+        <div class="pool-progress-track">
+          <div class="pool-progress-fill" id="poolProgressFill" style="width:0%;"></div>
+        </div>
       </div>
-      <div class="tip-hero-text" id="tipHeroText"></div>
-    </div>
 
-    <div class="tip-filter-row" id="tipFilterRow" role="tablist" aria-label="수영 팁 분류">
-      <button type="button" class="tip-filter-btn active" data-tip-cat="전체">전체</button>
-      <button type="button" class="tip-filter-btn" data-tip-cat="영법">영법</button>
-      <button type="button" class="tip-filter-btn" data-tip-cat="호흡·자세">호흡·자세</button>
-      <button type="button" class="tip-filter-btn" data-tip-cat="장비·관리">장비·관리</button>
-      <button type="button" class="tip-filter-btn" data-tip-cat="예절·상식">예절·상식</button>
-    </div>
-
-    <div class="tip-list" id="tipList"></div>
-  </section>
-
-  <!-- 탭 4: 이색 수영장 -->
-  <section id="viewPools" class="view">
-    <div class="pool-progress-card">
-      <div class="pool-progress-head">
-        <span class="pool-progress-title">전국 이색 수영장 도장 깨기</span>
-        <span class="pool-progress-count" id="poolVisitedCount">0 / 9곳 방문</span>
+      <div class="tip-filter-row" id="poolFilterRow" role="tablist" aria-label="이색 수영장 분류">
+        <button type="button" class="tip-filter-btn active" data-pool-cat="전체">전체</button>
+        <button type="button" class="tip-filter-btn" data-pool-cat="온천·스파">온천·스파</button>
+        <button type="button" class="tip-filter-btn" data-pool-cat="딥다이빙풀">딥다이빙풀</button>
+        <button type="button" class="tip-filter-btn" data-pool-cat="방문완료">방문완료</button>
       </div>
-      <div class="pool-progress-track">
-        <div class="pool-progress-fill" id="poolProgressFill" style="width:0%;"></div>
+
+      <div class="tip-list" id="poolList"></div>
+      <p class="pool-note">운영시간·요금·휴무는 계절과 시설 사정에 따라 바뀔 수 있어요. 방문 전 공식 안내를 꼭 확인하세요.</p>
+    </div>
+
+    <div id="chTipsPane" style="display:none;">
+      <div class="tip-hero" id="tipHeroCard" role="button" tabindex="0" aria-label="오늘의 한 줄 팁 바꾸기">
+        <div class="tip-hero-top">
+          <span class="tip-hero-label">오늘의 한 줄 팁</span>
+          <span class="tip-hero-refresh">눌러서 다른 팁 보기 ↻</span>
+        </div>
+        <div class="tip-hero-text" id="tipHeroText"></div>
       </div>
-    </div>
 
-    <div class="tip-filter-row" id="poolFilterRow" role="tablist" aria-label="이색 수영장 분류">
-      <button type="button" class="tip-filter-btn active" data-pool-cat="전체">전체</button>
-      <button type="button" class="tip-filter-btn" data-pool-cat="온천·스파">온천·스파</button>
-      <button type="button" class="tip-filter-btn" data-pool-cat="딥다이빙풀">딥다이빙풀</button>
-      <button type="button" class="tip-filter-btn" data-pool-cat="방문완료">방문완료</button>
-    </div>
-
-    <div class="tip-list" id="poolList"></div>
-    <p class="pool-note">운영시간·요금·휴무는 계절과 시설 사정에 따라 바뀔 수 있어요. 방문 전 공식 안내를 꼭 확인하세요.</p>
-  </section>
-
-  <!-- 탭 4: 월간 수영 영수증 -->
-  <section id="viewReceipt" class="view">
-    <div class="cal-nav" style="max-width:360px;margin:0 auto 12px;">
-      <button type="button" class="cal-arrow" id="btnRcpPrev">&lt;</button>
-      <div class="cal-month-label" id="rcpMonthLabel">2026년 12월</div>
-      <button type="button" class="cal-arrow" id="btnRcpNext">&gt;</button>
-    </div>
-
-    <article class="receipt-wrap" id="receiptCard">
-      <div class="rcp-head">
-        <div class="rcp-logo">어푸로그 RECEIPT</div>
-        <div class="rcp-sub" id="rcpSubTitle">2026.12 MONTHLY SWIM LOG</div>
+      <div class="tip-filter-row" id="tipFilterRow" role="tablist" aria-label="수영 팁 분류">
+        <button type="button" class="tip-filter-btn active" data-tip-cat="전체">전체</button>
+        <button type="button" class="tip-filter-btn" data-tip-cat="영법">영법</button>
+        <button type="button" class="tip-filter-btn" data-tip-cat="호흡·자세">호흡·자세</button>
+        <button type="button" class="tip-filter-btn" data-tip-cat="장비·관리">장비·관리</button>
+        <button type="button" class="tip-filter-btn" data-tip-cat="예절·상식">예절·상식</button>
       </div>
-      <div id="rcpBody"></div>
-      <div class="rcp-badge-line" id="rcpBadgeLine">대표 칭호: 수영장 예비 출석러</div>
-      <div class="rcp-barcode" id="rcpBarcode"></div>
-    </article>
 
-    <button type="button" class="share-btn" id="btnShareReceipt">이미지로 저장 / 공유하기</button>
-    <p class="field-hint" style="text-align:center;margin-top:8px;">인스타 스토리·단톡방에 바로 올릴 수 있는 PNG 영수증이 저장돼요.</p>
-  </section>
+      <div class="tip-list" id="tipList"></div>
+    </div>
+  </main>
+
+  <!-- 5. 마이 -->
+  <main id="viewMy" class="view">
+    <div class="page-head">
+      <h2 class="page-title">마이</h2>
+    </div>
+
+    <section class="card avatar-card">
+      <div class="avatar-stage-wrap">
+        <div class="avatar-stage" id="avatarStage" role="button" tabindex="0" aria-label="수영 캐릭터 꾸미기 열기"></div>
+        <div class="avatar-info">
+          <div class="avatar-name-row">
+            <span class="avatar-title" id="avatarTitle">하얀 물범</span>
+            <span class="avatar-unlock-pill" id="avatarUnlockPill">0 / 0 해금</span>
+          </div>
+          <div class="field-hint" id="avatarSubtitle">출석 XP로 수영모·수경·튜브·배경이 하나씩 열려요.</div>
+          <div class="avatar-btn-row">
+            <button type="button" class="avatar-mini-btn primary" id="btnToggleAvatarEdit">캐릭터 꾸미기</button>
+            <button type="button" class="avatar-mini-btn" id="btnRandomAvatar">랜덤 조합</button>
+          </div>
+        </div>
+      </div>
+      <div class="avatar-drawer" id="avatarDrawer">
+        <div class="avatar-tabs" id="avatarPartTabs" role="tablist" aria-label="캐릭터 파츠 분류">
+          <button type="button" class="avatar-tab-btn active" data-part="animal">동물</button>
+          <button type="button" class="avatar-tab-btn" data-part="cap">수영모</button>
+          <button type="button" class="avatar-tab-btn" data-part="goggles">수경</button>
+          <button type="button" class="avatar-tab-btn" data-part="tube">튜브</button>
+          <button type="button" class="avatar-tab-btn" data-part="bg">배경</button>
+        </div>
+        <div class="avatar-grid" id="avatarPartGrid"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">내 설정</div>
+        <button type="button" class="mini-btn" id="btnOpenCfg">설정 변경</button>
+      </div>
+      <div class="info-list">
+        <div class="info-row"><span class="info-key">수영 유형</span><span class="info-val" id="myCfgType">-</span></div>
+        <div class="info-row"><span class="info-key">목표 요일</span><span class="info-val" id="myCfgDows">-</span></div>
+        <div class="info-row"><span class="info-key">월 목표 횟수</span><span class="info-val" id="myCfgGoal">-</span></div>
+        <div class="info-row"><span class="info-key">하루 목표 거리</span><span class="info-val" id="myCfgDayDist">-</span></div>
+        <div class="info-row"><span class="info-key">월 이용료</span><span class="info-val" id="myCfgFee">-</span></div>
+        <div class="info-row"><span class="info-key">내 체중</span><span class="info-val" id="myCfgWeight">-</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">친구</div>
+        <button type="button" class="mini-btn" id="btnGoFriends">친구 보드</button>
+      </div>
+      <div class="info-list">
+        <div class="info-row"><span class="info-key">친구 닉네임</span><span class="info-val" id="myFriendNick">수영러</span></div>
+        <div class="info-row">
+          <span class="info-key">친구 코드</span>
+          <span class="info-val selectable" id="myFriendCodeInline" style="padding-right:4px;">AF-000000</span>
+          <button type="button" class="mini-btn" id="btnCopyFriendCodeMy">복사</button>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" class="card link-card" id="btnGoReceipt">
+      <div>
+        <div class="link-card-label">월간 수영 영수증</div>
+        <div class="link-card-value">이번 달 결산 보기</div>
+      </div>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+  </main>
 </div>
 
-<!-- 하단 탭 내비게이션 -->
+<!-- 하단 탭 내비게이션 (5탭) -->
 <nav class="bottom-nav" aria-label="메뉴">
   <div class="bottom-nav-inner">
-    <button type="button" class="nav-btn active" data-tab="calendar">
-      <span class="nav-ico">📅</span><span>달력</span>
+    <button type="button" class="nav-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 10.6 12 3.8l8.2 6.8V19a1.4 1.4 0 0 1-1.4 1.4H5.2A1.4 1.4 0 0 1 3.8 19z"/><path d="M9.4 20.4v-5.8h5.2v5.8"/></svg>
+      <span>홈</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="log">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.4" width="14" height="16.2" rx="2.6"/><path d="M9 4.4h6v2.5H9z"/><path d="M8.6 11.2h6.8M8.6 15h4.6"/></svg>
+      <span>기록</span>
     </button>
     <button type="button" class="nav-btn" data-tab="stats">
-      <span class="nav-ico">🏅</span><span>스탯</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 20v-7.4"/><path d="M12 20V4.8"/><path d="M18.8 20v-9"/><path d="M3.4 20.4h17.2"/></svg>
+      <span>통계</span>
     </button>
-    <button type="button" class="nav-btn" data-tab="tips">
-      <span class="nav-ico">📘</span><span>팁</span>
+    <button type="button" class="nav-btn" data-tab="challenge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.2h8v5.3a4 4 0 0 1-8 0z"/><path d="M8 5.9H5.6v1.2a3 3 0 0 0 2.8 2.9"/><path d="M16 5.9h2.4v1.2a3 3 0 0 1-2.8 2.9"/><path d="M12 13.5v3.3"/><path d="M9.6 20c0-1.9 1-3.2 2.4-3.2s2.4 1.3 2.4 3.2"/><path d="M8.4 20h7.2"/></svg>
+      <span>챌린지</span>
     </button>
-    <button type="button" class="nav-btn" data-tab="pools">
-      <span class="nav-ico">🏝️</span><span>이색풀</span>
-    </button>
-    <button type="button" class="nav-btn" data-tab="receipt">
-      <span class="nav-ico">🧾</span><span>영수증</span>
+    <button type="button" class="nav-btn" data-tab="my">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.9 20.2c.6-3.7 3.4-5.6 7.1-5.6s6.5 1.9 7.1 5.6"/></svg>
+      <span>마이</span>
     </button>
   </div>
 </nav>
@@ -2339,7 +2932,7 @@ button, input, select, textarea {
       <div class="modal-title" id="cfgModalTitle">반가워요! 어푸로그 시작 설정</div>
       <button type="button" class="close-btn" id="btnCloseCfg" aria-label="닫기">&times;</button>
     </div>
-    <p class="field-hint" style="margin:0 0 14px;font-size:13px;">내 수영 스케줄에 맞게 입력하면 수조 게이지와 강습비 단가가 자동 계산돼요.</p>
+    <p class="field-hint" style="margin:0 0 14px;font-size:13px;">내 수영 스케줄에 맞게 입력하면 달성률과 강습비 단가가 자동 계산돼요.</p>
 
     <div class="field">
       <span class="field-label">1. 수영 유형</span>
@@ -2375,7 +2968,13 @@ button, input, select, textarea {
     </div>
 
     <div class="field">
-      <span class="field-label">5. 주 이용 레인 길이</span>
+      <label class="field-label" for="cfgDayDist">5. 하루 목표 거리 m</label>
+      <input type="number" inputmode="numeric" min="100" max="20000" step="50" id="cfgDayDist" class="input" placeholder="비워두면 레인 길이에 맞춰 자동 설정">
+      <div class="field-hint">홈 화면 도넛의 목표 거리로 쓰여요.</div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">6. 주 이용 레인 길이</span>
       <div class="chip-group" id="cfgLaneGroup">
         <button type="button" class="chip-btn" data-val="25">25m</button>
         <button type="button" class="chip-btn" data-val="50">50m</button>
@@ -2384,8 +2983,8 @@ button, input, select, textarea {
     </div>
 
     <div class="field">
-      <label class="field-label" for="cfgWeight">6. 내 체중 kg</label>
-      <input type="number" inputmode="numeric" min="20" max="200" id="cfgWeight" class="input" placeholder="선택 입력 · 미입력 시 65kg 기준">
+      <label class="field-label" for="cfgWeight">7. 내 체중 kg</label>
+      <input type="number" inputmode="numeric" min="20" max="200" id="cfgWeight" class="input" placeholder="선택 입력 · 비워두면 65kg 기준">
       <div class="field-hint">소모 칼로리를 내 체중에 맞춰 계산할 때 사용해요.</div>
     </div>
 
@@ -2434,6 +3033,17 @@ button, input, select, textarea {
           <div class="field-hint">직접 입력도 가능해요</div>
         </div>
       </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">영법별 거리</span>
+      <div class="stroke-inputs">
+        <label class="stroke-input free"><span class="si-name">자유형</span><input type="number" inputmode="numeric" min="0" step="25" id="logStrokeFree" data-stroke-key="자유형" placeholder="0"><span class="si-unit">m</span></label>
+        <label class="stroke-input fly"><span class="si-name">접영</span><input type="number" inputmode="numeric" min="0" step="25" id="logStrokeFly" data-stroke-key="접영" placeholder="0"><span class="si-unit">m</span></label>
+        <label class="stroke-input breast"><span class="si-name">평영</span><input type="number" inputmode="numeric" min="0" step="25" id="logStrokeBreast" data-stroke-key="평영" placeholder="0"><span class="si-unit">m</span></label>
+        <label class="stroke-input back"><span class="si-name">배영</span><input type="number" inputmode="numeric" min="0" step="25" id="logStrokeBack" data-stroke-key="배영" placeholder="0"><span class="si-unit">m</span></label>
+      </div>
+      <div class="field-hint">영법별 거리를 넣으면 총 거리가 자동으로 합산돼요.</div>
     </div>
 
     <div class="field">
@@ -2491,6 +3101,20 @@ button, input, select, textarea {
   const ONBOARD_KEY = "afoo_onboarded";
   const LOG_PREFIX = "afoo_log_";
   const PHOTO_PREFIX = "afoo_photo_";
+  const MAIN_STROKES = [
+    { key: "자유형", id: "free", color: "#3B82F6" },
+    { key: "접영", id: "fly", color: "#14B8A6" },
+    { key: "평영", id: "breast", color: "#F59E0B" },
+    { key: "배영", id: "back", color: "#A855F7" }
+  ];
+  const DONUT_RINGS = [
+    { key: "자유형", r: 100, color: "#3B82F6" },
+    { key: "접영", r: 86.5, color: "#14B8A6" },
+    { key: "평영", r: 73, color: "#F59E0B" },
+    { key: "배영", r: 59.5, color: "#A855F7" }
+  ];
+  const TAB_VIEWS = { home: "viewHome", log: "viewLog", stats: "viewStats", challenge: "viewChallenge", my: "viewMy" };
+  const CH_PANES = { friends: "chFriendsPane", pools: "chPoolsPane", tips: "chTipsPane" };
 
   // 한국 공휴일 (2025~2028, 대체공휴일 포함)
   const KR_HOLIDAYS = {
@@ -2597,12 +3221,18 @@ button, input, select, textarea {
   const today = new Date();
   let viewYear = today.getFullYear();
   let viewMonth = today.getMonth(); // 0-indexed
-  let activeTab = "calendar";
+  let activeTab = "home";
+  let chartMode = "dow";
+  let activeChallengeSub = "friends";
 
   // Draft state for modals
-  let cfgDraft = { type: "강습", dows: [1, 3, 5], fee: 0, goal: 12, lane: 25 };
+  let cfgDraft = { type: "강습", dows: [1, 3, 5], fee: 0, goal: 12, lane: 25, dayDist: 0 };
   let activeDateKey = null;
-  let logDraft = { attended: false, sessionType: "강습", strokes: [], laps: "", dist: "", duration: "", cond: "중", memo: "", photo: "" };
+  let logDraft = {
+    attended: false, sessionType: "강습", strokes: [], laps: "", dist: "", duration: "",
+    cond: "중", memo: "", photo: "",
+    strokeDist: { "자유형": "", "접영": "", "평영": "", "배영": "" }
+  };
 
   // 영법별 평균 MET 수치 (한국 스포츠의학·일반 수영 기준)
   const STROKE_MET = {
@@ -2680,7 +3310,8 @@ button, input, select, textarea {
           fee: Number(parsed.fee) >= 0 ? Number(parsed.fee) : 0,
           goal: Number(parsed.goal) > 0 ? Number(parsed.goal) : 12,
           lane: [0, 25, 50].includes(Number(parsed.lane)) ? Number(parsed.lane) : 25,
-          weight: Number(parsed.weight) >= 20 && Number(parsed.weight) <= 200 ? Number(parsed.weight) : 0
+          weight: Number(parsed.weight) >= 20 && Number(parsed.weight) <= 200 ? Number(parsed.weight) : 0,
+          dayDist: Number(parsed.dayDist) >= 100 && Number(parsed.dayDist) <= 20000 ? Math.round(Number(parsed.dayDist)) : 0
         };
       }
     } catch (e) {}
@@ -2690,7 +3321,8 @@ button, input, select, textarea {
       fee: 0,
       goal: countTargetDaysInMonth(viewYear, viewMonth, [1, 3, 5]) || 12,
       lane: 25,
-      weight: 0
+      weight: 0,
+      dayDist: 0
     };
   }
 
@@ -3186,45 +3818,257 @@ button, input, select, textarea {
     `).join("");
   }
 
+  function getDayDistGoal(cfg) {
+    if (cfg && Number(cfg.dayDist) >= 100 && Number(cfg.dayDist) <= 20000) return Number(cfg.dayDist);
+    const lane = cfg && Number(cfg.lane) > 0 ? Number(cfg.lane) : 25;
+    return lane * 40;
+  }
+
+  function fmtPace(secPer100) {
+    if (!secPer100 || !isFinite(secPer100) || secPer100 <= 0) return "";
+    const total = Math.round(secPer100);
+    return `${Math.floor(total / 60)}:${pad(total % 60)}`;
+  }
+
+  function fmtDistShort(m) {
+    const v = Math.round(Number(m) || 0);
+    if (v >= 10000) return `${(v / 1000).toFixed(1)}km`;
+    return `${fmtNum(v)}m`;
+  }
+
+  function getStrokeDists(log) {
+    const out = { "자유형": 0, "접영": 0, "평영": 0, "배영": 0 };
+    if (!log) return out;
+    if (log.strokeDist && typeof log.strokeDist === "object") {
+      MAIN_STROKES.forEach(s => {
+        const v = Number(log.strokeDist[s.key]);
+        if (v > 0) out[s.key] = v;
+      });
+      return out;
+    }
+    const tags = Array.isArray(log.strokes) ? log.strokes.map(x => String(x).replace("#", "")) : [];
+    const matched = MAIN_STROKES.map(s => s.key).filter(k => tags.includes(k));
+    if (matched.length === 1 && Number(log.dist) > 0) out[matched[0]] = Number(log.dist);
+    return out;
+  }
+
+  function getMonthStrokeTotals(monthLogs) {
+    const out = { "자유형": 0, "접영": 0, "평영": 0, "배영": 0 };
+    (monthLogs || []).forEach(l => {
+      const dists = getStrokeDists(l);
+      MAIN_STROKES.forEach(s => { out[s.key] += dists[s.key] || 0; });
+    });
+    return out;
+  }
+
+  function strokeIconSvg(id) {
+    const open = `<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">`;
+    const wave = `<path d="M3 21.4c1.9-1.7 3.8-1.7 5.6 0s3.8 1.7 5.6 0 3.8-1.7 5.6 0 3.8 1.7 5.6 0"/>`;
+    if (id === "free") {
+      return open + `<circle cx="18.6" cy="9" r="3" fill="currentColor" stroke="none"/><path d="M4.4 12.4c2.2 0 2.6-2.2 4.8-2.2 1.7 0 2.2 1.2 3.4 1.8"/><path d="M9.4 16.4c2.6-1.8 6.6-1.6 9.4.4"/>` + wave + `</svg>`;
+    }
+    if (id === "fly") {
+      return open + `<circle cx="14" cy="10.8" r="3" fill="currentColor" stroke="none"/><path d="M3.6 15.8c2.2-4 5.6-4 7.2-.6"/><path d="M24.4 15.8c-2.2-4-5.6-4-7.2-.6"/>` + wave + `</svg>`;
+    }
+    if (id === "breast") {
+      return open + `<circle cx="14" cy="9.8" r="3" fill="currentColor" stroke="none"/><path d="M5 17.4c2.4-1 3.8-2.6 5.4-4.4"/><path d="M23 17.4c-2.4-1-3.8-2.6-5.4-4.4"/><path d="M10.4 15.6c2.3.9 4.9.9 7.2 0"/>` + wave + `</svg>`;
+    }
+    return open + `<circle cx="14" cy="10" r="3" fill="currentColor" stroke="none"/><path d="M14 13.2v3.6"/><path d="M10.4 16.4 6.4 11.8"/><path d="M17.6 16.4 21.6 11.8"/>` + wave + `</svg>`;
+  }
+
+  function renderDonut(strokeDists, denom) {
+    const svg = document.getElementById("homeDonut");
+    if (!svg) return;
+    let html = "";
+    DONUT_RINGS.forEach(ring => {
+      const C = 2 * Math.PI * ring.r;
+      const val = Number(strokeDists && strokeDists[ring.key]) || 0;
+      const p = denom > 0 ? Math.max(0, Math.min(1, val / denom)) : 0;
+      html += `<circle class="ring-track" cx="120" cy="120" r="${ring.r}" stroke-width="11" fill="none"/>`;
+      if (p > 0.002) {
+        const dash = C * p;
+        html += `<circle cx="120" cy="120" r="${ring.r}" stroke-width="11" fill="none" stroke="${ring.color}" stroke-linecap="round" stroke-dasharray="${dash.toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 120 120)"/>`;
+      }
+    });
+    svg.innerHTML = html;
+  }
+
+  function renderHome(cfg, allLogs, monthLogs) {
+    const dayGoal = getDayDistGoal(cfg);
+    const tk = todayKey();
+    const todayLog = allLogs[tk] || null;
+    const monthDist = monthLogs.reduce((sum, l) => sum + (Number(l.dist) || 0), 0);
+    const monthGoal = dayGoal * Math.max(1, Number(cfg.goal) || 1);
+
+    let donutLabel, donutValue, donutGoal, pct, strokeDists, strokeCaption, focusLog, focusTag, denom;
+
+    if (todayLog) {
+      const todayDist = Number(todayLog.dist) || 0;
+      denom = dayGoal;
+      strokeDists = getStrokeDists(todayLog);
+      pct = dayGoal > 0 ? Math.round((todayDist / dayGoal) * 100) : 0;
+      donutLabel = "오늘 수영";
+      donutValue = `${fmtNum(todayDist)}m`;
+      donutGoal = `목표 ${fmtNum(dayGoal)}m`;
+      strokeCaption = "오늘 영법별 거리";
+      focusLog = todayLog;
+      focusTag = "오늘 기록 기준";
+    } else {
+      denom = monthGoal;
+      strokeDists = getMonthStrokeTotals(monthLogs);
+      pct = monthGoal > 0 ? Math.round((monthDist / monthGoal) * 100) : 0;
+      donutLabel = "이번 달";
+      donutValue = fmtDistShort(monthDist);
+      donutGoal = `목표 ${fmtNum(monthGoal)}m`;
+      strokeCaption = "이번 달 영법별 거리";
+      focusLog = monthLogs.length ? monthLogs[monthLogs.length - 1] : null;
+      focusTag = focusLog
+        ? `최근 기록 ${Number(focusLog.date.slice(5, 7))}월 ${Number(focusLog.date.slice(8, 10))}일 기준`
+        : "아직 기록이 없어요";
+    }
+
+    renderDonut(strokeDists, denom);
+
+    document.getElementById("homeDonutLabel").textContent = donutLabel;
+    document.getElementById("homeDonutValue").textContent = donutValue;
+    document.getElementById("homeDonutGoal").textContent = donutGoal;
+    document.getElementById("homeDonutPct").textContent = `${pct}%`;
+    document.getElementById("homeMetricCaption").textContent = focusTag;
+    document.getElementById("homeStrokeCaption").textContent = strokeCaption;
+
+    let mins = 0;
+    let kcal = 0;
+    let dist = 0;
+    if (focusLog) {
+      dist = Number(focusLog.dist) || 0;
+      mins = Number(focusLog.duration) || 0;
+      const kd = estimateKcalDetail(focusLog, cfg);
+      const storedKcal = Number(focusLog.kcal) || 0;
+      kcal = storedKcal > 0 ? storedKcal : kd.kcal;
+      if (!mins && kd.mins > 0) mins = kd.mins;
+    }
+    const pace = mins > 0 && dist > 0 ? fmtPace((mins * 60 * 100) / dist) : "";
+
+    document.getElementById("homeTime").innerHTML = mins > 0 ? `${fmtNum(mins)}<small>분</small>` : "-";
+    document.getElementById("homeKcal").innerHTML = kcal > 0 ? `${fmtNum(kcal)}<small> kcal</small>` : "-";
+    document.getElementById("homePace").innerHTML = pace ? `${pace}<small>/100m</small>` : "-";
+
+    const grid = document.getElementById("homeStrokeGrid");
+    grid.innerHTML = MAIN_STROKES.map(s => `
+      <div class="stroke-card">
+        <span class="stroke-ico ${s.id}">${strokeIconSvg(s.id)}</span>
+        <div>
+          <div class="stroke-name">${s.key}</div>
+          <div class="stroke-dist">${fmtNum(strokeDists[s.key] || 0)}<small>m</small></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function renderMonthSummary(monthLogs) {
+    const totalDist = monthLogs.reduce((sum, l) => sum + (Number(l.dist) || 0), 0);
+    const titleEl = document.getElementById("logMonthDistTitle");
+    const valEl = document.getElementById("logMonthDist");
+    const isThisMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+    if (titleEl) titleEl.textContent = isThisMonth ? "이번 달 수영 거리" : `${viewMonth + 1}월 수영 거리`;
+    if (valEl) valEl.textContent = `${(totalDist / 1000).toFixed(1)} km, 총 ${monthLogs.length}회 어푸!`;
+  }
+
+  function renderWeekChart(cfg, monthLogs) {
+    const wrap = document.getElementById("weekBarChart");
+    if (!wrap) return;
+    const bars = [];
+    const buckets = {};
+    if (chartMode === "week") {
+      monthLogs.forEach(l => {
+        const day = Number(l.date.slice(8, 10));
+        const wk = Math.min(6, Math.ceil(day / 7));
+        buckets[wk] = (buckets[wk] || 0) + (Number(l.dist) || 0);
+      });
+      const lastDate = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const weekCount = Math.max(1, Math.ceil(lastDate / 7));
+      for (let w = 1; w <= weekCount; w++) bars.push({ label: `${w}주`, value: buckets[w] || 0 });
+    } else {
+      monthLogs.forEach(l => {
+        const y = Number(l.date.slice(0, 4));
+        const m = Number(l.date.slice(5, 7)) - 1;
+        const d = Number(l.date.slice(8, 10));
+        const dow = new Date(y, m, d).getDay();
+        buckets[dow] = (buckets[dow] || 0) + (Number(l.dist) || 0);
+      });
+      [1, 2, 3, 4, 5, 6, 0].forEach(dow => bars.push({ label: DOW_LABELS[dow], value: buckets[dow] || 0 }));
+    }
+    const total = bars.reduce((sum, b) => sum + b.value, 0);
+    const max = Math.max(1, ...bars.map(b => b.value));
+
+    wrap.innerHTML = bars.map(b => {
+      const h = b.value > 0 ? Math.max(9, Math.round((b.value / max) * 100)) : 0;
+      return `<div class="bar-col">
+        <div class="bar-well"><div class="bar-stack"><div class="bar-val">${b.value > 0 ? fmtNum(b.value) : ""}</div><div class="bar-fill2${b.value > 0 ? "" : " zero"}" style="height:${h}%"></div></div></div>
+        <div class="bar-lab">${b.label}</div>
+      </div>`;
+    }).join("");
+
+    const titleEl = document.getElementById("chartTitle");
+    if (titleEl) titleEl.textContent = chartMode === "week" ? "주간별 수영량" : "요일별 수영량";
+    const pillEl = document.getElementById("chartTotalPill");
+    if (pillEl) pillEl.textContent = `${viewMonth + 1}월 ${fmtNum(total)}m`;
+    const noteEl = document.getElementById("chartEmptyNote");
+    if (noteEl) noteEl.style.display = total > 0 ? "none" : "block";
+    const monthLab = document.getElementById("statMonthLabel");
+    if (monthLab) monthLab.textContent = `${viewYear}년 ${viewMonth + 1}월`;
+  }
+
+  function renderMyInfo(cfg) {
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    setText("myCfgType", `${cfg.type} · ${cfg.lane === 0 ? "레인 무관" : cfg.lane + "m"}`);
+    const ordered = cfg.dows.slice().sort((a, b) => (a === 0 ? 7 : a) - (b === 0 ? 7 : b));
+    setText("myCfgDows", ordered.length ? ordered.map(d => DOW_LABELS[d]).join(" · ") : "매일");
+    setText("myCfgGoal", `월 ${cfg.goal}회`);
+    setText("myCfgDayDist", `${fmtNum(getDayDistGoal(cfg))}m`);
+    setText("myCfgFee", cfg.fee > 0 ? fmtWon(cfg.fee) : "미입력");
+    setText("myCfgWeight", cfg.weight > 0 ? `${cfg.weight}kg` : "기본 65kg 기준");
+    const profile = loadFriendProfile();
+    setText("myFriendNick", profile.nickname || "수영러");
+    setText("myFriendCodeInline", profile.friendCode);
+  }
+
   function renderAll() {
     const cfg = loadCfg();
     const allLogs = getAllLogs();
     const monthLogs = getMonthLogs(viewYear, viewMonth, allLogs);
     const stats = computeStats(allLogs, cfg);
-
-    // Tank Dashboard (always reflects viewYear / viewMonth)
-    const count = monthLogs.length;
-    const goal = cfg.goal || 1;
-    const pct = Math.min(100, Math.round((count / goal) * 100));
-    const displayPct = Math.round((count / goal) * 100);
-
-    document.getElementById("tankMonthLabel").textContent = `${viewYear}년 ${viewMonth + 1}월`;
-    document.getElementById("tankTypeLabel").textContent = `${cfg.type} · ${cfg.lane === 0 ? "레인 무관" : cfg.lane + "m"}`;
-    document.getElementById("metricCount").innerHTML = `${count}<small>/${goal}회</small>`;
-    document.getElementById("metricRate").innerHTML = `${displayPct}<small>%</small>`;
-    document.getElementById("metricStreak").innerHTML = `${stats.streak}<small>회</small>`;
-    document.getElementById("tankWater").style.height = `${Math.max(count > 0 ? 12 : 0, pct)}%`;
-
-    // Empty hint
-    const emptyHint = document.getElementById("emptyHint");
-    emptyHint.style.display = stats.totalDays === 0 ? "block" : "none";
-
-    // Today quick button
     const tk = todayKey();
-    const quickBtn = document.getElementById("btnQuickToday");
-    if (allLogs[tk]) {
-      quickBtn.textContent = "오늘 출석 완료! 기록 수정하기";
-    } else {
-      quickBtn.textContent = "오늘 출석 도장 찍기";
-    }
+    const todayLog = allLogs[tk];
 
+    renderHome(cfg, allLogs, monthLogs);
     renderCalendar(cfg, allLogs);
-    renderRoiCard(cfg, monthLogs, goal);
+    renderMonthSummary(monthLogs);
+    renderRoiCard(cfg, monthLogs, cfg.goal || 1);
     renderRecentLogs(monthLogs, cfg);
     renderStats(stats);
+    renderWeekChart(cfg, monthLogs);
     renderTips();
     renderPools();
     renderReceipt(cfg, monthLogs, stats);
+    renderMyInfo(cfg);
+
+    const homeBtn = document.getElementById("btnHomeLog");
+    if (homeBtn) homeBtn.textContent = todayLog ? "오늘 수영 기록 수정하기" : "오늘 수영 기록하기";
+    const todayText = document.getElementById("logTodayText");
+    if (todayText) {
+      if (todayLog) {
+        const td = Number(todayLog.dist) || 0;
+        todayText.textContent = td > 0 ? `오늘 ${fmtNum(td)}m 완주! 눌러서 수정하기` : "오늘 기록 완료! 눌러서 수정하기";
+      } else {
+        todayText.textContent = "기록해보세요";
+      }
+    }
+    const bell = document.getElementById("btnBell");
+    if (bell) bell.classList.toggle("has-dot", !todayLog);
   }
 
   function renderCalendar(cfg, allLogs) {
@@ -3233,7 +4077,6 @@ button, input, select, textarea {
     wdWrap.innerHTML = DOW_LABELS.map((label, idx) => {
       const cls = ["cal-wd"];
       if (idx === 0 || idx === 6) cls.push("holiday-wd");
-      else if (cfg.dows.includes(idx)) cls.push("target-wd");
       return `<div class="${cls.join(" ")}">${label}</div>`;
     }).join("");
 
@@ -3243,7 +4086,7 @@ button, input, select, textarea {
     const cells = [];
 
     for (let i = 0; i < firstDow; i++) {
-      cells.push(`<div class="cal-cell empty"></div>`);
+      cells.push(`<div class="cal-cell empty" aria-hidden="true"></div>`);
     }
 
     for (let d = 1; d <= lastDate; d++) {
@@ -3264,16 +4107,21 @@ button, input, select, textarea {
         if (getLogSessionType(log, cfg) === "자유수영") classes.push("session-free");
       }
 
-      const stampIcon = log ? (getLogSessionType(log, cfg) === "자유수영" ? "🏊" : "💧") : "";
-      const photoDot = hasPhoto ? `<span class="cal-photo-dot" title="사진 있음"></span>` : "";
       const holidayTag = holidayName ? `<span class="cal-holiday-name">${escapeHtml(holidayName)}</span>` : "";
+      const photoDot = hasPhoto ? `<span class="cal-photo-dot" title="사진 있음"></span>` : "";
+      const stamp = log
+        ? `<span class="cal-drop-wrap">
+             <svg class="cal-drop" viewBox="0 0 36 42" aria-hidden="true">
+               <path class="drop-body" d="M18 2.2C18 2.2 5 16.8 5 25.6a13 13 0 0 0 26 0C31 16.8 18 2.2 18 2.2Z"/>
+               <ellipse class="drop-shine" cx="13" cy="25" rx="2.8" ry="5" transform="rotate(-22 13 25)"/>
+               <path class="drop-small" d="M31.2 8.6c0 0-3.2 3.5-3.2 5.6a3.2 3.2 0 0 0 6.4 0c0-2.1-3.2-5.6-3.2-5.6Z"/>
+             </svg>
+             <span class="cal-drop-num">${d}</span>${photoDot}
+           </span>`
+        : `<span class="cal-day-num">${d}</span>`;
 
       cells.push(
-        `<button type="button" class="${classes.join(" ")}" data-date="${dk}">
-          <span class="cal-day-num">${d}</span>
-          ${holidayTag}
-          <span class="cal-stamp-row"><span class="cal-stamp-dot">${stampIcon}</span>${photoDot}</span>
-        </button>`
+        `<button type="button" class="${classes.join(" ")}" data-date="${dk}" aria-label="${viewMonth + 1}월 ${d}일 수영 기록">${stamp}${holidayTag}</button>`
       );
     }
 
@@ -3363,7 +4211,7 @@ button, input, select, textarea {
       wrap.innerHTML = `<div class="field-hint" style="text-align:center;padding:10px 0;">이번 달 출석 기록이 아직 없어요. 날짜를 눌러 기록해 보세요!</div>`;
       return;
     }
-    const items = monthLogs.slice().reverse().slice(0, 5);
+    const items = monthLogs.slice().reverse().slice(0, 10);
     wrap.innerHTML = items.map(item => {
       const m = Number(item.date.slice(5, 7));
       const d = Number(item.date.slice(8, 10));
@@ -3993,19 +4841,6 @@ button, input, select, textarea {
   }
 
   function bindFriendEvents() {
-    document.querySelectorAll("[data-stats-sub]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeStatsSub = btn.dataset.statsSub;
-        document.querySelectorAll("[data-stats-sub]").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("statsMyPane").style.display = activeStatsSub === "my" ? "block" : "none";
-        document.getElementById("statsFriendPane").style.display = activeStatsSub === "friends" ? "block" : "none";
-        if (activeStatsSub === "friends") {
-          renderFriendsSection();
-          fetchFriendsFromCloud(true);
-        }
-      });
-    });
-
     const nickBtn = document.getElementById("btnSaveFriendNick");
     if (nickBtn) {
       nickBtn.addEventListener("click", () => {
@@ -4358,6 +5193,7 @@ button, input, select, textarea {
     document.getElementById("cfgFee").value = cfgDraft.fee > 0 ? cfgDraft.fee : "";
     document.getElementById("cfgGoal").value = cfgDraft.goal;
     document.getElementById("cfgWeight").value = cfgDraft.weight > 0 ? cfgDraft.weight : "";
+    document.getElementById("cfgDayDist").value = cfgDraft.dayDist > 0 ? cfgDraft.dayDist : "";
     syncCfgChips();
     document.getElementById("cfgModal").classList.add("open");
   }
@@ -4393,6 +5229,18 @@ button, input, select, textarea {
     const existingPhoto = loadPhoto(dk);
     const defaultSessionType = cfg.type === "자유수영" ? "자유수영" : "강습";
 
+    const seedStrokeDist = { "자유형": "", "접영": "", "평영": "", "배영": "" };
+    if (existing && existing.strokeDist && typeof existing.strokeDist === "object") {
+      MAIN_STROKES.forEach(st => {
+        const v = Number(existing.strokeDist[st.key]);
+        if (v > 0) seedStrokeDist[st.key] = String(v);
+      });
+    } else if (existing) {
+      const legacyDists = getStrokeDists(existing);
+      const filled = MAIN_STROKES.filter(st => legacyDists[st.key] > 0);
+      if (filled.length === 1) seedStrokeDist[filled[0].key] = String(legacyDists[filled[0].key]);
+    }
+
     if (existing) {
       logDraft = {
         attended: Boolean(existing.attended),
@@ -4403,7 +5251,8 @@ button, input, select, textarea {
         duration: existing.duration || "",
         cond: existing.cond || "중",
         memo: existing.memo || "",
-        photo: existingPhoto
+        photo: existingPhoto,
+        strokeDist: seedStrokeDist
       };
       document.getElementById("btnDeleteLog").style.display = "inline-flex";
       document.getElementById("btnDeleteLog").textContent = "삭제";
@@ -4417,7 +5266,8 @@ button, input, select, textarea {
         duration: "",
         cond: "중",
         memo: "",
-        photo: existingPhoto
+        photo: existingPhoto,
+        strokeDist: seedStrokeDist
       };
       document.getElementById("btnDeleteLog").style.display = "none";
     }
@@ -4426,6 +5276,10 @@ button, input, select, textarea {
     document.getElementById("logDist").value = logDraft.dist;
     document.getElementById("logDuration").value = logDraft.duration;
     document.getElementById("logMemo").value = logDraft.memo;
+    document.querySelectorAll("[data-stroke-key]").forEach(inp => {
+      const key = inp.dataset.strokeKey;
+      inp.value = logDraft.strokeDist && logDraft.strokeDist[key] ? logDraft.strokeDist[key] : "";
+    });
     document.getElementById("logPhotoInput").value = "";
     document.getElementById("lapsHint").textContent =
       cfg.lane > 0 ? `${cfg.lane}m 레인 기준 자동 환산` : "레인 무관: 총 거리를 직접 입력해 주세요";
@@ -4515,17 +5369,46 @@ button, input, select, textarea {
     const goal = Math.max(1, Math.min(31, Number(document.getElementById("cfgGoal").value) || 12));
     const rawW = Number(document.getElementById("cfgWeight").value) || 0;
     const weight = rawW >= 20 && rawW <= 200 ? rawW : 0;
-    saveCfg({ type: cfgDraft.type, dows: cfgDraft.dows, fee, goal, lane: cfgDraft.lane, weight });
+    const rawDd = Number(document.getElementById("cfgDayDist").value) || 0;
+    const dayDist = rawDd >= 100 && rawDd <= 20000 ? Math.round(rawDd) : 0;
+    saveCfg({ type: cfgDraft.type, dows: cfgDraft.dows, fee, goal, lane: cfgDraft.lane, weight, dayDist });
     document.getElementById("cfgModal").classList.remove("open");
     renderAll();
     showToast("설정이 저장됐어요!");
   });
 
-  document.getElementById("btnQuickToday").addEventListener("click", () => {
+  function openTodayLog() {
     viewYear = today.getFullYear();
     viewMonth = today.getMonth();
     renderAll();
     openLogModal(todayKey());
+  }
+  document.getElementById("btnHomeLog").addEventListener("click", openTodayLog);
+  document.getElementById("btnLogToday").addEventListener("click", openTodayLog);
+  document.getElementById("btnBell").addEventListener("click", openTodayLog);
+
+  document.getElementById("btnOpenCfg").addEventListener("click", () => openCfgModal(false));
+  document.getElementById("btnLogToStats").addEventListener("click", () => {
+    setTab("stats");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.getElementById("btnGoReceipt").addEventListener("click", () => {
+    setTab("stats");
+    const el = document.getElementById("receiptSection");
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("btnGoFriends").addEventListener("click", () => {
+    setTab("challenge");
+    setChallengeSub("friends");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  document.getElementById("btnCopyFriendCodeMy").addEventListener("click", () => {
+    const code = loadFriendProfile().friendCode;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => showToast(`코드 복사 완료 · ${code}`)).catch(() => showToast(`내 코드 · ${code}`));
+    } else {
+      showToast(`내 코드 · ${code}`);
+    }
   });
 
   document.getElementById("btnCloseLog").addEventListener("click", () => {
@@ -4573,6 +5456,29 @@ button, input, select, textarea {
     });
   });
 
+  function onStrokeDistInput() {
+    let sum = 0;
+    let any = false;
+    document.querySelectorAll("[data-stroke-key]").forEach(inp => {
+      const v = Math.max(0, Number(inp.value) || 0);
+      const key = inp.dataset.strokeKey;
+      if (logDraft.strokeDist) logDraft.strokeDist[key] = inp.value === "" ? "" : String(v);
+      if (v > 0) any = true;
+      sum += v;
+    });
+    if (any) {
+      document.getElementById("logDist").value = sum;
+      const cfg = loadCfg();
+      if (cfg.lane > 0 && sum > 0 && sum % cfg.lane === 0) {
+        document.getElementById("logLaps").value = sum / cfg.lane;
+      }
+    }
+    updateLogKcalPreview();
+  }
+  document.querySelectorAll("[data-stroke-key]").forEach(inp => {
+    inp.addEventListener("input", onStrokeDistInput);
+  });
+
   document.getElementById("logLaps").addEventListener("input", (e) => {
     const laps = Number(e.target.value) || 0;
     const cfg = loadCfg();
@@ -4596,8 +5502,17 @@ button, input, select, textarea {
     }
     const cfg = loadCfg();
     const lapsVal = Number(document.getElementById("logLaps").value) || 0;
-    const distVal = Number(document.getElementById("logDist").value) || 0;
+    const distInputVal = Number(document.getElementById("logDist").value) || 0;
     const durationVal = Number(document.getElementById("logDuration").value) || 0;
+    const strokeDistOut = {};
+    let strokeSum = 0;
+    MAIN_STROKES.forEach(st => {
+      const inp = document.querySelector(`[data-stroke-key="${st.key}"]`);
+      const v = inp ? Math.max(0, Math.round(Number(inp.value) || 0)) : 0;
+      strokeDistOut[st.key] = v;
+      strokeSum += v;
+    });
+    const distVal = distInputVal > 0 ? distInputVal : strokeSum;
     const kcalRes = estimateKcalDetail({ strokes: logDraft.strokes, dist: distVal, duration: durationVal }, cfg);
     const payload = {
       attended: true,
@@ -4608,7 +5523,8 @@ button, input, select, textarea {
       duration: durationVal,
       kcal: kcalRes.kcal,
       cond: logDraft.cond,
-      memo: document.getElementById("logMemo").value.trim()
+      memo: document.getElementById("logMemo").value.trim(),
+      strokeDist: strokeDistOut
     };
     localStorage.setItem(LOG_PREFIX + activeDateKey, JSON.stringify(payload));
     savePhoto(activeDateKey, logDraft.photo || "");
@@ -4642,8 +5558,17 @@ button, input, select, textarea {
   }
   document.getElementById("btnPrevMonth").addEventListener("click", () => shiftMonth(-1));
   document.getElementById("btnNextMonth").addEventListener("click", () => shiftMonth(1));
-  document.getElementById("btnRcpPrev").addEventListener("click", () => shiftMonth(-1));
-  document.getElementById("btnRcpNext").addEventListener("click", () => shiftMonth(1));
+  document.getElementById("btnStatPrev").addEventListener("click", () => shiftMonth(-1));
+  document.getElementById("btnStatNext").addEventListener("click", () => shiftMonth(1));
+
+  document.querySelectorAll("[data-chart-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      chartMode = btn.dataset.chartMode;
+      document.querySelectorAll("[data-chart-mode]").forEach(b => b.classList.toggle("active", b === btn));
+      const cfg = loadCfg();
+      renderWeekChart(cfg, getMonthLogs(viewYear, viewMonth, getAllLogs()));
+    });
+  });
 
   // Receipt export
   document.getElementById("btnShareReceipt").addEventListener("click", exportReceiptImage);
@@ -4699,17 +5624,43 @@ button, input, select, textarea {
   });
 
   // Tabs
+  function setTab(tab) {
+    if (!TAB_VIEWS[tab]) return;
+    activeTab = tab;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    Object.keys(TAB_VIEWS).forEach(key => {
+      const view = document.getElementById(TAB_VIEWS[key]);
+      if (view) view.classList.toggle("active", key === tab);
+    });
+    if (tab === "challenge" && activeChallengeSub === "friends") {
+      renderFriendsSection();
+      fetchFriendsFromCloud(true);
+    }
+  }
+
+  function setChallengeSub(sub) {
+    if (!CH_PANES[sub]) return;
+    activeChallengeSub = sub;
+    document.querySelectorAll("[data-ch-sub]").forEach(b => b.classList.toggle("active", b.dataset.chSub === sub));
+    Object.keys(CH_PANES).forEach(key => {
+      const pane = document.getElementById(CH_PANES[key]);
+      if (pane) pane.style.display = key === sub ? "block" : "none";
+    });
+    if (sub === "friends") {
+      renderFriendsSection();
+      fetchFriendsFromCloud(true);
+    }
+  }
+
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      activeTab = btn.dataset.tab;
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
-      document.getElementById("viewCalendar").classList.toggle("active", activeTab === "calendar");
-      document.getElementById("viewStats").classList.toggle("active", activeTab === "stats");
-      document.getElementById("viewTips").classList.toggle("active", activeTab === "tips");
-      document.getElementById("viewPools").classList.toggle("active", activeTab === "pools");
-      document.getElementById("viewReceipt").classList.toggle("active", activeTab === "receipt");
+      setTab(btn.dataset.tab);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+  });
+
+  document.querySelectorAll("[data-ch-sub]").forEach(btn => {
+    btn.addEventListener("click", () => setChallengeSub(btn.dataset.chSub));
   });
 
   // Init
@@ -4720,6 +5671,8 @@ button, input, select, textarea {
   }
 })();
 </script>
+
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
