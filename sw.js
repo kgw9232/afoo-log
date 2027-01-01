@@ -1,4 +1,4 @@
-const CACHE_NAME = 'afoo-log-v15';
+const CACHE_NAME = 'afoo-log-v16';
 const ASSETS = [
   './',
   './index.html',

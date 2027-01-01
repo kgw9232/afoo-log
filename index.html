@@ -1783,6 +1783,62 @@ button, input, select, textarea {
   color: var(--ink-mute);
 }
 
+.donut-goal-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 2px;
+  padding: 5px 10px 5px 11px;
+  min-height: 30px;
+  border: 1px solid rgba(14, 165, 233, 0.24);
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.09);
+  color: var(--pool-deep);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.donut-goal-btn:hover {
+  background: rgba(14, 165, 233, 0.16);
+  border-color: rgba(14, 165, 233, 0.4);
+}
+
+.donut-goal-btn:active {
+  transform: scale(0.95);
+  background: rgba(14, 165, 233, 0.22);
+}
+
+.donut-goal-btn:focus-visible {
+  outline: 2px solid var(--pool);
+  outline-offset: 2px;
+}
+
+.donut-goal-text { font-variant-numeric: tabular-nums; }
+
+.donut-goal-edit {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  opacity: 0.8;
+}
+
+@media (prefers-color-scheme: dark) {
+  .donut-goal-btn {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.32);
+  }
+  .donut-goal-btn:hover { background: rgba(56, 189, 248, 0.22); }
+  .donut-goal-btn:active { background: rgba(56, 189, 248, 0.28); }
+}
+
 .donut-pct {
   font-size: 15px;
   font-weight: 900;
@@ -2832,7 +2888,10 @@ button, input, select, textarea {
           <div class="donut-center">
             <div class="donut-label" id="homeDonutLabel">오늘 수영</div>
             <div class="donut-value" id="homeDonutValue">0m</div>
-            <div class="donut-goal" id="homeDonutGoal">목표 1,000m</div>
+            <button type="button" class="donut-goal donut-goal-btn" id="homeDonutGoal" data-goal-scope="day" aria-label="목표 수정">
+              <span class="donut-goal-text" id="homeDonutGoalText">목표 1,000m</span>
+              <svg class="donut-goal-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.3-1.1L19 8.2a2.1 2.1 0 0 0-3-3L5.1 15.9 4 20z"/><path d="M13.9 6.3l3 3"/></svg>
+            </button>
             <div class="donut-pct" id="homeDonutPct">0%</div>
           </div>
         </div>
@@ -3287,8 +3346,31 @@ button, input, select, textarea {
       <input type="number" inputmode="numeric" id="goalValueInput" class="input" placeholder="예: 12">
       <div class="field-hint" id="goalValueHint">이번 달 출석 일수가 목표에 닿으면 수조가 가득 차요.</div>
     </div>
+    <div class="field">
+      <label class="field-label" for="goalDayDistInput">하루 목표 거리 m</label>
+      <input type="number" inputmode="numeric" min="100" max="20000" step="50" id="goalDayDistInput" class="input" placeholder="예: 1000">
+      <div class="field-hint">도넛의 하루 목표 거리로 쓰여요. 출석 일수 목표에서는 하루 거리 × 일수가 이번 달 목표가 돼요.</div>
+    </div>
     <div class="modal-actions">
       <button type="button" class="btn-primary" id="btnSaveGoal">목표 저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 하루 목표 설정 모달 -->
+<div class="modal-backdrop" id="dayGoalModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title">하루 목표 설정</div>
+      <button type="button" class="close-btn" id="btnCloseDayGoal" aria-label="닫기">&times;</button>
+    </div>
+    <div class="field">
+      <label class="field-label" for="dayGoalInput">하루 목표 거리 m</label>
+      <input type="number" inputmode="numeric" min="100" max="20000" step="50" id="dayGoalInput" class="input" placeholder="예: 1000">
+      <div class="field-hint">오늘 수영 거리가 목표에 닿으면 도넛이 100%를 채워요.</div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="btnSaveDayGoal">목표 저장하기</button>
     </div>
   </div>
 </div>
@@ -4136,6 +4218,12 @@ button, input, select, textarea {
     return lane * 40;
   }
 
+  function getMonthDistGoal(cfg) {
+    const g = getMonthGoalConfig(cfg);
+    if (g.mode === "dist") return g.dist;
+    return getDayDistGoal(cfg) * Math.max(1, g.days);
+  }
+
   function fmtPace(secPer100) {
     if (!secPer100 || !isFinite(secPer100) || secPer100 <= 0) return "";
     const total = Math.round(secPer100);
@@ -4210,7 +4298,7 @@ button, input, select, textarea {
     const tk = todayKey();
     const todayLog = allLogs[tk] || null;
     const monthDist = monthLogs.reduce((sum, l) => sum + (Number(l.dist) || 0), 0);
-    const monthGoal = dayGoal * Math.max(1, Number(cfg.goal) || 1);
+    const monthGoal = getMonthDistGoal(cfg);
 
     let donutLabel, donutValue, donutGoal, pct, strokeDists, strokeCaption, focusLog, focusTag, denom;
 
@@ -4243,7 +4331,13 @@ button, input, select, textarea {
 
     document.getElementById("homeDonutLabel").textContent = donutLabel;
     document.getElementById("homeDonutValue").textContent = donutValue;
-    document.getElementById("homeDonutGoal").textContent = donutGoal;
+    const donutGoalTextEl = document.getElementById("homeDonutGoalText");
+    if (donutGoalTextEl) donutGoalTextEl.textContent = donutGoal;
+    const donutGoalBtn = document.getElementById("homeDonutGoal");
+    if (donutGoalBtn) {
+      donutGoalBtn.dataset.goalScope = todayLog ? "day" : "month";
+      donutGoalBtn.setAttribute("aria-label", `${donutGoal} 수정`);
+    }
     document.getElementById("homeDonutPct").textContent = `${pct}%`;
     document.getElementById("homeMetricCaption").textContent = focusTag;
     document.getElementById("homeStrokeCaption").textContent = strokeCaption;
@@ -4383,7 +4477,17 @@ button, input, select, textarea {
     const g = getMonthGoalConfig(cfg);
     goalDraft = { mode: g.mode, days: g.days, dist: g.dist };
     syncGoalModal();
+    const dayInp = document.getElementById("goalDayDistInput");
+    if (dayInp) dayInp.value = getDayDistGoal(cfg);
     const modal = document.getElementById("goalModal");
+    if (modal) modal.classList.add("open");
+  }
+
+  function openDayGoalModal() {
+    const cfg = loadCfg();
+    const inp = document.getElementById("dayGoalInput");
+    if (inp) inp.value = getDayDistGoal(cfg);
+    const modal = document.getElementById("dayGoalModal");
     if (modal) modal.classList.add("open");
   }
 
@@ -5837,6 +5941,27 @@ button, input, select, textarea {
   document.getElementById("btnCloseGoal").addEventListener("click", () => {
     document.getElementById("goalModal").classList.remove("open");
   });
+  document.getElementById("homeDonutGoal").addEventListener("click", () => {
+    const allLogs = getAllLogs();
+    if (allLogs[todayKey()]) openDayGoalModal();
+    else openGoalModal();
+  });
+  document.getElementById("btnCloseDayGoal").addEventListener("click", () => {
+    document.getElementById("dayGoalModal").classList.remove("open");
+  });
+  document.getElementById("btnSaveDayGoal").addEventListener("click", () => {
+    const rawText = document.getElementById("dayGoalInput").value.trim();
+    const raw = Number(rawText);
+    if (rawText === "" || !isFinite(raw) || raw < 100 || raw > 20000) {
+      showToast("하루 목표는 100m에서 20,000m 사이로 입력해 주세요");
+      return;
+    }
+    const v = Math.round(raw);
+    saveCfg({ dayDist: v });
+    document.getElementById("dayGoalModal").classList.remove("open");
+    renderAll();
+    showToast(`하루 목표를 ${fmtNum(v)}m로 저장했어요!`);
+  });
   document.querySelectorAll("#goalModeToggle [data-goal-mode]").forEach(btn => {
     btn.addEventListener("click", () => {
       const inp = document.getElementById("goalValueInput");
@@ -5850,6 +5975,18 @@ button, input, select, textarea {
   document.getElementById("btnSaveGoal").addEventListener("click", () => {
     const cfg = loadCfg();
     const raw = Number(document.getElementById("goalValueInput").value) || 0;
+    const dayInp = document.getElementById("goalDayDistInput");
+    const dayRawText = dayInp ? dayInp.value.trim() : "";
+    if (dayRawText !== "") {
+      const dayRaw = Number(dayRawText);
+      if (!isFinite(dayRaw) || dayRaw < 100 || dayRaw > 20000) {
+        showToast("하루 목표는 100m에서 20,000m 사이로 입력해 주세요");
+        return;
+      }
+      cfg.dayDist = Math.round(dayRaw);
+    } else {
+      cfg.dayDist = 0;
+    }
     if (goalDraft.mode === "dist") {
       cfg.monthGoalMode = "dist";
       cfg.monthGoalDist = Math.max(100, Math.min(1000000, Math.round(raw || 10000)));
