@@ -2528,6 +2528,254 @@ button, input, select, textarea {
 .modal-actions .btn-primary { width: auto; flex: 1; min-height: 50px; }
 .modal-actions { align-items: stretch; }
 
+/* ---- v15 monthly tank & goal ---- */
+:root {
+  --tank-top: #f2fbff;
+  --tank-mid: #e1f4ff;
+  --tank-bot: #cdeeff;
+  --tank-rim: rgba(255, 255, 255, 0.72);
+  --tank-water-a: rgba(125, 211, 252, 0.82);
+  --tank-water-b: rgba(56, 189, 248, 0.86);
+  --tank-water-c: rgba(14, 165, 233, 0.9);
+  --tank-wave: rgba(103, 208, 251, 0.95);
+  --tank-wave-foam: rgba(240, 250, 255, 0.8);
+  --tank-bubble: rgba(255, 255, 255, 0.72);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tank-top: #0b2a40;
+    --tank-mid: #0c314a;
+    --tank-bot: #0e3a57;
+    --tank-rim: rgba(125, 211, 252, 0.24);
+    --tank-water-a: rgba(14, 165, 233, 0.6);
+    --tank-water-b: rgba(8, 145, 178, 0.7);
+    --tank-water-c: rgba(13, 148, 136, 0.78);
+    --tank-wave: rgba(14, 165, 233, 0.85);
+    --tank-wave-foam: rgba(125, 211, 252, 0.55);
+    --tank-bubble: rgba(186, 230, 253, 0.55);
+  }
+}
+
+.tank-card {
+  padding: 14px;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+}
+
+.tank-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tank-head-main { min-width: 0; }
+
+.tank-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.tank-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+
+.tank-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-sub);
+  font-variant-numeric: tabular-nums;
+}
+
+.tank-score-dot {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-mute);
+}
+
+.tank-pct {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 23px;
+  line-height: 1;
+  color: var(--pool-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.tank-scene {
+  position: relative;
+  height: 176px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--tank-top) 0%, var(--tank-mid) 58%, var(--tank-bot) 100%);
+  isolation: isolate;
+}
+
+.tank-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 3px var(--tank-rim);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.tank-water {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  height: var(--water-h, 24%);
+  background: linear-gradient(180deg, var(--tank-water-a) 0%, var(--tank-water-b) 42%, var(--tank-water-c) 100%);
+  transition: height 0.65s cubic-bezier(0.22, 0.9, 0.3, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tank-wave {
+  position: absolute;
+  top: -13px;
+  left: 0;
+  width: 200%;
+  height: 26px;
+  display: block;
+  color: var(--tank-wave);
+  animation: tankWaveMove 7s linear infinite;
+}
+
+.tank-wave.slow {
+  top: -8px;
+  height: 20px;
+  color: var(--tank-wave-foam);
+  opacity: 0.9;
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+
+@keyframes tankWaveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.tank-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.tank-bubble {
+  position: absolute;
+  bottom: 2px;
+  border-radius: 50%;
+  background: var(--tank-bubble);
+  animation: tankBubbleUp var(--bd, 4.6s) linear infinite;
+  animation-delay: var(--bdl, 0s);
+  opacity: 0;
+}
+
+@keyframes tankBubbleUp {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.85; }
+  70% { opacity: 0.55; }
+  100% { transform: translateY(-64px) scale(1.05); opacity: 0; }
+}
+
+.tank-swimmers {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.tank-swimmer {
+  position: absolute;
+  left: var(--x1, 4%);
+  bottom: calc(min(calc(var(--water-h, 24%) - 16px), calc(100% - 56px)) + var(--yoff, 0px));
+  width: var(--size, 46px);
+  height: var(--size, 46px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: tankSwim var(--dur, 9s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+.tank-swimmer.me { z-index: 2; }
+
+@keyframes tankSwim {
+  from { left: var(--x1, 4%); }
+  to { left: var(--x2, calc(100% - 56px)); }
+}
+
+.tank-swimmer-flip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: tankFlip calc(var(--dur, 9s) * 2) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes tankFlip {
+  0% { transform: scaleX(1); }
+  49.99% { transform: scaleX(1); }
+  50% { transform: scaleX(-1); }
+  100% { transform: scaleX(-1); }
+}
+
+.tank-swimmer-bob {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: tankBob var(--bobdur, 2.4s) ease-in-out infinite alternate;
+  animation-delay: var(--bobdelay, 0s);
+}
+
+.tank-swimmer-bob svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 16px;
+  filter: drop-shadow(0 5px 8px rgba(2, 132, 199, 0.28));
+}
+
+@keyframes tankBob {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-4px) rotate(3deg); }
+}
+
+.tank-friend-note {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-sub);
+  background: var(--nav-bg);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+  display: none;
+}
+
+.tank-friend-note.show { display: block; }
+
+.goal-mode-toggle { display: flex; }
+.goal-mode-toggle button { flex: 1; min-height: 44px; font-size: 13px; }
+
 </style>
 </head>
 <body>
@@ -2552,6 +2800,31 @@ button, input, select, textarea {
   <!-- 1. 홈 -->
   <main id="viewHome" class="view active">
     <h2 class="greet">오늘도 수영하셨나요?</h2>
+
+    <section class="card tank-card" id="tankCard" aria-label="이번 달 물 채우기 수조">
+      <div class="tank-head">
+        <div class="tank-head-main">
+          <div class="tank-title" id="tankTitle">이번 달 물 채우기</div>
+          <div class="tank-score">
+            <span class="tank-value" id="tankValue">0 / 12일</span>
+            <span class="tank-score-dot" aria-hidden="true">·</span>
+            <span class="tank-pct" id="tankPct">0%</span>
+          </div>
+        </div>
+        <button type="button" class="mini-btn" id="btnOpenGoal">목표 설정</button>
+      </div>
+      <div class="tank-scene" id="tankScene" style="--water-h:24%;">
+        <div class="tank-water" id="tankWater">
+          <svg class="tank-wave" viewBox="0 0 700 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q43.75 2 87.5 14 T175 14 T262.5 14 T350 14 T437.5 14 T525 14 T612.5 14 T700 14 V28 H0 Z" fill="currentColor"/></svg>
+          <svg class="tank-wave slow" viewBox="0 0 700 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q43.75 2 87.5 14 T175 14 T262.5 14 T350 14 T437.5 14 T525 14 T612.5 14 T700 14 V28 H0 Z" fill="currentColor"/></svg>
+          <div class="tank-bubbles" id="tankBubbles" aria-hidden="true"></div>
+        </div>
+        <div class="tank-swimmers" id="tankSwimmers"></div>
+        <div class="tank-friend-note" id="tankFriendNote">친구 추가하면 같이 수영해요</div>
+        <div class="tank-rim" aria-hidden="true"></div>
+      </div>
+    </section>
+
     <div class="home-grid">
       <section class="card hero-card" aria-label="수영 달성률">
         <div class="donut-wrap">
@@ -2865,6 +3138,7 @@ button, input, select, textarea {
         <button type="button" class="mini-btn" id="btnOpenCfg">설정 변경</button>
       </div>
       <div class="info-list">
+        <div class="info-row"><span class="info-key">이번 달 목표</span><span class="info-val" id="myMonthGoal">-</span><button type="button" class="mini-btn" id="btnOpenGoalMy">목표 설정</button></div>
         <div class="info-row"><span class="info-key">수영 유형</span><span class="info-val" id="myCfgType">-</span></div>
         <div class="info-row"><span class="info-key">목표 요일</span><span class="info-val" id="myCfgDows">-</span></div>
         <div class="info-row"><span class="info-key">월 목표 횟수</span><span class="info-val" id="myCfgGoal">-</span></div>
@@ -2990,6 +3264,31 @@ button, input, select, textarea {
 
     <div class="modal-actions">
       <button type="button" class="btn-primary" id="btnSaveCfg">저장하고 시작하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 이번 달 목표 설정 모달 -->
+<div class="modal-backdrop" id="goalModal">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div class="modal-title">이번 달 목표 설정</div>
+      <button type="button" class="close-btn" id="btnCloseGoal" aria-label="닫기">&times;</button>
+    </div>
+    <div class="field">
+      <span class="field-label">목표 방식</span>
+      <div class="seg-toggle goal-mode-toggle" id="goalModeToggle" role="tablist" aria-label="이번 달 목표 방식">
+        <button type="button" data-goal-mode="days">출석 일수</button>
+        <button type="button" data-goal-mode="dist">거리 m</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label" for="goalValueInput" id="goalValueLabel">며칠 출석하기</label>
+      <input type="number" inputmode="numeric" id="goalValueInput" class="input" placeholder="예: 12">
+      <div class="field-hint" id="goalValueHint">이번 달 출석 일수가 목표에 닿으면 수조가 가득 차요.</div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="btnSaveGoal">목표 저장하기</button>
     </div>
   </div>
 </div>
@@ -3226,7 +3525,8 @@ button, input, select, textarea {
   let activeChallengeSub = "friends";
 
   // Draft state for modals
-  let cfgDraft = { type: "강습", dows: [1, 3, 5], fee: 0, goal: 12, lane: 25, dayDist: 0 };
+  let cfgDraft = { type: "강습", dows: [1, 3, 5], fee: 0, goal: 12, lane: 25, dayDist: 0, monthGoalMode: "days", monthGoalDist: 10000, monthGoalDays: 12 };
+  let goalDraft = { mode: "days", days: 12, dist: 10000 };
   let activeDateKey = null;
   let logDraft = {
     attended: false, sessionType: "강습", strokes: [], laps: "", dist: "", duration: "",
@@ -3311,7 +3611,10 @@ button, input, select, textarea {
           goal: Number(parsed.goal) > 0 ? Number(parsed.goal) : 12,
           lane: [0, 25, 50].includes(Number(parsed.lane)) ? Number(parsed.lane) : 25,
           weight: Number(parsed.weight) >= 20 && Number(parsed.weight) <= 200 ? Number(parsed.weight) : 0,
-          dayDist: Number(parsed.dayDist) >= 100 && Number(parsed.dayDist) <= 20000 ? Math.round(Number(parsed.dayDist)) : 0
+          dayDist: Number(parsed.dayDist) >= 100 && Number(parsed.dayDist) <= 20000 ? Math.round(Number(parsed.dayDist)) : 0,
+          monthGoalMode: parsed.monthGoalMode === "dist" ? "dist" : "days",
+          monthGoalDist: Number(parsed.monthGoalDist) >= 100 && Number(parsed.monthGoalDist) <= 1000000 ? Math.round(Number(parsed.monthGoalDist)) : 10000,
+          monthGoalDays: Number(parsed.monthGoalDays) >= 1 && Number(parsed.monthGoalDays) <= 31 ? Math.round(Number(parsed.monthGoalDays)) : 12
         };
       }
     } catch (e) {}
@@ -3322,12 +3625,21 @@ button, input, select, textarea {
       goal: countTargetDaysInMonth(viewYear, viewMonth, [1, 3, 5]) || 12,
       lane: 25,
       weight: 0,
-      dayDist: 0
+      dayDist: 0,
+      monthGoalMode: "days",
+      monthGoalDist: 10000,
+      monthGoalDays: 12
     };
   }
 
   function saveCfg(cfg) {
-    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    let prev = {};
+    try {
+      const raw = localStorage.getItem(CFG_KEY);
+      if (raw) prev = JSON.parse(raw) || {};
+    } catch (e) {}
+    const next = Object.assign({}, prev, cfg);
+    localStorage.setItem(CFG_KEY, JSON.stringify(next));
     localStorage.setItem(ONBOARD_KEY, "1");
   }
 
@@ -3965,6 +4277,135 @@ button, input, select, textarea {
     `).join("");
   }
 
+  // ---- v15: 이번 달 목표 & 물 채우기 수조 ----
+  function getMonthGoalConfig(cfg) {
+    const mode = cfg && cfg.monthGoalMode === "dist" ? "dist" : "days";
+    const rawDays = Number(cfg && cfg.monthGoalDays);
+    const rawDist = Number(cfg && cfg.monthGoalDist);
+    const days = rawDays >= 1 && rawDays <= 31 ? Math.round(rawDays) : 12;
+    const dist = rawDist >= 100 && rawDist <= 1000000 ? Math.round(rawDist) : 10000;
+    return { mode, days, dist };
+  }
+
+  function computeTankState(cfg, monthLogs) {
+    const g = getMonthGoalConfig(cfg);
+    const days = monthLogs.length;
+    const dist = monthLogs.reduce((sum, l) => sum + (Number(l.dist) || 0), 0);
+    const value = g.mode === "dist" ? dist : days;
+    const goal = g.mode === "dist" ? g.dist : g.days;
+    const rawPct = goal > 0 ? Math.round((value / goal) * 100) : 0;
+    const pct = Math.max(0, Math.min(100, rawPct));
+    return { mode: g.mode, days, dist, value, goal, pct, waterPct: Math.max(24, pct), daysGoal: g.days, distGoal: g.dist };
+  }
+
+  const TANK_FRIEND_STYLES = [
+    { size: 44, dur: "9.2s", delay: "-1.6s", bob: "2.1s", yoff: 6, x1: "2%", x2: "34%" },
+    { size: 42, dur: "11.4s", delay: "-4.2s", bob: "2.7s", yoff: -6, x1: "24%", x2: "56%" },
+    { size: 46, dur: "10.2s", delay: "-6.0s", bob: "2.3s", yoff: 8, x1: "46%", x2: "78%" },
+    { size: 40, dur: "12.2s", delay: "-2.9s", bob: "2.9s", yoff: -3, x1: "66%", x2: "calc(100% - 44px)" },
+    { size: 38, dur: "13.6s", delay: "-5.3s", bob: "2.5s", yoff: 16, x1: "20%", x2: "92%" }
+  ];
+
+  function getTankFriends() {
+    const codes = loadFriendsList();
+    const cache = loadFriendsCache();
+    const mKey = `${viewYear}-${pad(viewMonth + 1)}`;
+    const out = [];
+    codes.forEach(code => {
+      if (out.length >= TANK_FRIEND_STYLES.length) return;
+      const item = cache[code];
+      if (!item) return;
+      const sameMonth = item.month_key === mKey;
+      out.push({
+        code,
+        nickname: String(item.nickname || "친구").slice(0, 20),
+        avatar: Object.assign({}, AVATAR_DEFAULT, item.avatar || {}),
+        days: sameMonth ? (Number(item.month_count) || 0) : 0,
+        dist: sameMonth ? (Number(item.month_dist) || 0) : 0
+      });
+    });
+    return out;
+  }
+
+  function buildTankBubbles() {
+    const wrap = document.getElementById("tankBubbles");
+    if (!wrap) return;
+    const specs = [
+      [8, 6, 4.6, 0], [20, 4, 5.4, 1.2], [33, 7, 4.2, 2.1], [46, 5, 5.8, 0.6],
+      [58, 6, 4.9, 3.0], [70, 4, 5.2, 1.8], [82, 7, 4.4, 2.6], [92, 5, 5.6, 0.3]
+    ];
+    wrap.innerHTML = specs.map(([left, size, dur, delay]) =>
+      `<span class="tank-bubble" style="left:${left}%;width:${size}px;height:${size}px;--bd:${dur}s;--bdl:-${delay}s;"></span>`
+    ).join("");
+  }
+
+  function renderTank(cfg, monthLogs) {
+    const scene = document.getElementById("tankScene");
+    const wrap = document.getElementById("tankSwimmers");
+    if (!scene || !wrap) return;
+
+    const st = computeTankState(cfg, monthLogs);
+    const isThisMonth = viewYear === today.getFullYear() && viewMonth === today.getMonth();
+    const titleEl = document.getElementById("tankTitle");
+    if (titleEl) titleEl.textContent = isThisMonth ? "이번 달 물 채우기" : `${viewMonth + 1}월 물 채우기`;
+    const valueEl = document.getElementById("tankValue");
+    if (valueEl) valueEl.textContent = st.mode === "dist" ? `${fmtNum(st.dist)} / ${fmtNum(st.distGoal)}m` : `${st.days} / ${st.daysGoal}일`;
+    const pctEl = document.getElementById("tankPct");
+    if (pctEl) pctEl.textContent = `${st.pct}%`;
+    scene.style.setProperty("--water-h", `${st.waterPct}%`);
+
+    const profile = loadFriendProfile();
+    const meNick = String(profile.nickname || "수영러").slice(0, 20);
+    const friends = getTankFriends();
+
+    let html = `<button type="button" class="tank-swimmer me" data-swimmer="me" data-nick="${escapeHtml(meNick)}" data-days="${st.days}" data-dist="${st.dist}" style="--size:54px;--dur:10s;--delay:-1.5s;--bobdur:2.4s;--bobdelay:-0.4s;--yoff:2px;--x1:5%;--x2:calc(100% - 60px);" aria-label="내 캐릭터 ${escapeHtml(meNick)}"><span class="tank-swimmer-flip"><span class="tank-swimmer-bob">${buildAvatarSvg(loadAvatar(), "tank_me")}</span></span></button>`;
+
+    friends.forEach((f, idx) => {
+      const s = TANK_FRIEND_STYLES[idx];
+      html += `<button type="button" class="tank-swimmer friend" data-swimmer="friend" data-nick="${escapeHtml(f.nickname)}" data-days="${f.days}" data-dist="${f.dist}" style="--size:${s.size}px;--dur:${s.dur};--delay:${s.delay};--bobdur:${s.bob};--bobdelay:-${(idx * 0.37).toFixed(2)}s;--yoff:${s.yoff}px;--x1:${s.x1};--x2:${s.x2};" aria-label="친구 캐릭터 ${escapeHtml(f.nickname)}"><span class="tank-swimmer-flip"><span class="tank-swimmer-bob">${buildAvatarSvg(f.avatar, `tank_f_${idx}`)}</span></span></button>`;
+    });
+
+    wrap.innerHTML = html;
+    const note = document.getElementById("tankFriendNote");
+    if (note) note.classList.toggle("show", friends.length === 0);
+  }
+
+  function showSwimmerSummary(btn) {
+    if (!btn) return;
+    const nick = btn.dataset.nick || "수영러";
+    const days = Number(btn.dataset.days) || 0;
+    const dist = Number(btn.dataset.dist) || 0;
+    showToast(`${nick} · ${viewMonth + 1}월 ${days}일 출석 · ${fmtNum(dist)}m`);
+  }
+
+  function openGoalModal() {
+    const cfg = loadCfg();
+    const g = getMonthGoalConfig(cfg);
+    goalDraft = { mode: g.mode, days: g.days, dist: g.dist };
+    syncGoalModal();
+    const modal = document.getElementById("goalModal");
+    if (modal) modal.classList.add("open");
+  }
+
+  function syncGoalModal() {
+    document.querySelectorAll("#goalModeToggle [data-goal-mode]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.goalMode === goalDraft.mode);
+    });
+    const isDist = goalDraft.mode === "dist";
+    const labelEl = document.getElementById("goalValueLabel");
+    const inp = document.getElementById("goalValueInput");
+    const hintEl = document.getElementById("goalValueHint");
+    if (labelEl) labelEl.textContent = isDist ? "목표 거리 m" : "며칠 출석하기";
+    if (inp) {
+      inp.min = isDist ? 100 : 1;
+      inp.max = isDist ? 1000000 : 31;
+      inp.step = isDist ? 500 : 1;
+      inp.placeholder = isDist ? "예: 10000" : "예: 12";
+      inp.value = isDist ? goalDraft.dist : goalDraft.days;
+    }
+    if (hintEl) hintEl.textContent = isDist ? "이번 달 총 수영 거리가 목표에 닿으면 수조가 가득 차요." : "이번 달 출석 일수가 목표에 닿으면 수조가 가득 차요.";
+  }
+
   function renderMonthSummary(monthLogs) {
     const totalDist = monthLogs.reduce((sum, l) => sum + (Number(l.dist) || 0), 0);
     const titleEl = document.getElementById("logMonthDistTitle");
@@ -4028,6 +4469,8 @@ button, input, select, textarea {
     const ordered = cfg.dows.slice().sort((a, b) => (a === 0 ? 7 : a) - (b === 0 ? 7 : b));
     setText("myCfgDows", ordered.length ? ordered.map(d => DOW_LABELS[d]).join(" · ") : "매일");
     setText("myCfgGoal", `월 ${cfg.goal}회`);
+    const mg = getMonthGoalConfig(cfg);
+    setText("myMonthGoal", mg.mode === "dist" ? `${fmtNum(mg.dist)}m` : `출석 ${mg.days}일`);
     setText("myCfgDayDist", `${fmtNum(getDayDistGoal(cfg))}m`);
     setText("myCfgFee", cfg.fee > 0 ? fmtWon(cfg.fee) : "미입력");
     setText("myCfgWeight", cfg.weight > 0 ? `${cfg.weight}kg` : "기본 65kg 기준");
@@ -4045,6 +4488,7 @@ button, input, select, textarea {
     const todayLog = allLogs[tk];
 
     renderHome(cfg, allLogs, monthLogs);
+    renderTank(cfg, monthLogs);
     renderCalendar(cfg, allLogs);
     renderMonthSummary(monthLogs);
     renderRoiCard(cfg, monthLogs, cfg.goal || 1);
@@ -5371,7 +5815,7 @@ button, input, select, textarea {
     const weight = rawW >= 20 && rawW <= 200 ? rawW : 0;
     const rawDd = Number(document.getElementById("cfgDayDist").value) || 0;
     const dayDist = rawDd >= 100 && rawDd <= 20000 ? Math.round(rawDd) : 0;
-    saveCfg({ type: cfgDraft.type, dows: cfgDraft.dows, fee, goal, lane: cfgDraft.lane, weight, dayDist });
+    saveCfg({ type: cfgDraft.type, dows: cfgDraft.dows, fee, goal, lane: cfgDraft.lane, weight, dayDist, monthGoalMode: cfgDraft.monthGoalMode, monthGoalDist: cfgDraft.monthGoalDist, monthGoalDays: cfgDraft.monthGoalDays });
     document.getElementById("cfgModal").classList.remove("open");
     renderAll();
     showToast("설정이 저장됐어요!");
@@ -5388,6 +5832,40 @@ button, input, select, textarea {
   document.getElementById("btnBell").addEventListener("click", openTodayLog);
 
   document.getElementById("btnOpenCfg").addEventListener("click", () => openCfgModal(false));
+  document.getElementById("btnOpenGoal").addEventListener("click", openGoalModal);
+  document.getElementById("btnOpenGoalMy").addEventListener("click", openGoalModal);
+  document.getElementById("btnCloseGoal").addEventListener("click", () => {
+    document.getElementById("goalModal").classList.remove("open");
+  });
+  document.querySelectorAll("#goalModeToggle [data-goal-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const inp = document.getElementById("goalValueInput");
+      const cur = Number(inp.value) || 0;
+      if (goalDraft.mode === "dist") goalDraft.dist = cur || goalDraft.dist;
+      else goalDraft.days = cur || goalDraft.days;
+      goalDraft.mode = btn.dataset.goalMode;
+      syncGoalModal();
+    });
+  });
+  document.getElementById("btnSaveGoal").addEventListener("click", () => {
+    const cfg = loadCfg();
+    const raw = Number(document.getElementById("goalValueInput").value) || 0;
+    if (goalDraft.mode === "dist") {
+      cfg.monthGoalMode = "dist";
+      cfg.monthGoalDist = Math.max(100, Math.min(1000000, Math.round(raw || 10000)));
+    } else {
+      cfg.monthGoalMode = "days";
+      cfg.monthGoalDays = Math.max(1, Math.min(31, Math.round(raw || 12)));
+    }
+    saveCfg(cfg);
+    document.getElementById("goalModal").classList.remove("open");
+    renderAll();
+    showToast("이번 달 목표를 저장했어요!");
+  });
+  document.getElementById("tankSwimmers").addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-swimmer]") : null;
+    showSwimmerSummary(btn);
+  });
   document.getElementById("btnLogToStats").addEventListener("click", () => {
     setTab("stats");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5665,6 +6143,7 @@ button, input, select, textarea {
 
   // Init
   bindFriendEvents();
+  buildTankBubbles();
   renderAll();
   if (!localStorage.getItem(ONBOARD_KEY)) {
     openCfgModal(true);
